@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<meta name="theme-color" content="#f2f5fb"/>
+<meta name="theme-color" content="#f5f8f7"/>
 <title>帅记</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%2314261f'/%3E%3Ccircle cx='33' cy='14' r='6' fill='%239bd8c0'/%3E%3Cpath d='M17 10v19M18 12l11 16H18z' stroke='%23f4ede0' fill='%23f4ede0'/%3E%3Cpath d='M7 30h27q-4 5-13 5t-14-5z' fill='%23cbeade'/%3E%3C/svg%3E"/>
 <style>
@@ -2398,170 +2398,7 @@ body.auth-mode{
 .tkmain i{display:block;font-style:normal;font-size:12px;color:var(--ink-3);margin-top:3px;line-height:1.45}
 .tkgo{flex:0 0 auto;font-size:12.5px;color:var(--tint);font-weight:600}
 
-.lsday{margin-top:4px}
-.lscats{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 14px}
-.lscat{
-  padding:7px 13px;border-radius:999px;font-size:12.5px;cursor:pointer;
-  color:var(--ink-2);background:rgba(255,255,255,.66);border:1px solid rgba(0,0,0,.06);
-  transition:background .18s ease,color .18s ease,transform .16s var(--spring);
-}
-.lscat:hover{background:#fff}
-.lscat:active{transform:scale(.965)}
-.lscat.on{color:#fff;background:var(--tint);border-color:transparent;font-weight:600}
-
-.lslist{display:grid;gap:10px}
-.lsitem{
-  border-radius:18px;overflow:hidden;
-  background:rgba(255,255,255,.72);border:1px solid rgba(0,0,0,.05);
-  box-shadow:0 2px 10px rgba(18,26,44,.04);
-  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
-  transition:box-shadow .2s ease,background .2s ease;
-}
-.lsitem.open{background:rgba(255,255,255,.92);box-shadow:var(--shadow-sm)}
-.lshead{
-  display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;
-  padding:15px 16px;background:none;border:0;cursor:pointer;
-}
-.lsno{
-  flex:0 0 auto;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;
-  font-size:11.5px;font-weight:600;color:var(--tint);background:rgba(47,111,228,.12);
-}
-.lsmain{flex:1 1 auto;min-width:0;display:block}
-.lsen{
-  display:block;font-family:Georgia,"Times New Roman","Songti SC",serif;
-  font-size:14.5px;line-height:1.68;color:var(--ink);letter-spacing:.005em;
-}
-.lsmeta{display:flex;align-items:center;gap:8px;margin-top:8px}
-.lstype{
-  font-size:11px;padding:2px 9px;border-radius:999px;
-  color:var(--tint);background:rgba(47,111,228,.12);font-weight:600;
-}
-.lsdone{font-size:11px;color:var(--ink-3);padding:2px 9px;border-radius:999px;background:rgba(118,118,128,.10)}
-.lsopenbtn{
-  font-size:11px;font-weight:600;color:var(--tint);padding:2px 10px;border-radius:999px;
-  border:1px solid rgba(47,111,228,.3);background:rgba(255,255,255,.9);
-}
-.lsitem.open .lsopenbtn{color:#fff;background:var(--tint);border-color:transparent}
-.lsdone.on{color:#fff;background:rgba(47,111,228,.75)}
-.lsarr{flex:0 0 auto;color:var(--ink-3);font-size:12px;transition:transform .22s var(--spring);margin-top:6px}
-.lsitem.open .lsarr{transform:rotate(180deg)}
-.lsbody{display:none;padding:2px 18px 18px}
-.lsitem.open .lsbody{display:block;animation:iosRise .32s var(--spring) both}
-/* 主干：整块高亮，一眼看到 */
-.lstrunk{
-  font-size:14.2px;color:var(--ink);padding:13px 15px;border-radius:14px;
-  background:linear-gradient(180deg,rgba(47,111,228,.13),rgba(47,111,228,.05));
-  border:1px solid rgba(47,111,228,.22);line-height:1.62;
-  box-shadow:inset 3px 0 0 var(--tint),inset 0 1px 0 rgba(255,255,255,.7);
-}
-.lstrunk>span{font-weight:600;letter-spacing:.002em}
-/* 标签统一做成实心胶囊：主干=绿，考点=橙 */
-.lstrunk b,.lscn b,.lswords .lb,.lstips b{
-  display:inline-block;font-size:10px;font-weight:700;letter-spacing:.1em;
-  padding:2px 8px;border-radius:7px;margin-right:9px;vertical-align:1px;
-  color:#fff;background:var(--tint);white-space:nowrap;
-}
-.lstips b{background:#c8811a}
-.lstips>b{justify-self:start;align-self:start}
-.lswords .lb{align-self:center}
-
-/* 意群：一条一块，主句/谓语那块加深 */
-.lscuts{margin-top:12px;display:grid;gap:8px}
-.lscut{
-  display:block;font-size:13px;line-height:1.6;
-  padding:7px 11px 7px 13px;border-radius:10px;position:relative;
-  background:rgba(120,120,128,.05);
-}
-.lscut::before{content:'';position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:2px;background:rgba(47,111,228,.3)}
-.lscut .role{
-  display:block;font-size:10.5px;color:var(--tint);letter-spacing:.04em;
-  margin-bottom:2px;font-weight:700;
-}
-.lscut .tx{color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:13.6px}
-.lscut.main{background:rgba(47,111,228,.10)}
-.lscut.main::before{background:var(--tint)}
-.lscut.main .role{color:#0f57a8}
-
-/* 译文 */
-.lscn{
-  margin-top:14px;font-size:13.4px;color:var(--ink-2);line-height:1.85;
-  padding-top:12px;border-top:1px dashed rgba(0,0,0,.09);
-}
-
-/* 生词：可点的橙胶囊 */
-.lswords{margin-top:13px;display:flex;flex-wrap:wrap;align-items:center;gap:7px}
-.lsword{
-  display:inline-flex;align-items:baseline;gap:6px;padding:4px 10px;border-radius:10px;
-  background:rgba(200,129,26,.09);border:1px solid rgba(200,129,26,.18);
-}
-.lsword b{
-  font-size:12.5px;font-weight:600;color:#99600e;cursor:pointer;
-  border-bottom:1px dashed rgba(153,96,14,.5);
-}
-.lsword b:hover{background:rgba(200,129,26,.16);border-radius:3px}
-.lsword i{font-style:normal;font-size:11.5px;color:var(--ink-3)}
-.lsword.plain{background:transparent;border:none;padding:0;color:var(--ink-3);font-size:12px}
-
-.lsmore{margin:16px 0 4px;display:flex;justify-content:center}
-.lsmore .btn{min-width:220px}
-.lsgrp{
-  align-self:center;font-size:10.5px;letter-spacing:.06em;color:var(--ink-3);
-  padding:0 4px;white-space:nowrap;
-}
-/* 句子里可点的词：主干词加粗+底线，进阶词虚点，生词本里的橙底 */
-.lsen .lsw,.lssen .lsw,.lsbody .lsw{cursor:pointer;border-radius:3px;transition:background .16s}
-.lsen .lsw:hover,.lssen .lsw:hover,.lsbody .lsw:hover{background:rgba(47,111,228,.13)}
-.lsw.k{font-weight:700;color:#0d4790;box-shadow:inset 0 -2px 0 rgba(47,111,228,.35)}
-.lsw.adv{box-shadow:inset 0 -1px 0 rgba(200,129,26,.45)}
-.lsw.mine{background:rgba(200,129,26,.15);border-radius:3px}
-.lsw.k.mine{background:rgba(47,111,228,.14)}
-.lslegend{
-  display:flex;flex-wrap:wrap;gap:14px;margin:2px 0 14px;font-size:11px;color:var(--ink-3);
-}
-.lslegend i{font-style:normal;padding:0 3px;border-radius:3px}
-.lslegend .g1{font-weight:700;color:#0d4790;box-shadow:inset 0 -2px 0 rgba(47,111,228,.35)}
-.lslegend .g2{box-shadow:inset 0 -1px 0 rgba(200,129,26,.5)}
-.lslegend .g3{background:rgba(200,129,26,.16)}
-@media (max-width:900px){
-  .lscats{
-    flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
-    -webkit-overflow-scrolling:touch;scrollbar-width:none;
-    margin:14px -2px 10px;padding:2px 2px 6px;
-  }
-  .lscats::-webkit-scrollbar{display:none}
-  .lscats .lscat,.lscats .lsgrp{flex:0 0 auto}
-  .lscats .lsgrp{padding:0 2px;font-size:10px}
-}
-.lstips{margin-top:14px;display:grid;gap:8px;counter-reset:lst}
-.lstips .tip{
-  font-size:12.8px;color:var(--ink-2);line-height:1.68;
-  padding:2px 0 2px 24px;position:relative;counter-increment:lst;
-}
-.lstips .tip::before{
-  content:counter(lst);position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:6px;
-  display:grid;place-items:center;font-size:9.5px;font-weight:700;
-  color:#99600e;background:rgba(200,129,26,.14);
-}
-
-.lsstudy{max-width:820px}
-.lssen{
-  font-family:Georgia,"Times New Roman","Songti SC",serif;
-  font-size:23px;line-height:1.72;color:var(--ink);letter-spacing:.004em;
-  padding:26px 26px 22px;border-radius:var(--radius);
-  background:rgba(255,255,255,.82);border:1px solid rgba(0,0,0,.05);
-  box-shadow:var(--shadow-sm),inset 0 1px 0 rgba(255,255,255,.95);
-  -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
-}
-.lsbar{display:flex;align-items:center;gap:10px;margin:14px 2px 0}
-.lsreveal{display:none;margin-top:14px;padding:18px 20px;border-radius:var(--radius);
-  background:rgba(255,255,255,.86);border:1px solid rgba(0,0,0,.05);box-shadow:var(--shadow-sm)}
-.lsreveal.on{display:block;animation:iosRise .36s var(--spring) both}
-.lsstudy .row{margin-top:16px}
 @media (max-width:640px){
-  .lssen{font-size:19px;padding:20px 18px;line-height:1.78}
-  .lscut .role{min-width:62px;font-size:10px}
-  .lshead{padding:13px 14px;gap:10px}
-  .lsen{font-size:13.5px}
   .taskrow{gap:11px;padding:11px 12px}
   .tkmain b{font-size:13.5px}
   .tkgo{font-size:12px}
@@ -2696,7 +2533,465 @@ body.auth-mode .agentui{display:none}
 
 
 
-
+/* 帅记 · 海湾 */
+:root{
+  --paper:#f5f8f7;--surface:#fff;--surface-2:#eff6f4;
+  --ink:#142e35;--ink-2:#3d555a;--ink-3:#576e72;--line:#d6e2e0;--line-2:#e3ecea;
+  --brand:#006c65;--brand-2:#075f5c;--tint:var(--brand);--tint-2:#13877d;
+  --tint-ink:#e1f3ee;--tint-line:#aed7cf;--gold:#975919;--ok:#08745e;
+  --side-w:246px;--radius:15px;--radius-sm:9px;--hairline:var(--line);
+  --serif:Georgia,"Times New Roman","Songti SC",serif;
+  --shadow-sm:0 7px 23px #113c3a09;
+}
+body,body.auth-mode{background:var(--paper)!important;caret-color:var(--brand)}
+body::before,.lgpanel::before{display:none!important}
+::selection{background:#b2e6d8;color:#102c33}
+:focus-visible{outline:3px solid #16897d!important;outline-offset:2px}
+button{touch-action:manipulation}
+body .side{background:#10363e!important;border:0!important;border-radius:0!important;margin:0;top:0!important;left:0!important;bottom:0!important;
+  height:100dvh!important;box-shadow:none!important;backdrop-filter:none;padding:20px 0 0!important;
+  --ink:#fff;--ink-2:#e1eeec;--ink-3:#a9c4c5;--line-2:#ffffff21;--hairline:#ffffff24}
+.side .brand{display:flex;align-items:center;gap:10px;padding:0 22px 20px!important}
+.side .brand .mark{background:transparent!important;box-shadow:none!important;border:0!important;margin:0;width:39px}
+.side .brand svg{width:44px;height:44px}
+.side .brand h1{font-size:24px!important;letter-spacing:.08em!important}
+.side .overview{background:none;border:0;box-shadow:none;margin:10px 12px 0;padding:8px 13px!important}
+.side .overview .track{height:5px!important;background:#ffffff24!important}
+.side .overview .track i{background:#88d4bf!important}
+.side .nav{padding:0 13px 14px!important}
+.side .nav .sec{padding:0 10px;margin:21px 0 8px;letter-spacing:.04em!important}
+.side .nav .sec::after{display:none}
+.side .nav button{color:#dcebea!important;border:0!important;border-radius:9px!important;padding:12px!important;font-size:14px!important;gap:12px;font-weight:500}
+.side .nav button svg{width:18px;height:18px;flex-basis:18px;opacity:.9!important}
+.side .nav button:hover,.side .sidefoot .acctcard:hover{background:#ffffff14!important;color:white!important}
+.side .nav button.on{background:#24555a!important;box-shadow:none!important;color:white!important;font-weight:650}
+.side .nav button.on svg{color:#95ebd2!important}
+.side .nav .badge,.side .nav .plist button.on .badge{margin-left:auto;color:#c0dcd8!important;background:#ffffff12!important}
+.side .nav button.secbtn{color:#bcd3d3!important;margin-top:7px;font-size:13px!important;background:none;letter-spacing:0!important}
+.side .nav button.secbtn .chev{color:inherit!important}
+.side .nav .plist button .dot{background:#8fb7b3!important}
+.side .sidefoot{background:#10363e!important;box-shadow:none;margin-top:auto;backdrop-filter:none;padding:12px 15px 18px!important}
+.side .sidefoot .acctcard{background:transparent!important;box-shadow:none;border:0!important}
+.side .sidefoot .acctcard .avt{background:#d3ede6;color:#14504e;border:0;box-shadow:none}
+.side :focus-visible{outline-color:#f9cf86!important}
+.topbar,body:not(.auth-mode) #view{max-width:1090px!important}
+.topbar{padding-top:22px}
+.topbar .tbtn,.mobilebar .mb,.acctchip{box-shadow:none!important;background:white!important;border-color:var(--line)!important}
+.topbar .tdot{box-shadow:none!important}
+body .btn.on,body .btn.primary,body .btn.on:hover{color:#fff!important;background:var(--brand)!important;box-shadow:none!important;border-radius:10px!important}
+body .card,body .kpi,body .step{border:1px solid var(--line-2)!important;border-radius:var(--radius)!important;background:#fff!important;box-shadow:none!important}
+body .step:hover{border-color:#8cc7bc!important}
+body .pagehead,body .card,body .kpi,body .step{animation:none!important}
+body .agbtn{background:#fff;box-shadow:0 5px 20px #1536381c;border-color:var(--line)}
+.dayTitle,.lessonHead,.lessonTools,.findRow,.boardTop,.boardControl,.pager,.tctop,.sjBtn,.cutNav,.lsSearch{display:flex;align-items:center;gap:10px}
+.dayTitle,.lessonHead,.tctop{justify-content:space-between}
+.dayTitle,.lessonHead{margin:0 0 22px}
+.dayTitle h2,.lessonHead h2{font-size:32px;margin:0;letter-spacing:-.02em;line-height:1.35}
+.dayTitle span,.tctop span,.findRow small,.rowInfo,.keyHelp,.pager{font-size:13px;color:var(--ink-3);font-weight:450;font-variant-numeric:tabular-nums}
+.sjBtn,.findRow select,.lsSearch{border:1px solid var(--line);border-radius:10px;min-height:42px;color:var(--ink-2);background:white;padding:0 15px;font-size:14px}
+.sjBtn{justify-content:center;gap:7px;white-space:nowrap;font-weight:600;transition:background .16s,color .16s}
+.sjBtn[hidden]{display:none}
+.sjBtn svg,.studio svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0}
+.sjBtn:hover:not(:disabled),.cutNav button:hover{background:#e4f4ef;border-color:#9acbc1;color:var(--brand)}
+.sjBtn.primary,.cutNav [aria-pressed=true]{background:var(--brand);color:white;border-color:var(--brand)}
+.sjBtn.primary:hover:not(:disabled){background:#074d4b;color:white;border-color:#074d4b}
+.sjBtn:disabled{cursor:default;opacity:.4}
+.coastBanner{background:#e0f1ed;position:relative;overflow:hidden;border-radius:17px;isolation:isolate}
+.coastBanner .coast{position:absolute;right:0;bottom:0;height:100%;max-width:65%;z-index:-1}
+.coastBanner>div{padding:34px 4%}
+.coastBanner h3{font-size:28px;margin:0;color:#104842}
+.coastBanner p{font-size:15px;margin:8px 0 24px;color:#375d5c}
+.studyPlan{margin:28px 0 22px}
+.tctop{border:0;padding:0 0 13px}
+.tctop h3,.findRow h3{font-size:20px;margin:0}
+.taskrows,#lsList:not(:empty),#board{border-radius:16px;background:white;border:1px solid var(--line);overflow:hidden}
+.studyPlan .taskrows{padding:0;gap:0}
+.studyPlan .taskrow{border:0;border-radius:0;padding:17px 22px;background:none;box-shadow:none}
+.studyPlan .taskrow+.taskrow,.sentenceRow+.sentenceRow{border-top:1px solid var(--line-2)}
+.studyPlan .taskrow:hover,.sentenceRow:hover{background:#f7fbfa}
+.studyPlan .taskrow:focus-visible{outline-offset:-3px}
+.studyPlan .tkbox{background:#e4f2ef;color:var(--brand);border-radius:50%;width:35px;height:35px;font-size:15px}
+.studyPlan .tkbox.on{background:var(--brand);color:#fff}
+.studyPlan .tkmain b{font-size:16px}
+.studyPlan .tkmain i,.studyPlan .tkgo{font-size:13px}
+.dayStats{margin:18px 0 0;color:var(--ink-3);font-size:14px}
+body.auth-mode{background:#e0f1ed!important}
+body.auth-mode #view{padding:0!important}
+body .lgcover{background:none!important;max-width:1040px!important;gap:4%!important;grid-template-columns:minmax(0,1fr) 372px!important}
+body .lgcover .lgbrand{padding:0!important}
+body .lgcover .lgbrand h1{font-size:50px!important;margin:0 0 8px!important}
+body .lgcover .lgbrand p{margin:0!important;font-size:18px!important;color:var(--ink-2)!important}
+.lgbrand .coast{display:block;width:100%;border-radius:16px;margin:10px 0 22px}
+body .lgcover .lgpanel{border:0!important;border-radius:18px!important;box-shadow:0 18px 46px #143f4021!important;background:white!important;animation:none}
+body .lgcover .lgback{box-shadow:none!important;color:var(--brand)!important;background:#ffffffcf!important}
+body .lgcover input{border-radius:9px!important;background:var(--paper)!important}
+body .lgcover #lgGo{min-height:44px}
+body .lgcover #lgSkip{color:var(--brand)!important;font-size:14px!important;min-height:36px}
+/* 长难句讲台 */
+.studio{--inset:clamp(24px,3vw,44px);overflow-wrap:anywhere}
+.boardTop{padding:23px var(--inset) 0}
+.boardTop strong{font-size:17px}
+.catName{font-size:13px;color:#10655e;background:#e1f3ed;border-radius:6px;padding:4px 9px;font-weight:600}
+.pager{margin-left:auto;gap:12px;white-space:nowrap}
+.pager .sjBtn{padding:0;width:36px;min-height:36px}
+.sourceLine,.coreLine,.cutText,.rowEn{font-family:var(--serif);text-wrap:pretty}
+.sourceLine{font-size:clamp(26px,2.15vw,34px);line-height:1.58;padding:25px var(--inset) 32px}
+.sourceLine.dense{font-size:clamp(22px,1.85vw,27px)}
+.studio .lsw{display:inline;vertical-align:baseline;line-height:inherit;font:inherit;background:none;border:0;padding:0;margin:0;overflow-wrap:anywhere;color:inherit;text-align:left;border-radius:3px}
+.studio .lsw.mine{text-decoration:underline dotted #ad6714;text-underline-offset:4px}
+.rowEn .lsw.adv,.lessonNotes .lsw.adv{text-decoration:underline dotted #a46823;text-underline-offset:4px}
+.projecting .lsw.mine{text-decoration:none}
+.studio .lsw:hover{background:#cfeee9;color:#0e5654}
+.sourceLine mark{color:#02594f;background:#c8f2e3;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:4px}
+.sourceLine.piece mark{color:#643b09;background:#ffe5ad}
+.stepRail{display:grid;grid-template-columns:repeat(5,1fr);margin:0 var(--inset);border-bottom:1px solid var(--line)}
+.stepRail button{display:flex;align-items:center;justify-content:center;gap:9px;font-size:15px;min-height:52px;border:0;background:none;color:var(--ink-3);border-bottom:3px solid transparent;padding:0}
+.stepRail button[aria-current],.stepRail button:hover{color:var(--brand);font-weight:650;background:linear-gradient(transparent,#f0faf7)}
+.stepRail button[aria-current]{border-color:var(--brand)}
+.stepRail i,.cutNav button{font:600 13px var(--sans);width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#edf2f1}
+.stepRail [aria-current] i{background:var(--brand);color:white}
+.boardAnswer{margin:24px var(--inset);line-height:1.65;font-size:17px}
+.question{display:flex;gap:12px;padding:18px 21px;border-radius:12px;background:#eef7f5}
+.question svg{width:22px;height:22px;color:var(--brand);margin-top:2px}
+.question b,.cutNav b{font-size:14px;color:var(--brand)}
+.question b{display:block;margin-bottom:4px}
+.coreLine,.cutText{font-size:1.44em;color:var(--brand-2)}
+.cutText{margin:10px 0 2px;color:#844b0b}
+.cutQuestion{display:flex;align-items:baseline;gap:9px}
+.cutQuestion svg{color:var(--brand);align-self:flex-start;margin-top:.3em}
+.lessonNotes{margin:0 var(--inset);border-top:1px solid var(--line-2);line-height:1.7}
+.lessonNotes summary{color:var(--brand);padding:14px 0;font-size:14px;cursor:pointer;width:fit-content;font-weight:600}
+.lessonNotes[open]{padding-bottom:20px}
+.lessonNotes ol{padding-left:24px}
+.lessonNotes ol li{margin-block:10px;color:var(--ink-3)}
+.lessonNotes li span{font:19px/1.55 var(--serif);color:var(--ink)}
+.lessonNotes li div{font-size:14px}
+.cutNav{gap:8px;flex-wrap:wrap}
+.cutNav button{width:36px;height:36px;font-size:15px;border:0}
+.translation{font-size:1.17em;line-height:1.8}
+.coach{font-size:.91em;margin-top:8px;color:var(--ink-3)}
+.takeaways{margin:0;padding-left:1.25em}
+.takeaways li+li{margin-top:8px}
+.takeaways li::marker{color:var(--brand)}
+.lsGloss{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:.92em;margin:16px 0}
+.lsGloss .lsw{color:var(--brand);font-weight:650}
+.boardControl{justify-content:flex-end;padding:0 var(--inset) 26px}
+.keyHelp{margin-right:auto}
+.library{margin-top:36px}
+.findRow{margin-bottom:16px}
+.findRow h3{margin-right:auto}
+.findRow small{margin-left:6px}
+.findRow select{max-width:210px;cursor:pointer}
+.lsSearch{padding:0 11px;gap:6px}
+.lsSearch input{background:none!important;border:0!important;box-shadow:none!important;width:180px;color:var(--ink);font-size:14px}
+.lsSearch:focus-within{outline:2px solid var(--brand)}
+.lsSearch input:focus-visible{outline:none!important}
+.lsSearch input::placeholder{color:var(--ink-3)}
+.sentenceRow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:14px;padding:20px 24px;align-items:center;content-visibility:auto;contain-intrinsic-size:auto 100px}
+.sentenceRow[aria-current]{background:#edf7f4}
+.rowNo{align-self:start;font:600 16px var(--sans);color:var(--brand)}
+.rowEn{font-size:18px;line-height:1.55;margin-top:6px}
+.rowInfo b{color:var(--brand);margin-left:10px}
+.sentenceRow .sjBtn{font-size:13px;color:var(--brand);padding:0 10px}
+.sentenceRow svg{width:14px}
+#lsMore{margin:18px auto}
+#lsList p{margin:24px}
+#lsClear{display:inline-flex}
+.projecting :is(#side,.agentui,.topbar,.mobilebar,.acctchip,.storewarn,#lsStart,.library),.studying .library{display:none!important}
+.projecting,.projecting #board{background:white!important}
+.projecting #view.wrap{max-width:1380px!important;padding:24px 5vw 48px!important}
+.projecting .lessonHead{border-bottom:1px solid var(--line);padding-bottom:16px;margin:0}
+.projecting h2{font-size:21px;color:var(--brand)}
+.projecting #board{--inset:0px;border:0;border-radius:0;overflow:visible}
+.projecting .sourceLine{font-size:clamp(32px,3.25vw,56px);line-height:1.5}
+.projecting .sourceLine.dense{font-size:clamp(26px,2.4vw,40px)}
+.projecting .boardAnswer{font-size:clamp(22px,1.78vw,32px)}
+.projecting .question b,.projecting .cutNav b,.projecting .stepRail button,.projecting .sjBtn{font-size:18px}
+@media(min-width:981px) and (max-height:800px){
+  .projecting #view.wrap{padding-top:12px!important}
+  .projecting .lessonHead{padding-bottom:10px}
+  .projecting .boardTop{padding-top:14px}
+  .projecting .sourceLine{padding-block:16px;font-size:min(3.05vw,5.2vh)}
+  .projecting .sourceLine.dense{font-size:min(2.3vw,4vh)}
+  .projecting .boardAnswer{margin-block:16px}
+}
+@media(max-width:980px){
+  .topbar{display:none}
+  body .mobilebar{background:white!important;box-shadow:none!important;border-bottom:1px solid var(--line)!important}
+  body .side:not(.open){visibility:hidden}
+  body .lgcover{grid-template-columns:1fr!important;display:grid!important;gap:24px!important;align-content:center;padding:74px 20px 30px!important}
+  body .lgcover .lgbrand,body .lgcover .lgpanel{width:min(100%,420px)!important;max-width:100%!important;margin:0 auto!important}
+  body .lgcover .lgbrand{display:flex!important;flex-direction:column;align-items:center;text-align:center}
+  body .lgcover .lgbrand h1{font-size:34px!important}
+  body .lgcover .lgbrand p{font-size:15px!important}
+  .lgbrand .coast{width:270px;margin:6px 0 14px}
+}
+@media(max-width:740px){
+  .studio{--inset:18px}
+  .dayTitle h2,.lessonHead h2{font-size:25px}
+  .lessonHead{flex-wrap:wrap;gap:12px;margin-bottom:16px}
+  .lessonTools{flex:1;justify-content:flex-end}
+  .lessonTools button{flex:1 0 auto}
+  .coastBanner>div{padding:23px 20px 115px}
+  .coastBanner h3{font-size:24px}
+  .coastBanner p{font-size:14px;margin:6px 0 16px}
+  .coastBanner .coast{max-width:none;width:370px;height:auto;right:-28px}
+  .studyPlan .taskrow{padding:16px 13px;gap:10px}
+  .studyPlan .tkmain b{font-size:14px}
+  .studyPlan .tkmain i,.studyPlan .tkgo{font-size:12px}
+  .boardTop{padding-top:16px;gap:6px;flex-wrap:wrap}
+  .boardTop strong{font-size:14px}
+  .catName{font-size:12px;padding:3px 6px}
+  .pager{gap:5px;font-size:12px}
+  .sourceLine,.projecting .sourceLine,.sourceLine.dense,.projecting .sourceLine.dense{font-size:22px;line-height:1.45;padding-top:18px;padding-bottom:18px}
+  .stepRail{margin:0 9px}
+  .stepRail button,.projecting .stepRail button{gap:5px;padding:6px 0 10px;flex-direction:column;font-size:13px}
+  .boardAnswer,.projecting .boardAnswer{font-size:16px;margin-block:16px}
+  .question{padding:12px;gap:7px}
+  .question svg{width:18px;height:18px}
+  .question b,.projecting .question b{font-size:14px}
+  .boardControl{padding-bottom:18px;flex-wrap:wrap}
+  .keyHelp{display:none}
+  .boardControl button,.projecting .sjBtn{font-size:14px;padding:0 12px}
+  .boardControl button{flex:1}
+  .cutNav{gap:6px}
+  .coreLine,.cutText{font-size:21px}
+  .projecting #view.wrap{padding:16px 16px 32px!important}
+  .projecting .lessonTools{flex:none}
+  .projecting h2{font-size:19px}
+  .library{margin-top:26px}
+  .findRow{flex-wrap:wrap;gap:8px}
+  .findRow select{max-width:55%;padding:0 6px}
+  .lsSearch{width:100%}
+  .lsSearch input{width:100%;font-size:16px}
+  .sentenceRow{position:relative;display:block;padding:17px}
+  .rowNo{float:left;font-size:14px;margin-right:10px}
+  .rowInfo{padding-right:70px}
+  .rowEn{font-size:17px;margin-top:14px}
+  .sentenceRow .sjBtn{position:absolute;right:12px;top:6px;border:0;background:none}
+  body:has(.studio) .agentui{top:calc(9px + env(safe-area-inset-top));right:118px;bottom:auto;z-index:48}
+  body:has(.studio) #acctChip{max-width:102px;overflow:hidden}
+  body:has(.studio) #acctChip .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  body:has(.studio) .agbtn{height:36px;width:36px;overflow:hidden;font-size:0;padding:0 8px;gap:0}
+  body:has(.studio) .agbtn svg{flex-shrink:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+/* 长难句 · 待学与已学 */
+.studio [hidden],.studying .shelf,.projecting .shelf{display:none!important}
+.shelf{margin:0 0 16px}
+.shelfBar,.shelfTabs,.shelfBar button,.starMark,.markDone,.rowActions,.rowInfo,.boardFoot{display:flex;align-items:center}
+.shelfBar{gap:14px;flex-wrap:wrap}
+.shelfBar button,.starMark,.markDone{border:none;background:none;gap:6px;min-height:40px;justify-content:center;padding:0 8px;border-radius:8px;font-size:14px;color:var(--ink-2);font-weight:550}
+.shelfTabs{background:#e4ecea;padding:4px;border-radius:12px;margin-right:auto;gap:4px}
+.shelfTabs button{padding:0 16px;min-height:35px;font-weight:600;font-size:15px}
+.shelfTabs span{font-size:13px;font-variant-numeric:tabular-nums}
+.shelfTabs button{white-space:nowrap}
+.shelfTabs [aria-pressed=true]{background:white;color:var(--brand);box-shadow:0 2px 5px #18393316}
+.shelfBar button:hover,.starMark:hover,.markDone:hover{background:#d8efe8;color:var(--brand)}
+.shelfBar select{padding:0 8px;height:40px;font-size:14px}
+.shelfBar .filterToggle{background:white;border:1px solid var(--line);padding-inline:12px}
+.shelfBar .filterToggle:is([aria-expanded=true],.filtered){color:var(--brand);border-color:#94c6b8;background:#e5f5ef}
+.shelfBar .filtered::after{content:'';width:6px;height:6px;background:var(--brand);border-radius:100%}
+.shelf #filterBox{margin:12px 0 0;flex-wrap:wrap}
+.shelf .lsSearch{flex:1;min-width:180px}
+.shelf .lsSearch input{width:100%;min-width:0}
+.starMark{width:38px;color:#667e80}
+.starMark svg{width:21px;height:21px}
+:is(.starMark,.starFilter)[aria-pressed=true]{color:#865005;background:#fff2d8}
+:is(.starMark,.starFilter)[aria-pressed=true] svg{fill:#ffcd62;stroke:#975919}
+.rankTag{display:inline-flex;align-items:center;padding:3px 8px;border-radius:6px;font-size:13px;font-weight:550;line-height:1.5;background:#edf2f5;color:#385c72;white-space:nowrap}
+.rank1{background:#f3effe;color:#67519c}
+.rank2{background:#fff0df;color:#984817}
+.boardFoot{margin:0 var(--inset);border-top:1px solid var(--line-2);align-items:flex-start;justify-content:space-between;gap:6px}
+.boardFoot .lessonNotes{border:none;margin:0;min-width:0}
+.boardFoot .lessonNotes[open]{flex:1}
+.markDone{font-size:14px;color:var(--brand);white-space:nowrap}
+.boardFoot .markDone{margin:6px 0 6px auto;background:var(--surface-2);padding:0 13px}
+.boardFoot .markDone:hover{background:#dbefe9}
+.rowActions{gap:8px;flex-wrap:wrap;justify-content:end}
+.rowInfo{gap:9px;flex-wrap:wrap}
+.rowInfo span:last-child{font-size:12px}
+.sentenceRow{grid-template-columns:34px minmax(0,1fr) auto}
+.sentenceRow .sjBtn{min-height:40px}
+.rowActions .markDone{font-size:13px}
+.emptyShelf{padding:54px 18px;display:grid;justify-items:center;text-align:center}
+.emptyShelf h3{margin:0;font-size:21px}
+.emptyShelf p{margin:10px 0 22px;line-height:1.65;color:var(--ink-3)}
+@media(min-width:741px) and (max-width:1140px){
+  .rowActions{gap:2px}
+  .shelfBar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .shelfBar .shelfTabs{justify-self:start}
+  .shelfBar .starFilter{justify-self:end}
+  .shelfTabs button{padding:0 10px}
+}
+@media(max-width:740px){
+  .shelfBar{gap:6px}
+  .shelfTabs button{padding:0 10px;font-size:14px}
+  .shelfBar select,.shelfBar .filterToggle{flex:1;font-size:13px}
+  .shelfBar .filterToggle{padding:0 6px}
+  .shelfBar .starFilter{padding-inline:4px;font-size:13px}
+  .shelf #filterBox{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;margin-top:8px}
+  .shelf #lsCategory{grid-column:2 / 4}
+  .shelf .lsSearch{grid-column:1 / 3}
+  .shelf #filterBox select{min-width:0;width:100%;max-width:100%;font-size:13px}
+  .shelf #filterBox .sjBtn{padding:0 6px;font-size:13px}
+  .shelf .lsSearch{min-width:0}
+  .shelf .lsSearch input{font-size:14px}
+  .shelf{margin-bottom:12px}
+  .lessonHead{margin-bottom:12px}
+  .boardTop{padding:12px 13px 0;gap:5px}
+  .boardTop .catName,.rankTag{font-size:12px;padding:3px 5px}
+  .boardTop .starMark{width:30px;padding:0}
+  .boardTop .pager{gap:4px}
+  .boardTop .pager .sjBtn{width:32px}
+  .boardTop .pager svg{width:16px}
+  .boardFoot:has(details[open]){flex-wrap:wrap}
+  .boardFoot .lessonNotes[open]{flex-basis:100%}
+  .boardFoot .markDone{font-size:13px;padding:0 10px}
+  .boardControl{padding-bottom:12px}
+  .rowActions{margin-top:9px;justify-content:flex-start}
+  .rowActions .sjBtn{position:static;margin-left:auto;border:1px solid var(--line);background:white}
+  .rowInfo{padding-right:0;gap:6px}
+  .rowNo{line-height:24px}
+  .rowEn{margin-top:8px}
+  .sentenceRow{padding:14px 16px}
+  .library .findRow small{font-size:12px}
+}
+@media(max-width:370px){
+  .shelfTabs button{padding:0 6px}
+  .shelfBar .starFilter{gap:3px}
+  .boardTop .pager{margin-left:auto}
+  .boardTop .catName{max-width:95px}
+  .rowActions{gap:3px}
+}
+/* 课堂工具 */
+.lessonModes,.lessonModes a,.sheetHead,.courseActions,.courseRow,.pickBar,.pickTitle,.moveButtons,.courseTitle,.courseEditor header,.homeReview,.gradeBar,#inkTools,.penGroup,.penColors{display:flex;align-items:center;gap:10px}
+.lessonModes{gap:26px;border-bottom:1px solid var(--line);margin:-7px 0 18px}
+.lessonModes a{font-size:15px;min-height:45px;gap:6px;font-weight:600;text-decoration:none;color:var(--ink-3);border-bottom:3px solid transparent}
+.lessonModes a[aria-current],.lessonModes a:hover{color:var(--brand);border-color:var(--brand)}
+#dueCount{border-radius:12px;padding:1px 7px;background:#e1ebe9;font-size:13px}
+#dueCount.dueNow{background:#ffe6bd;color:#814003}
+.studio:not([data-area=library]) :is(.shelf,.library,#lsStart),.studio:not([data-area=library]):not(.liveClass) :is(#board,.lessonTools),
+.studio:not(.liveReview) #endReview,.liveReview #project,.liveClass #classHub,.projecting .lessonModes,.liveClass .lessonModes,.studying .lessonModes{display:none!important}
+.lessonHead h2{min-width:0;overflow-wrap:anywhere}
+.liveClass .lessonTools{flex:none}
+.studio a.sjBtn,.homeReview{text-decoration:none}
+.homeReview{margin-top:14px;color:var(--brand);font-weight:600;background:#e0f1ed;padding:14px 18px;border-radius:10px}
+.homeReview:hover{background:#d0ebe4}
+.homeReview svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;margin-left:auto}
+.studySheet{border-radius:16px;border:1px solid var(--line);background:white;padding:28px var(--inset)}
+.sheetHead,.pickTitle,.courseRow{justify-content:space-between}
+.sheetHead h3,.courseEditor h3{font-size:21px;margin:0}
+.sheetHead h3 span,.courseRow small,.sheetIntro,.sheetRows time,.sheetRows li>div,.pickTitle span{color:var(--ink-3);font-size:14px;font-weight:400}
+.sheetIntro{line-height:1.75;margin:14px 0 22px}
+.sheetEmpty{text-align:center;color:var(--ink-3);padding:44px 6px;border-top:1px solid var(--line-2);line-height:1.7}
+.sheetEmpty b{display:block;font-size:19px;color:var(--ink)}
+.sheetEmpty svg{width:46px;height:46px;stroke:var(--brand);stroke-width:1.25;margin:0 0 12px}
+.sheetEmpty p{margin:8px auto 0;max-width:32em}
+.sheetRows{padding:0;list-style:none;margin:0}
+.sheetRows li{display:grid;grid-template-columns:38px 1fr auto;gap:10px}
+.sheetRows li,.courseRow,.sheetFold{border-top:1px solid var(--line-2);padding:20px 0;content-visibility:auto}
+.sheetRows p,.courseText p,.compose [lang=en]{font:18px/1.5 var(--serif);color:var(--ink);margin:6px 0 0}
+.sheetRows time{font-variant-numeric:tabular-nums;color:var(--brand)}
+.sheetNum{font-weight:650;color:var(--brand);font-variant-numeric:tabular-nums}
+.sheetFold{padding-bottom:4px}
+.sheetFold summary{font-size:16px;font-weight:600;cursor:pointer}
+.sheetFold[open] summary{margin-bottom:16px}
+.notice{background:var(--surface-2);padding:14px;color:var(--brand);border-radius:10px}
+.gradeBar{margin:0 var(--inset);padding:18px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.gradeBar b{margin-right:auto}
+.gradeBar button{flex-direction:column;min-width:112px;gap:2px;padding:8px 14px}
+.gradeBar small{font-size:12px;font-weight:400}
+.courseText{min-width:0}
+.courseText h4{margin:0;font-size:18px}
+.courseText p{display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.courseActions .sjBtn{padding-inline:10px}
+.courseActions [data-delete]{color:#a13636}
+.courseEditor{width:min(1020px,94vw);max-width:100vw;height:min(780px,90dvh);max-height:100dvh;background:#fff;color:var(--ink);border:0;border-radius:17px;padding:0;box-shadow:0 16px 60px #0d303842}
+.courseEditor::backdrop{background:#0a283587}
+body:has(.courseEditor[open]){overflow:hidden}
+.courseEditor form{padding:22px 26px 12px;display:flex;flex-direction:column;gap:16px;height:100%;min-height:0}
+.courseEditor header h3{margin-right:auto}
+.courseEditor input,.courseEditor select{height:42px;border:1px solid var(--line);border-radius:9px;padding:0 11px;min-width:0;font-size:15px;color:var(--ink);background:#fff}
+.courseEditor input{flex:1}
+.courseEditor input::placeholder{color:var(--ink-3)}
+.courseTitle{font-weight:600}
+.compose{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;flex:1;min-height:0}
+.compose section{min-height:0;min-width:0;display:flex;flex-direction:column}
+.pickTitle{min-height:48px}
+.chosenColumn .pickTitle{border-bottom:1px solid var(--line)}
+.pickScroll{overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin;scrollbar-color:#a9c5bf transparent}
+.pickScroll>p{margin:20px 0;line-height:1.7;color:var(--ink-3)}
+#optionsList>button,.picked{display:flex;align-items:flex-start;gap:12px;background:none;width:100%;padding:14px 12px;text-align:left;border:0;border-top:1px solid var(--line-2);overflow-wrap:anywhere;content-visibility:auto;contain-intrinsic-size:auto 125px}
+#optionsList>button:focus-visible{outline-offset:-3px}
+#optionsList>button:hover,#optionsList [aria-pressed=true]{background:#edf7f4}
+#optionsList>button>b{color:var(--brand);margin-left:auto;flex:none;font-size:13px}
+.pickLabel{color:var(--ink-3);font-size:13px}
+.pickLabel b{color:var(--brand);margin-right:5px}
+.compose [lang=en]{display:block;font-size:16px;line-height:1.45}
+.picked{padding-inline:0 6px}
+.moveButtons{margin-top:6px;gap:5px}
+.moveButtons button,.pickTitle button{color:var(--brand);border:none;padding:5px 8px;background:var(--surface-2);border-radius:6px;min-height:34px}
+.moveButtons button:hover,.pickTitle button:hover{background:#d7efea}
+.moveButtons [data-remove]{color:#933634;background:#fff2f0}
+.compose button:disabled,#inkTools button:disabled{opacity:.45;cursor:default}
+#editHint{min-height:16px;color:#a13636;font-size:14px;margin:0}
+#inkToggle{padding:0 11px;min-height:36px;font-size:14px;margin-left:auto}
+#inkToggle+.pager{margin-left:6px}
+#inkToggle[aria-pressed=true],#inkTools [aria-pressed=true][data-pen]{background:#146962;color:white;border-color:#146962}
+#inkZone{position:relative;isolation:isolate;margin-inline:-8px;padding-inline:8px}
+#inkZone canvas{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#inkZone canvas.inking{pointer-events:auto;cursor:crosshair;touch-action:none;user-select:none}
+#inkTools{margin:14px var(--inset) 0;gap:10px;flex-wrap:wrap;background:#eef5f3;border-radius:10px;padding:7px 10px}
+#inkTools button{font-size:14px;color:var(--ink-2);border-radius:7px;padding:0 10px;height:36px;background:none;border:0}
+#inkTools button:not(:disabled):hover{background:#d6e9e6;color:var(--ink)}
+.penGroup,.penColors{gap:2px}
+#inkTools .penColors button{width:34px;padding:0;display:grid;place-items:center}
+.penColors button::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--swatch)}
+.penColors [aria-pressed=true]::before{outline:2px solid var(--swatch);outline-offset:3px}
+#inkHint{color:var(--ink-3);font-size:13px;margin-left:auto}
+@media(max-width:760px){
+  .lessonModes{gap:0;justify-content:space-between;margin:0 0 14px}
+  .lessonModes a{font-size:14px}
+  .boardTop{flex-wrap:wrap}
+  .boardTop::after{content:"";order:2;flex-basis:100%}
+  #inkToggle{order:3;margin-left:0;min-height:36px;font-size:13px;gap:4px;padding:0 8px}
+  #inkToggle+.pager{margin-left:auto;order:4}
+  #inkTools{gap:4px;padding:6px;justify-content:space-between}
+  #inkTools button{font-size:13px;padding-inline:7px}
+  #inkTools .penColors button{width:29px}
+  #inkHint{font-size:12px}
+  .studio .boardTop #inkToggle{margin-right:auto}
+  .studio .boardTop .pager{margin-left:0}
+  .liveClass .lessonHead{flex-wrap:nowrap}
+  .studySheet{padding:18px 15px}
+  .sheetHead h3,.courseEditor h3{font-size:18px}
+  .sheetHead .sjBtn,.courseEditor .sjBtn{padding-inline:10px;font-size:14px}
+  .sheetRows li{grid-template-columns:28px 1fr;gap:6px}
+  .sheetRows time{grid-column:2}
+  .sheetRows p,.courseText p{font-size:16px}
+  .courseRow{flex-direction:column;align-items:stretch}
+  .courseActions{justify-content:flex-end;gap:6px}
+  .gradeBar{gap:5px}
+  .gradeBar b{width:100%;font-size:14px;margin-bottom:5px}
+  .gradeBar button{min-width:0;flex:1;padding:9px 3px}
+  .courseEditor{width:100vw;height:100dvh;border-radius:0}
+  .courseEditor form{padding:calc(12px + env(safe-area-inset-top)) 14px calc(6px + env(safe-area-inset-bottom));gap:9px}
+  .courseEditor header{gap:6px}
+  .courseEditor input,.courseEditor select{font-size:16px}
+  .compose{grid-template-columns:1fr;grid-template-rows:1.3fr 1fr;gap:8px}
+  .pickTitle{min-height:40px}
+  .chosenColumn{border-top:2px solid var(--brand)}
+  #optionsList>button,.picked{padding:10px 5px}
+  .moveButtons button{min-height:38px}
+}
+@media(max-width:760px) and (max-height:540px){
+  .courseEditor form{height:auto}
+  .compose{display:block}
+  .pickScroll{max-height:200px}
+}
 </style>
 </head>
 <body>
@@ -5420,10 +5715,9 @@ window.LS_DATA = {
   }
   function lsIndex(id) { return LS_ITEMS.findIndex(x => x.id === id); }
   function lsNextQueue(n) {
-    const learnFirst = LS_ITEMS.filter(x => !lsMap[x.id]);
-    const rest = LS_ITEMS.filter(x => lsMap[x.id]).sort((a, b) => (lsMap[a.id] || 0) - (lsMap[b.id] || 0));
-    return learnFirst.concat(rest).slice(0, n);
+    return lsSorted(LS_ITEMS.filter(it => !lsMap[it.id])).slice(0,n);
   }
+  function lsGoalMet(n) { return n >= LS_DAILY || lsLearnCount() === LS_ITEMS.length; }
   function lsLearnCount() { return LS_ITEMS.filter(x => lsMap[x.id]).length; }
 
   /* ---------- 小工具 ---------- */
@@ -5552,11 +5846,11 @@ window.LS_DATA = {
       ['mine', ICON.bookmark, '生词本'],
       ['method', ICON.target, '考点地图']
     ];
-    let html = '<div class="sec">学习闭环</div>';
+    let html = '<div class="sec">学习</div>';
     html += navList.slice(0, 2).map(([k, ic, t]) =>
       `<button data-nav="${k}" class="${route.view === k ? 'on' : ''}">${ic}<span>${t}</span></button>`
     ).join('');
-    html += '<div class="sec">每日任务</div>';
+    html += '<div class="sec">精读课堂</div>';
     html += navList.slice(2, 3).map(([k, ic, t]) =>
       `<button data-nav="${k}" class="${route.view === k ? 'on' : ''}">${ic}<span>${t}</span><span class="badge">${lsLearnCount()}/${LS_ITEMS.length}</span></button>`
     ).join('');
@@ -5601,7 +5895,7 @@ window.LS_DATA = {
     const tp = $('#tbPage');
     if (tp) tp.textContent = (route.view === 'paper' && route.year) ? (route.year + ' 年真题') : (PN[route.view] || '今日学习');
     const dg = dailyGet(), due = srsDueList(Object.values(vocab).map(x => ({ w: x.w }))).length;
-    const left = (dg.ls.length >= LS_DAILY ? 0 : 1) + (due ? 1 : 0) + ((dg.q || 0) >= Q_DAILY ? 0 : 1);
+    const left = (lsGoalMet(dg.ls.length) ? 0 : 1) + (due ? 1 : 0) + ((dg.q || 0) >= Q_DAILY ? 0 : 1);
     const tt = $('#tbTodayTx'); if (tt) tt.textContent = left ? '今日还剩 ' + left + ' 项' : '今日已完成';
     const tw = $('#tbWordsTx'); if (tw) tw.textContent = '生词 ' + Object.keys(vocab).length;
     const b1 = $('#tbToday'), b2 = $('#tbWords');
@@ -6314,6 +6608,7 @@ window.LS_DATA = {
     errs = store.get(K.err, {});
     try2 = store.get(K.try2, {});
     srsMap = store.get(K.srs, {}) || {};
+    lsMap = store.get(K.ls, {}) || {};
     settings = Object.assign({ annMode: false, showNote: false, showAnswer: false, retry: false, size: 19 }, store.get(K.set, {}));
     timer = store.get(K.timer, null);
     paintSaved();
@@ -6591,6 +6886,7 @@ window.LS_DATA = {
   const viewEl = () => $('#view');
 
   function render() {
+    clearLesson();
     if (route.view === 'login' && cloudSession()) {   // 已登录：不显示整页账号页，回到首页 + 小浮层
       route.view = 'home'; route.year = null;
       try { history.replaceState(null, '', '#home'); } catch (e) { }
@@ -6661,6 +6957,31 @@ window.LS_DATA = {
     return c;
   }
 
+  function coast() {
+    return `<svg aria-hidden="true" class="coast" viewBox="0 0 560 236" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="mist"><stop stop-color="#e0f1ed"/><stop offset="1" stop-color="#e0f1ed" stop-opacity="0"/></linearGradient>
+        <linearGradient id="surf" x2="0" y2="1"><stop stop-color="#a0d7ce"/><stop offset="1" stop-color="#5bb4ad"/></linearGradient>
+      </defs>
+      <circle cx="383" cy="83" r="52" fill="#ffca7f"/>
+      <path stroke="#fff" stroke-width="2" opacity=".72" d="M346 63h67m-20 5h57m-132 9h50m-210 12h52m-29-7h88m204-32h66m-52 6h30"/>
+      <path fill="#b6dfd8" d="M61 154l69-36 28 4 38-16 41 13 53-22 32 12 43-13 36 18 55-26 34 14 70-38v90z"/>
+      <path fill="#80beb8" d="M50 158l91-27 29 2 32-10 48 17 20-5 30 9 42-20 49 10 22-9 20 3 30-20 26 3 71-28v75z"/>
+      <path fill="#428f90" d="M315 153l58-12 32 3 45-16 21 1 47-16 42-31v87zM65 143l99-4 40-8 38 11 33 3 28 12H64z"/>
+      <path fill="url(#surf)" d="M0 152h560v84H0z"/>
+      <path fill="#247778" d="M424 154l42-6 42-15 22-1 30-11v37z"/>
+      <path fill="#fff0bf" opacity=".88" d="M352 153h68l-52 4 29 2-45 3 58 3-28 3 42 3-56 3 30 3-53 1 20-3-17-2 38-2-33-5 16-3-25-1 30-4z"/>
+      <path fill="#378f90" d="M57 200q96-30 209-9l113 15q53 6 181-32v62H57z"/>
+      <path fill="#1e7073" d="M134 236q109-44 203-20t223-17v37z"/>
+      <g stroke="#fff" stroke-linecap="round" opacity=".7"><path d="M168 159h82m-61 5h28m216 1h81m-47 7h20m-236 12h79m-55 4h22m105 3h37m-59 8h49m-199-4h39m210 11l43-8m-29 9l22-4m-216 24l38 2"/></g>
+      <g fill="#174c52"><path d="M229 169q48 6 107-1l-17 11h-73z"/><path d="M285 65h2v106h-2z"/><path d="M284 66l-20 5 20 4z" fill="#e07848"/></g>
+      <path fill="#fffef7" d="M281 80q-10 42-54 81 31-5 54 4zM292 90l40 70-40 5z"/>
+      <path fill="#daeae5" d="M292 90q8 39 28 68l-28 7zM281 80v85l-12-5z"/>
+      <path stroke="#174c52" stroke-linecap="round" stroke-width="2" d="M174 60q7-2 13 4 2-7 12-9m8 18q6-2 10 4 3-6 9-6m18-29q5-2 10 4 3-7 11-8m180 54q6-2 10 4 5-6 11-7"/>
+      <path fill="url(#mist)" d="M0 0h210v236H0z"/>
+    </svg>`;
+  }
+
   function renderHome() {
     const v = viewEl();
     const o = overall();
@@ -6675,7 +6996,8 @@ window.LS_DATA = {
     const sS = srsStats();
     const allW = Object.values(vocab).map(v => ({ w: v.w }));
     const dueN = srsDueList(allW).length;
-    const lsTodayN = dailyGet().ls.length;
+    const lsTodayN = dailyGet().ls.length, lsComplete = lsGoalMet(lsTodayN);
+    const reviewDue = lsReviewPlan().due.length;
     const qToday = dailyGet().q || 0;
     const last = store.get(K.last, null);
     const lastP = last && paperOf(last) ? paperOf(last) : REAL[REAL.length - 1];
@@ -6687,28 +7009,29 @@ window.LS_DATA = {
     ];
 
     v.innerHTML = `
-      <div class="pagehead dashhead">
+      <header class="dayTitle">
+        <h2>今日学习</h2>
+        <span>${new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'})}</span>
+      </header>
+      <section class="coastBanner">
+        ${coast()}
         <div>
-          <div class="eyebrow">DAILY · 2010 — 2026</div>
-          <h2 class="page">今日学习</h2>
-          <p class="sub">一条闭环：先限时做题 → 错因复盘（词汇 / 长难句 / 定位 / 选项理解）。点哪一步就直接进哪一步。</p>
+          <h3>长难句精讲</h3>
+          <p>先找主干，再把修饰语一层层放回去。</p>
+          <button class="sjBtn primary" data-go="longsent">${boardIcon} 开始讲解</button>
         </div>
-        <div class="ringbox">
-          <div class="ring" style="--p:${o.rate}%"><span><b>${o.done ? o.rate + '%' : '—'}</b><i>正确率</i></span></div>
-          <div class="ringmeta">已答 ${o.done} / ${totalQ} 题<br/>生词 ${vocabN} · 笔记 ${notesN}</div>
-        </div>
-      </div>
-
-      <div class="todaycard tasks">
+      </section>
+      ${reviewDue ? `<a class="homeReview" href="#longsent/review">智能复习 · 今天有 ${reviewDue} 个长难句待复习 ${nextIcon}</a>` : ''}
+      <div class="studyPlan">
         <div class="tctop">
-          <div class="tclb">今日任务 · ${dailyGet().date.replace(/-/g, '.')}</div>
-          <div class="tclm">三件事做完就算过了一天，不用追求满格。</div>
+          <h3>今日任务</h3>
+          <span>已完成 ${Number(lsComplete)+Number(!dueN)+Number(qToday>=Q_DAILY)} / 3 项</span>
         </div>
         <div class="taskrows">
           <button class="taskrow" id="tLs">
-            <span class="tkbox ${lsTodayN >= LS_DAILY ? 'on' : ''}">${lsTodayN >= LS_DAILY ? '✓' : lsTodayN}</span>
-            <span class="tkmain"><b>长难句 ${lsTodayN} / ${LS_DAILY} 句</b><i>${lsTodayN >= LS_DAILY ? '今天的已经拆完' : '主干 → 意群 → 译文 · 约 5 分钟'}</i></span>
-            <span class="tkgo">${lsTodayN >= LS_DAILY ? '已完成' : '去拆 →'}</span>
+            <span class="tkbox ${lsComplete ? 'on' : ''}">${lsComplete ? '✓' : lsTodayN}</span>
+            <span class="tkmain"><b>长难句 ${lsTodayN} / ${LS_DAILY} 句</b><i>${lsComplete ? '今天的已经拆完' : '从主干到译文，每日精读 3 句'}</i></span>
+            <span class="tkgo">${lsComplete ? '已完成' : '去精读 →'}</span>
           </button>
           <button class="taskrow" id="tVocab">
             <span class="tkbox ${dueN ? '' : 'on'}">${dueN ? dueN : '✓'}</span>
@@ -6722,6 +7045,7 @@ window.LS_DATA = {
           </button>
         </div>
       </div>
+      <p class="dayStats">已答 ${o.done} / ${totalQ} 题　正确率 ${o.done ? o.rate+"%" : "—"}　生词 ${vocabN}　笔记 ${notesN}</p>
 
       <div class="flow">
         ${steps.map(s => `
@@ -7185,233 +7509,934 @@ window.LS_DATA = {
 
   /* ---------------- 考点地图 ---------------- */
   /* ---------------- 英语长难句 ---------------- */
-  let lsCat = '全部';
-  let lsShow = 20;
-  const LS_PAGE = 20;
-
-  /* 长难句：可点的词 + 主干高亮 */
-  function lsKeyWords(it) {
-    const set = new Set();
-    ((it.trunk || '').match(/[A-Za-z][A-Za-z'-]*/g) || []).forEach(w => {
-      const l = w.toLowerCase();
-      if (l.length > 2) set.add(l);
-    });
-    return set;
+  const lsPrompts = {
+    '定语从句': '先找主句的谓语。哪些部分只是在补充说明名词？',
+    '状语从句': '哪一部分讲主要事件？其余部分交代了什么条件或背景？',
+    '名词性从句': '把从句换成一个名词试试。它占了句中哪个位置？',
+    '非谓语': '哪些动词带有时态？哪个动词是主句的谓语？',
+    '插入语与同位语': '先跳过补充说明，剩下的部分能连成一句话吗？',
+    '倒装与强调': '试着还原成普通陈述句。作者特别突出了什么？',
+    '并列与比较': '连接词两边，哪两个成分在并列或比较？',
+    '分隔结构': '读完主语后，隔了多少词才读到它的谓语？',
+    '长复杂句': '先找连接词和谓语。哪个分句说出了主要意思？',
+    '修饰语多': '先遮住修饰语。句子最核心的意思是什么？',
+    '插入语·分隔': '跳过插入的部分，前后哪些成分可以接起来？',
+    '成分省略': '对照前后结构，哪里可以补出省略的词？',
+    '多枝共干': '找出并列的部分。它们共用了什么成分？',
+    '改变语序': '按常规语序重读一次，主语和谓语分别在哪里？',
+    '否定结构': '找出否定词。它否定的是整句话，还是某个成分？',
+    '比较结构': '比较的双方是谁？比较的是哪一点？'
+  };
+  const lessonSteps = ['读原句', '抓主干', '拆意群', '看译文', '记考点'];
+  const boardIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M7 12l4-4 3 3 3-3"/></svg>';
+  const prevIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+  const nextIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+  const askIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H10l-5 4v-4H4zM9 9a3 3 0 1 1 5 2l-2 1m0 2v.1"/></svg>';
+  let lsKeysOff = null;
+  function clearLesson() {
+    if (stopInk) { stopInk(); stopInk = null; }
+    if (lsKeysOff) document.removeEventListener('keydown', lsKeysOff, true);
+    lsKeysOff = null;
+    document.body.classList.remove('projecting','studying');
   }
-  function lsWordHTML(text, keys) {
-    const re = /[A-Za-z][A-Za-z'-]*/g;
-    let out = '', last = 0, m;
-    while ((m = re.exec(text))) {
-      out += esc(text.slice(last, m.index));
-      const w = m[0], low = w.toLowerCase(), cls = ['lsw'];
-      if (keys && keys.has(low)) cls.push('k');
-      const lv = lvOf(low);
-      if (lv === 'adv') cls.push('adv'); else if (lv === 'core') cls.push('core');
-      if (vocab[low]) cls.push('mine');
-      out += `<span class="${cls.join(' ')}" data-lw="${esc(w)}">${esc(w)}</span>`;
-      last = m.index + w.length;
+
+  // Keep the original punctuation. Match phrases in order, including gaps marked by ellipses.
+  const lsTokens = s => Array.from(s.matchAll(/[A-Za-z0-9]+(?:[’'-][A-Za-z0-9]+)*/g),
+    m => ({ raw:m[0], key:m[0].toLowerCase().replace(/’/g,"'"), pos:m.index }));
+  function phraseRanges(tokens, text, start = 0) {
+    const ranges = [];
+    for (const piece of text.split(/…+|\.{3,}/)) {
+      const part = lsTokens(piece);
+      if (!part.length) continue;
+      const found = tokens.findIndex((_, i) => i >= start && part.every((w,j) => tokens[i+j]?.key === w.key));
+      if (found < 0) return [];
+      start = found + part.length;
+      ranges.push([found, start]);
     }
-    return out + esc(text.slice(last));
+    return ranges;
+  }
+  // Some outlines omit modifiers without printing an ellipsis. Only accept a complete
+  // ordered match, and skip ambiguous tokens unless both directions agree.
+  function outlineRanges(tokens, text) {
+    const exact = phraseRanges(tokens, text);
+    if (exact.length) return exact;
+    const target = lsTokens(text);
+    const positions = [];
+    let left = 0, right = tokens.length - 1;
+    for (const {key} of target) {
+      while (left < tokens.length && tokens[left].key !== key) left++;
+      if (left === tokens.length) return [];
+      positions.push(left++);
+    }
+    for (let i = target.length-1; i >= 0; i--) {
+      while (right >= 0 && tokens[right].key !== target[i].key) right--;
+      if (right-- !== positions[i]) positions[i] = -1;
+    }
+    const spans = [];
+    for (const pos of positions) {
+      if (pos < 0) continue;
+      const last = spans[spans.length-1];
+      if (last && pos === last[1]) last[1]++;
+      else spans.push([pos,pos+1]);
+    }
+    return spans;
+  }
+  function cutRanges(tokens, cuts) {
+    let cursor = 0;
+    return cuts.map(([text]) => {
+      let ranges = phraseRanges(tokens, text, cursor);
+      if (!ranges.length) ranges = outlineRanges(tokens, text);
+      if (ranges.length) cursor = ranges[ranges.length-1][1];
+      return ranges;
+    });
+  }
+  // Some notes paraphrase a clause or restore normal word order. Mark the source
+  // wording separately so that the original and the paraphrase stay distinct.
+  const originalCores = {
+    ls26:'So rapid has been the growth of online shopping that',
+    ls27:'Not until the results were published did the public learn',
+    ls28:'Only when the data were re-examined did it become clear',
+    ls29:'It is not the technology itself but the way it is used that determines',
+    ls30:'Had the warnings been taken seriously, the crisis might have been avoided',
+    ls33:'No less important than the money … is the freedom',
+    ls40:'Whether the measures will work depends less on their design than on whether',
+    k252:'It was a war the queen and her more prudent counselors wished to avoid … and were determined … to postpone',
+    k272:'Postmodern architecture is not concerned with the easy goal … but with the more subtle and difficult aim',
+    k302:'The … finding … has necessitated a complete overhaul',
+    k304:'critics … mistook for simplemindedness the surface',
+    k308:'the city came … to be viewed as an unimpressed theater town',
+    k312:'Having sufficient income … constituted … a material independence',
+    k328:'Observable … is a withdrawal of belief',
+    k334:'The discovery … is so simple … that there is a tendency to underrate its significance',
+    k335:'there is evidence … to suggest that … mechanization has served to reinforce some of the traditional roles',
+    k341:'A recent survey shows that … women are participating in only seventy-four percent',
+    k357:'The simplicity … is also its undoing',
+    k362:'The current demand … seems to ask not for the development … but for disciplined and productive workers'
+  };
+  function lsWordHTML(text, ranges = []) {
+    const tokens = lsTokens(text);
+    let html = '', last = 0;
+    tokens.forEach(({raw, pos, key},i) => {
+      html += esc(text.slice(last,pos));
+      if (ranges.some(([a]) => a === i)) html += '<mark>';
+      const w = esc(raw);
+      const tag = vocab[key] ? ' mine' : lvOf(key) === 'adv' ? ' adv' : '';
+      html += /[a-z]/i.test(raw) ? `<button class="lsw${tag}" data-lw="${w}">${w}</button>` : w;
+      if (ranges.some(([,b]) => b === i+1)) html += '</mark>';
+      last = pos + raw.length;
+    });
+    return html + esc(text.slice(last));
   }
   function lsWordsChips(str) {
     if (!str) return '';
-    const items = str.split(/[；;]/).map(s => s.trim()).filter(Boolean).map(s => {
-      const m = s.match(/^([A-Za-z][A-Za-z'’\- ]*?)\s+(.+)$/);
-      if (!m) return `<span class="lsword plain">${esc(s)}</span>`;
-      return `<span class="lsword"><b data-lw="${esc(m[1].trim())}">${esc(m[1].trim())}</b><i>${esc(m[2])}</i></span>`;
-    }).join('');
-    return `<div class="lswords"><span class="lb">生词</span>${items}</div>`;
+    return `<div class="lsGloss">${str.split(/[；;]/).filter(Boolean).map(s => {
+      const m = s.trim().match(/^([A-Za-z][A-Za-z'’\- ]*?)\s+(.+)$/);
+      return m ? `<span><button class="lsw" data-lw="${esc(m[1])}">${esc(m[1])}</button> ${esc(m[2])}</span>` : esc(s);
+    }).join('')}</div>`;
   }
-  function bindLsWords(v) {
-    if (v._lswBound) return;
-    v._lswBound = true;
-    v.addEventListener('click', ev => {
-      const el = ev.target.closest('[data-lw]');
-      if (!el || !v.contains(el)) return;
-      ev.stopPropagation();
-      ev.preventDefault();
-      showPop(el.dataset.lw, ev.clientX, ev.clientY);
-    }, true);
+  // Relative difficulty within this collection, not an exam grade.
+  const lsLevels = ['基础','进阶','挑战'];
+  const lsRanks = new Map(LS_ITEMS.map((it,index) => {
+    const words = lsTokens(it.en);
+    const advanced = words.filter(t => lvOf(t.key) === 'adv').length;
+    const clauses = it.cuts.filter(([,role]) => /从句|分词|插入|非谓语|省略/.test(role)).length;
+    const inversion = /倒装|改变语序|成分省略/.test(it.cat);
+    const score = words.length + 3 * (it.cuts.length-1) + 2 * clauses +
+      Math.min(advanced,6) + (inversion ? 12 : 0);
+    return [it.id,{index,score,level:score<35 ? 0 : score<44 ? 1 : 2}];
+  }));
+  function lsSorted(items, order = 'easy') {
+    return items.slice().sort((a,b) => {
+      const x = lsRanks.get(a.id), y = lsRanks.get(b.id);
+      if (order === 'original') return x.index-y.index;
+      if (order === 'recent') return lsMap[b.id]-lsMap[a.id] || x.index-y.index;
+      return (x.score-y.score)*(order === 'hard' ? -1 : 1) || x.index-y.index;
+    });
   }
-  let lsKeysOff = null;
+  const starIcon = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3.1 6.35 7 1-5.05 4.95 1.2 7L12 18l-6.25 3.3 1.2-7L1.9 9.35l7-1Z"/></svg>';
+  const tickIcon = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>';
+  // 板书只在当前课堂保留，不写入学习记录。圈线跟随单词，手写笔迹以最近的词为锚点。
+  const penIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16 16 4a2.83 2.83 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg>';
+  let stopInk = null;
+  function lessonInk() {
+    const palette = [['红色','#c63732'],['蓝色','#1655bb'],['绿色','#087958'],['紫色','#833ca0']];
+    const pages = new Map();
+    let active = false, tool = 'pen', color = palette[0][1];
+    function attach(id) {
+      const zone = $('#inkZone'), line = $('.sourceLine',zone), canvas = $('canvas',zone);
+      const words = $$('.lsw', line), ctx = canvas.getContext('2d');
+      const panel = $('#inkTools'), toggle = $('#inkToggle');
+      if (!pages.has(id)) pages.set(id,[]);
+      const history = pages.get(id);
+      let boxes = [], draft = null, pointer = null, width = 1, height = 1;
+      function measure() {
+        const rect = canvas.getBoundingClientRect(), scale = Math.min(devicePixelRatio || 1, 2);
+        width = rect.width; height = rect.height;
+        if (!width || !height) return;
+        canvas.width = Math.round(width*scale); canvas.height = Math.round(height*scale);
+        ctx.setTransform(scale,0,0,scale,0,0);
+        boxes = words.map(el => {
+          const r = el.getBoundingClientRect();
+          return {x:r.left-rect.left,y:r.top-rect.top,w:r.width,h:r.height};
+        });
+        redraw();
+      }
+      function nearest(x,y) {
+        let best = Infinity, answer = 0;
+        boxes.forEach((b,i) => {
+          const dist = Math.max(b.x-x,0,x-b.x-b.w)**2 + Math.max(b.y-y,0,y-b.y-b.h)**2;
+          if (dist < best) { best = dist; answer = i; }
+        });
+        return answer;
+      }
+      function paint(stroke) {
+        const b = boxes[stroke.start];
+        if (!b) return;
+        ctx.strokeStyle = stroke.color;
+        ctx.lineWidth = Math.max(2,Math.min(4,b.h/12));
+        ctx.lineCap = ctx.lineJoin = 'round';
+        if (stroke.tool === 'pen') {
+          ctx.beginPath();
+          for (const [dx,dy] of stroke.points) ctx.lineTo(b.x+dx*b.h,b.y+dy*b.h);
+          if (stroke.points.length === 1) {
+            const [dx,dy] = stroke.points[0];
+            ctx.lineTo(b.x+dx*b.h+.2,b.y+dy*b.h);
+          }
+          ctx.stroke();
+          return;
+        }
+        // Split a selection at every line break so it can reflow with the text.
+        const rows = [];
+        for (let i=Math.min(stroke.start,stroke.end);i<=Math.max(stroke.start,stroke.end);i++) {
+          const word = boxes[i], prev = rows[rows.length-1];
+          if (!word) continue;
+          if (prev && Math.abs(prev.y-word.y)<3) prev.w = word.x+word.w-prev.x;
+          else rows.push({...word});
+        }
+        for (const r of rows) {
+          ctx.beginPath();
+          if (stroke.tool === 'ring') ctx.ellipse(r.x+r.w/2,r.y+r.h/2,r.w/2+5,r.h*.52,0,0,2*Math.PI);
+          else { ctx.moveTo(r.x,r.y+r.h-1); ctx.lineTo(r.x+r.w,r.y+r.h-1); }
+          ctx.stroke();
+        }
+      }
+      function redraw() {
+        ctx.clearRect(0,0,width,height);
+        for (let i=history.lastIndexOf(null)+1;i<history.length;i++) paint(history[i]);
+        if (draft) paint(draft);
+      }
+      function controls() {
+        toggle.setAttribute('aria-pressed',active);
+        toggle.lastElementChild.textContent = active ? '收笔' : '板书模式';
+        panel.hidden = !active;
+        canvas.classList.toggle('inking',active);
+        line.inert = active && tool === 'pen';
+        zone.classList.toggle('pickWord',active && tool !== 'pen');
+        $$('[data-pen]',panel).forEach(b=>b.setAttribute('aria-pressed',b.dataset.pen === tool));
+        $$('[data-color]',panel).forEach(b=>b.setAttribute('aria-pressed',b.dataset.color === color));
+        $('#inkUndo').disabled = !history.length;
+        $('#inkClear').disabled = !history.length || history[history.length-1] === null;
+        $('#inkHint').textContent = tool === 'pen' ? '在原句上书写，收笔后可查词' : '点一个词，或拖过一组词';
+      }
+      function add(stroke) {
+        history.push(stroke);
+        redraw(); controls();
+      }
+      panel.innerHTML = `<div class="penGroup">${[['pen','画笔'],['line','下划线'],['ring','圈词']].map(([k,t])=>`<button data-pen="${k}">${t}</button>`).join('')}</div>
+        <div class="penColors">${palette.map(([name,c])=>`<button aria-label="${name}" title="${name}" data-color="${c}" style="--swatch:${c}"></button>`).join('')}</div>
+        <button id="inkUndo">撤销</button><button id="inkClear">清空</button><span id="inkHint"></span>`;
+      toggle.onclick = () => {
+        active = !active;
+        closePop(); controls(); measure();
+        if (active) observer.observe(zone);
+      };
+      panel.onclick = e => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        if (btn.dataset.pen) tool = btn.dataset.pen;
+        if (btn.dataset.color) color = btn.dataset.color;
+        if (btn.id === 'inkUndo') history.pop();
+        if (btn.id === 'inkClear') history.push(null);
+        controls(); redraw();
+      };
+      line.onclick = e => {
+        if (!active || tool === 'pen') return;
+        const start = words.indexOf(e.target.closest('.lsw'));
+        if (start >= 0) { e.stopPropagation(); add({tool,color,start,end:start}); }
+      };
+      function sample(e) {
+        const r = canvas.getBoundingClientRect();
+        const x = e.clientX-r.left, y = e.clientY-r.top;
+        if (!draft) draft = {tool,color,start:nearest(x,y),points:[]};
+        const b = boxes[draft.start];
+        if (draft.tool === 'pen') draft.points.push([(x-b.x)/b.h,(y-b.y)/b.h]);
+        else draft.end = nearest(x,y);
+        redraw();
+      }
+      canvas.onpointerdown = e => {
+        if (!active || e.button !== 0 || pointer !== null || !boxes.length) return;
+        e.preventDefault(); pointer = e.pointerId; canvas.setPointerCapture(pointer); sample(e);
+      };
+      canvas.onpointermove = e => { if (e.pointerId === pointer) sample(e); };
+      canvas.onpointerup = e => {
+        if (e.pointerId !== pointer) return;
+        sample(e);
+        const stroke = draft;
+        pointer = draft = null;
+        add(stroke);
+      };
+      canvas.onlostpointercapture = canvas.onpointercancel = e => {
+        if (e.pointerId === pointer) { draft = pointer = null; redraw(); }
+      };
+      const observer = new ResizeObserver(measure);
+      stopInk = () => observer.disconnect();
+      controls();
+      if (active || history.length) { measure(); observer.observe(zone); }
+    }
+    return {attach,reset(){ active = false; pages.clear(); }};
+  }
 
-  function lsCardHTML(it, idx, open) {
-    const done = !!lsMap[it.id];
-    const keys = lsKeyWords(it);
-    return `<div class="lsitem ${open ? 'open' : ''}" data-ls="${it.id}">
-      <div class="lshead" data-lstog="${it.id}">
-        <span class="lsno">${pad2(idx + 1)}</span>
-        <span class="lsmain">
-          <span class="lsen">${lsWordHTML(it.en, keys)}</span>
-          <span class="lsmeta">
-            <span class="lstype">${esc(it.cat)}</span>
-            <span class="lsdone ${done ? 'on' : ''}">${done ? '已学' : '未学'}</span>
-            <span class="lsopenbtn">看拆解</span>
-          </span>
-        </span>
-        <span class="lsarr">▾</span>
-      </div>
-      <div class="lsbody">
-        <div class="lstrunk"><b>主干</b><span>${lsWordHTML(it.trunk, keys)}</span></div>
-        <div class="lscuts">
-          ${it.cuts.map(([t, r]) => `<div class="lscut ${/主句|谓语/.test(r) ? 'main' : ''}"><span class="role">${esc(r)}</span><span class="tx">${lsWordHTML(t, keys)}</span></div>`).join('')}
-        </div>
-        <div class="lscn"><b>译文</b>${esc(it.cn)}</div>
-        ${lsWordsChips(it.words)}
-        <div class="lstips"><b>考点</b>${it.tips.map(x => `<span class="tip">${esc(x)}</span>`).join('')}</div>
-      </div>
+  const reviewKey = 'e2.lsReview', courseKey = 'e2.lsCourses';
+  const reviewGaps = [1,2,4,8]; // On-time reviews fall on days 1, 3, 7 and 15.
+  function plusDays(t,days) {
+    const d = new Date(t);
+    d.setHours(12,0,0,0);
+    d.setDate(d.getDate()+days);
+    return todayKey(d);
+  }
+  function lsReviewPlan() {
+    const log = store.get(reviewKey,{}), now = todayKey();
+    const due = [], later = [], complete = [];
+    for (const it of LS_ITEMS) {
+      const since = lsMap[it.id];
+      if (!since) continue;
+      const record = log[it.id];
+      const state = record?.since === since ? record : {since,stage:0,due:plusDays(since,1)};
+      const group = state.stage >= reviewGaps.length ? complete : state.due <= now ? due : later;
+      group.push({it,...state});
+    }
+    for (const group of [due,later]) group.sort((a,b)=>a.due.localeCompare(b.due));
+    return {due,later,complete};
+  }
+  function gradeSentence(it,rating) {
+    const log = store.get(reviewKey,{}), since = lsMap[it.id];
+    const old = log[it.id]?.since === since ? log[it.id].stage : 0;
+    const stage = rating === 'again' ? 0 : rating === 'hard' ? old : old+1;
+    const due = stage === 4 ? null : plusDays(Date.now(),rating === 'hard' ? 1 : reviewGaps[stage]);
+    log[it.id] = {since,stage,due};
+    store.set(reviewKey,log);
+    return due ? '下次复习　'+due : '已完成四轮复习';
+  }
+  function reviewList(hub,start,notice = '') {
+    const {due,later,complete} = lsReviewPlan();
+    const rows = group => group.map(({it,due,stage})=>`<li>
+      <span class="sheetNum">${pad2(lsIndex(it.id)+1)}</span>
+      <div><b>${esc(it.cat)}</b>　${stage === 4 ? '已巩固' : '第 '+(stage+1)+' 轮'}
+      <p lang="en">${esc(it.en)}</p></div>
+      <time>${!due ? '已完成' : due === todayKey() ? '今天' : due < todayKey() ? '已到期 · '+due : due}</time>
+    </li>`).join('');
+    hub.innerHTML = `<section class="studySheet">
+      <div class="sheetHead"><h3>今日待复习 <span>${due.length} 句</span></h3>
+      ${due.length ? '<button class="sjBtn primary" id="beginReview">开始复习</button>' : '<a class="sjBtn" href="#longsent">去学新句</a>'}</div>
+      <p class="sheetIntro">标为已学后，在第 1、3、7、15 天复习。按时记住就进入下一轮，忘了则明天从第一轮开始。</p>
+      ${notice ? `<p class="notice" role="status">${esc(notice)}</p>` : ''}
+      ${due.length ? `<ol class="sheetRows">${rows(due)}</ol>` : `<div class="sheetEmpty"><b>${later.length || complete.length ? '今天没有待复习的句子' : '先学一句，再来复习'}</b>
+        <p>${later.length ? '下一次复习在 '+later[0].due : complete.length ? '已学的句子都完成了四轮复习。' : '在句库里点击「标为已学」，明天这里就会有复习任务。'}</p></div>`}
+      ${later.length ? `<details class="sheetFold" ${due.length?'':'open'}><summary>接下来要复习的 ${later.length} 句</summary><ol class="sheetRows">${rows(later)}</ol></details>` : ''}
+      ${complete.length ? `<details class="sheetFold"><summary>已巩固 ${complete.length} 句</summary><ol class="sheetRows">${rows(complete)}</ol></details>` : ''}
+    </section>`;
+    if (due.length) $('#beginReview',hub).onclick = () => start(due.map(r=>r.it));
+  }
+  function gradeBar(it) {
+    const entry = store.get(reviewKey,{})[it.id];
+    const stage = entry?.since === lsMap[it.id] ? entry.stage : 0;
+    return `<div class="gradeBar"><b>第 ${stage+1} 轮 · 还记得吗？</b>
+      <button class="sjBtn" data-grade="again">忘了<small>明天重新学</small></button>
+      <button class="sjBtn" data-grade="hard">模糊<small>明天再练</small></button>
+      <button class="sjBtn primary" data-grade="ok">记得<small>${stage===3?'完成四轮':reviewGaps[stage+1]+' 天后复习'}</small></button>
     </div>`;
   }
 
-  function renderLongSent() {
-    const v = viewEl();
-    if (lsKeysOff) { document.removeEventListener('keydown', lsKeysOff); lsKeysOff = null; }
-    const d = dailyGet();
-    const doneToday = d.ls.length;
-    const learned = lsLearnCount();
-    const pool = lsCat === '全部' ? LS_ITEMS
-      : lsCat === '我写的 40 句' ? LS_MINE
-        : LS_ITEMS.filter(x => x.cat === lsCat);
-    const shown = pool.slice(0, lsShow);
-    const list = shown.map(it => ({ it, i: LS_ITEMS.indexOf(it) }));
-
-    v.innerHTML = `
-      <div class="pagehead">
-        <div class="eyebrow">LONG SENTENCES · 自写 8 类 + 分类练习 8 部分 · ${LS_ITEMS.length} 句</div>
-        <h2 class="page">英语长难句</h2>
-        <p class="sub">一句话拆成：主干 → 意群 → 译文 → 考点。每天 ${LS_DAILY} 句，先自己划主谓宾，再点开对照。</p>
-      </div>
-
-      <div class="lslegend">
-        <span>句子里任何一个词都能点：查音标、释义、真题例句，一秒加入生词本</span>
-        <i class="g1">主干词</i><i class="g2">进阶词</i><i class="g3">已在生词本</i>
-      </div>
-
-      <div class="todaycard lsday">
-        <div class="tcl">
-          <div class="tclb">今日长难句 · 第 ${doneToday >= LS_DAILY ? LS_DAILY : doneToday + 1} / ${LS_DAILY} 句</div>
-          <div class="tcln">${doneToday}<span> / ${LS_DAILY} 句 · 累计 ${learned} / ${LS_ITEMS.length}</span></div>
-          <div class="tclm">${doneToday >= LS_DAILY ? '今天的三句已经完成，想多练可以继续。' : doneToday ? '还差 ' + (LS_DAILY - doneToday) + ' 句，五分钟能看完。' : '今天还没开始，挑三句拆一拆。'}</div>
+  // Course order uses stable sentence IDs, independent of progress and library sort.
+  function courseList(hub, launch) {
+    const courses = store.get(courseKey,{});
+    const byId = new Map(LS_ITEMS.map(it=>[it.id,it]));
+    const saved = Object.entries(courses).filter(([,c])=>c && Array.isArray(c.ids)).sort((a,b)=>b[1].at-a[1].at);
+    function editor(key) {
+      const source = courses[key];
+      const selected = [...new Set((source?.ids || []).filter(id=>byId.has(id)))];
+      const stars = store.get('e2.lsStars',{});
+      const items = lsSorted(LS_ITEMS);
+      const modal = document.createElement('dialog');
+      modal.className = 'courseEditor';
+      modal.setAttribute('aria-labelledby','editTitle');
+      modal.innerHTML = `<form id="lessonForm">
+        <header><h3 id="editTitle">${source ? '编辑课程' : '新建课程'}</h3><button type="button" class="sjBtn" id="cancelCourse">取消</button>
+          <button type="submit" class="sjBtn primary">保存课程</button></header>
+        <label class="courseTitle">课程名称<input id="courseName" name="course" maxlength="60" autocomplete="off" required placeholder="例如：第一课 · 找准主句谓语"></label>
+        <div class="compose">
+          <section class="poolColumn">
+            <div class="pickBar">
+              <input type="search" id="courseSearch" name="find" autocomplete="off" aria-label="搜索句库" placeholder="搜编号、原句或句式…">
+              <select id="courseScope" aria-label="筛选句库">
+                <option value="">全部句子</option><option value="star">星标句</option><option value="done">已学</option><option value="new">待学</option>
+                ${lsLevels.map((n,i)=>`<option value="${i}">${n}</option>`).join('')}
+              </select>
+            </div>
+            <div class="pickTitle"><b id="available"></b><button type="button" id="quickPick">添加前 5 句</button></div>
+            <div class="pickScroll" id="optionsList"></div>
+          </section>
+          <section class="chosenColumn">
+            <div class="pickTitle"><b id="chosenCount" aria-live="polite"></b><span>按此顺序讲解</span></div>
+            <div class="pickScroll" id="chosenList"></div>
+          </section>
         </div>
-        <button class="btn on" id="lsStart">${doneToday >= LS_DAILY ? '再练 3 句 →' : doneToday ? '继续今天的 ' + (LS_DAILY - doneToday) + ' 句 →' : '开始今天的 3 句 →'}</button>
-      </div>
-
-      <div class="lscats">
-        <button class="lscat ${lsCat === '全部' ? 'on' : ''}" data-cat="全部">全部 ${LS_ITEMS.length}</button>
-        <button class="lscat ${lsCat === '我写的 40 句' ? 'on' : ''}" data-cat="我写的 40 句">自写 ${LS_MINE.length} 句</button>
-        <span class="lsgrp">我的 8 类</span>
-        ${LS.cats.map(c => `<button class="lscat ${lsCat === c ? 'on' : ''}" data-cat="${esc(c)}">${esc(c)} ${LS_ITEMS.filter(x => x.cat === c).length}</button>`).join('')}
-        <span class="lsgrp">分类练习 8 部分</span>
-        ${LS_CATS.slice(LS.cats.length).map(c => `<button class="lscat ${lsCat === c ? 'on' : ''}" data-cat="${esc(c)}">${esc(c)} ${LS_ITEMS.filter(x => x.cat === c).length}</button>`).join('')}
-      </div>
-
-      <div class="lslist">
-        ${list.map(({ it, i }) => lsCardHTML(it, i, false)).join('')}
-      </div>
-      ${pool.length > lsShow ? `<div class="lsmore"><button class="btn" id="lsMore">继续往下看（还有 ${pool.length - lsShow} 句）</button></div>` : ''}
-      <p class="fineprint">自写 40 句按英语二阅读常见句式编写、非真题原句；其余 ${LS_BOOK.length} 句取自《考研英语长难句分类练习》，按原书八个部分重新分节，拆分与考点为站内自写。</p>`;
-
-    $('#lsStart', v).onclick = () => {
-      const need = Math.max(LS_DAILY - doneToday, LS_DAILY);
-      lsStudy(lsNextQueue(need));
-    };
-    $$('.lscat', v).forEach(b => b.onclick = () => { lsCat = b.dataset.cat; lsShow = LS_PAGE; renderLongSent(); });
-    const more = $('#lsMore', v);
-    if (more) more.onclick = () => { lsShow += LS_PAGE; renderLongSent(); };
-    bindLsWords(v);
-    $$('[data-lstog]', v).forEach(b => b.onclick = () => {
-      const el = b.closest('.lsitem');
-      el.classList.toggle('open');
-      const btn = $('.lsopenbtn', el);
-      if (btn) btn.textContent = el.classList.contains('open') ? '收起' : '看拆解';
-      if (el.classList.contains('open') && !lsMap[b.dataset.lstog]) {
-        lsMap[b.dataset.lstog] = Date.now();
-        store.set(K.ls, lsMap);
-        buildSide();
+        <p id="editHint" role="alert"></p>
+      </form>`;
+      hub.append(modal);
+      const name = $('#courseName',modal), search = $('#courseSearch',modal), scope = $('#courseScope',modal);
+      const hint = $('#editHint',modal), pool = $('#optionsList',modal), chosen = $('#chosenList',modal);
+      name.value = source?.name || '';
+      const label = it => `<span class="pickLabel"><b>${pad2(lsIndex(it.id)+1)}</b> ${esc(it.cat)} · ${lsLevels[lsRanks.get(it.id).level]}${stars[it.id]?' · 星标':''}</span>
+        <span lang="en">${esc(it.en)}</span>`;
+      let matches = [];
+      function refresh() {
+        hint.textContent = '';
+        const q = search.value.trim().toLowerCase();
+        matches = items.filter(it => {
+          const s = scope.value;
+          if (s === 'star' && !stars[it.id] || s === 'done' && !lsMap[it.id] || s === 'new' && lsMap[it.id]) return false;
+          if (/^\d$/.test(s) && lsRanks.get(it.id).level !== Number(s)) return false;
+          return /^\d+$/.test(q) ? lsIndex(it.id)+1 === Number(q) :
+            [it.en,it.cn,it.cat].some(text=>text.toLowerCase().includes(q));
+        });
+        $('#available',modal).textContent = '句库 · '+matches.length+' 句';
+        $('#chosenCount',modal).textContent = '已选 '+selected.length+' 句';
+        $('#quickPick',modal).disabled = matches.every(it=>selected.includes(it.id));
+        pool.innerHTML = matches.map(it=>`<button type="button" data-pick="${it.id}" aria-pressed="${selected.includes(it.id)}">
+          <span>${label(it)}</span><b>${selected.includes(it.id)?'已选':'添加'}</b></button>`).join('') || '<p>没有匹配的句子，试试其他编号或筛选条件。</p>';
+        chosen.innerHTML = selected.map((id,i)=>`<div class="picked">
+          <span class="sheetNum">${i+1}</span>
+          <div>${label(byId.get(id))}<div class="moveButtons">
+            <button type="button" data-up="${i}" ${i===0?'disabled':''}>上移</button>
+            <button type="button" data-down="${i}" ${i===selected.length-1?'disabled':''}>下移</button>
+            <button type="button" data-remove="${i}">移除</button>
+          </div></div></div>`).join('') || '<p>从句库添加例句，建议每节课选 5 到 10 句。</p>';
+      }
+      function cancel() {
+        if ((name.value !== (source?.name || '') || JSON.stringify(selected)!==JSON.stringify(source?.ids || [])) &&
+            !confirm('放弃未保存的课程修改？')) return;
+        modal.close();
+      }
+      modal.oncancel = e=>{e.preventDefault();cancel();};
+      modal.onclose = ()=>modal.remove();
+      $('#cancelCourse',modal).onclick = cancel;
+      search.oninput = scope.onchange = () => {refresh(); pool.scrollTop=0;};
+      search.onkeydown = e => {if (e.key === 'Enter') e.preventDefault();};
+      name.oninput = ()=>name.setCustomValidity('');
+      modal.onclick = e => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        const {pick,up,down,remove} = btn.dataset;
+        if (pick) {
+          const i=selected.indexOf(pick);
+          if (i<0) selected.push(pick); else selected.splice(i,1);
+        } else if (btn.id === 'quickPick') {
+          selected.push(...matches.filter(it=>!selected.includes(it.id)).slice(0,5).map(it=>it.id));
+        } else if (remove !== undefined) selected.splice(+remove,1);
+        else if (up !== undefined || down !== undefined) {
+          const i=Number(up ?? down), j=i+(up!==undefined?-1:1);
+          [selected[i],selected[j]]=[selected[j],selected[i]];
+        } else return;
+        refresh();
+        if (pick) $('[data-pick="'+pick+'"]',pool).focus({preventScroll:true});
+        if (btn.id === 'quickPick' || (pick && selected.includes(pick))) chosen.scrollTop = chosen.scrollHeight;
+      };
+      $('form',modal).onsubmit = e => {
+        e.preventDefault();
+        const title = name.value.trim();
+        if (!title) {name.setCustomValidity('请输入课程名称'); name.reportValidity(); return;}
+        if (!selected.length) {hint.textContent='请至少添加一个句子。'; return;}
+        const id = key || 'course-'+Date.now();
+        const next = {...courses,[id]:{name:title,ids:selected,at:Date.now()}};
+        store.set(courseKey,next);
+        if (store.get(courseKey,{})[id]?.at !== next[id].at) {hint.textContent='保存失败，请检查本机存储空间。'; return;}
+        modal.close(); courseList(hub,launch);
+        toast('课程已保存');
+      };
+      refresh();
+      modal.showModal();
+    }
+    hub.innerHTML = `<section class="studySheet">
+      <div class="sheetHead"><h3>我的课程 <span>${saved.length} 节</span></h3><button class="sjBtn primary" id="newCourse">新建课程</button></div>
+      <p class="sheetIntro">按授课顺序选句，可从星标句中挑选。上课时可直接板书，不改变学习进度。</p>
+      ${saved.length ? saved.map(([,c],i)=>{
+        const items = c.ids.map(id=>byId.get(id)).filter(Boolean);
+        return `<article class="courseRow">
+          <div class="courseText"><h4>${esc(c.name)} <small>${items.length} 句</small></h4>
+            <p lang="en">${esc(items[0]?.en || '请重新选句')}</p></div>
+          <div class="courseActions"><button class="sjBtn" data-edit="${i}">编辑</button>
+            <button class="sjBtn" data-delete="${i}">删除</button>
+            <button class="sjBtn primary" data-launch="${i}" ${items.length?'':'disabled'}>${boardIcon}开始授课</button></div>
+        </article>`;
+      }).join('') : `<div class="sheetEmpty">${boardIcon}<b>准备第一节课</b><p>创建课程，选好例句，再按需要调整顺序。</p></div>`}
+    </section>`;
+    $('#newCourse',hub).onclick=()=>editor(null);
+    $$('#classHub .courseActions button').forEach(btn=>btn.onclick=()=>{
+      const d=btn.dataset, [key,c]=saved[d.edit ?? d.delete ?? d.launch];
+      if ('edit' in d) return editor(key);
+      if ('launch' in d) return launch(c.name,c.ids.map(id=>byId.get(id)).filter(Boolean));
+      if (confirm('删除「'+c.name+'」？句库和学习记录会保留。')) {
+        courses[key]=null;
+        store.set(courseKey,courses);
+        courseList(hub,launch);
       }
     });
   }
-
-  function lsStudy(queue) {
-    if (!queue || !queue.length) return toast('没有可学的句子');
-    let i = 0;
-    let opened = false;
+  function renderLongSent() {
     const v = viewEl();
-    if (lsKeysOff) { document.removeEventListener('keydown', lsKeysOff); lsKeysOff = null; }
-    const markDone = it => {
-      if (!lsMap[it.id]) { lsMap[it.id] = Date.now(); store.set(K.ls, lsMap); }
-      dailyLSAdd(it.id);
-    };
-    const draw = () => {
-      const it = queue[i % queue.length];
-      opened = false;
-      const idx = lsIndex(it.id);
-      v.innerHTML = `
-        <div class="pagehead">
-          <div class="eyebrow">DAILY · ${i + 1} / ${queue.length}</div>
-          <h2 class="page">长难句拆解</h2>
-          <p class="sub">先自己读一遍，划出主谓宾，再点开看拆解——顺序反过来就等于没练。</p>
+    const linked = LS_ITEMS.find(x => x.id === route.year);
+    let learned = linked ? !!lsMap[linked.id] : lsLearnCount() === LS_ITEMS.length;
+    let onlyStars = false, stars = store.get('e2.lsStars',{}) || {};
+    let queue = [], current = null, daily = false, limit = 20;
+    let step = 0, cut = 0, presenting = false, revealed = false;
+    const today = () => dailyGet().ls.length;
+    const options = cats => cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    v.innerHTML = `<section class="studio">
+      <header class="lessonHead">
+        <h2>英语长难句</h2>
+        <div class="lessonTools">
+          <button class="sjBtn" id="lsStart"></button>
+          <button class="sjBtn" id="endReview">退出复习</button>
+          <button class="sjBtn primary" id="project">${boardIcon}投屏讲解</button>
         </div>
-        <div class="lsstudy">
-          <div class="lssen" id="lssen">${lsWordHTML(it.en, lsKeyWords(it))}</div>
-          <div class="lsbar">
-            <span class="lstype">${esc(it.cat)}</span>
-            <span class="fineprint">第 ${idx + 1} / ${LS_ITEMS.length} 句</span>
+      </header>
+      <nav class="lessonModes" aria-label="长难句工具">
+        <a href="#longsent" data-area-link="library">句库</a>
+        <a href="#longsent/review" data-area-link="review">智能复习 <span id="dueCount"></span></a>
+        <a href="#longsent/courses" data-area-link="courses">课程编排</a>
+      </nav>
+      <div id="classHub"></div>
+      <div class="shelf">
+        <div class="shelfBar">
+          <div class="shelfTabs" role="group" aria-label="学习状态">
+            <button id="lsPending">待学 <span></span></button>
+            <button id="lsLearned">已学 <span></span></button>
           </div>
-          <div class="lsreveal">
-            <div class="lstrunk"><b>主干</b><span>${lsWordHTML(it.trunk, lsKeyWords(it))}</span></div>
-            <div class="lscuts">${it.cuts.map(([t, r]) => `<div class="lscut ${/主句|谓语/.test(r) ? 'main' : ''}"><span class="role">${esc(r)}</span><span class="tx">${lsWordHTML(t, lsKeyWords(it))}</span></div>`).join('')}</div>
-            <div class="lscn"><b>译文</b>${esc(it.cn)}</div>
-            ${lsWordsChips(it.words)}
-            <div class="lstips"><b>考点</b>${it.tips.map(x => `<span class="tip">${esc(x)}</span>`).join('')}</div>
+          <button class="starFilter" id="lsStarred" aria-pressed="false" title="只看本组的星标句">${starIcon}只看星标</button>
+          <select id="lsOrder" aria-label="排序方式">
+            <option value="easy">由易到难</option><option value="hard">由难到易</option>
+            <option value="original">按原编号</option><option value="recent">最近学过</option>
+          </select>
+          <button class="filterToggle" id="lsFilters" aria-expanded="false" aria-controls="filterBox">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>筛选与搜索
+          </button>
+        </div>
+        <div class="findRow" id="filterBox" hidden>
+          <select id="lsLevel" aria-label="按难度筛选"><option value="">全部难度</option>
+            ${lsLevels.map((name,i)=>`<option value="${i}">${name}</option>`).join('')}</select>
+          <select id="lsCategory" aria-label="按句式筛选">
+            <option value="">全部句式</option><option value="mine">自写 ${LS_MINE.length} 句</option>
+            <optgroup label="自写句式">${options(LS.cats)}</optgroup>
+            <optgroup label="分类练习">${options(LS_CATS.slice(LS.cats.length))}</optgroup>
+          </select>
+          <label class="lsSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+            <input type="search" id="lsQuery" aria-label="搜索句子" autocomplete="off" placeholder="搜原句、编号…" name="sentence"></label>
+          <button class="sjBtn" data-clear>清空筛选</button>
+        </div>
+      </div>
+      <div id="board"></div>
+      <section class="library" aria-label="选句">
+        <div class="findRow"><h3>句库 <small id="lsCount" aria-live="polite"></small></h3>
+          <small>难度根据句长、意群、语法和词汇估算</small>
+        </div>
+        <div id="lsList"></div>
+        <button class="sjBtn" id="lsMore">显示更多</button>
+        <p class="fineprint">前 ${LS_MINE.length} 句为自写练习，非真题原句。其余 ${LS_BOOK.length} 句选自《考研英语长难句分类练习》，拆解与考点由本站编写。</p>
+      </section>
+    </section>`;
+    const board = $('#board'), query = $('#lsQuery'), category = $('#lsCategory');
+    const hub = $('#classHub'), studio = $('.studio',v), ink = lessonInk();
+    const area = ['courses','review'].includes(route.year) ? route.year : 'library';
+    let running = false, reviewing = false;
+    function updateDue() {
+      const n = lsReviewPlan().due.length;
+      $('#dueCount').textContent = n;
+      $('#dueCount').classList.toggle('dueNow', n>0);
+    }
+    function launch(name,items) {
+      if (!items.length) return;
+      running = true;
+      reviewing = area === 'review';
+      studio.classList.add('liveClass');
+      studio.classList.toggle('liveReview',reviewing);
+      $('.lessonHead h2',v).textContent=name;
+      queue = items;
+      current = items[0];
+      if (reviewing) select(current);
+      else project(true);
+    }
+    function showHub(message) {
+      running = reviewing = presenting = false;
+      if (stopInk) stopInk();
+      ink.reset();
+      closePop();
+      document.body.classList.remove('projecting');
+      studio.classList.remove('liveClass','liveReview');
+      $('.lessonHead h2',v).textContent='英语长难句';
+      board.innerHTML='';
+      current = null;
+      queue = [];
+      updateDue();
+      if (area === 'courses') courseList(hub,launch);
+      else reviewList(hub,items=>launch('智能复习',items),message);
+      window.scrollTo(0,0);
+    }
+    function grade(rating) {
+      if (!reviewing || !current) return;
+      const notice = gradeSentence(current,rating);
+      const i = queue.indexOf(current);
+      queue.splice(i,1);
+      updateDue();
+      if (!queue.length) {
+        clearTimeout(toastT);
+        $('.toast')?.classList.remove('on');
+        return showHub('本次复习完成，复习记录已更新。');
+      }
+      toast('编号 '+number(current)+' · '+notice);
+      select(queue[i] || queue[0]);
+    }
+    studio.dataset.area = area;
+    $('[data-area-link="'+area+'"]',v).setAttribute('aria-current','page');
+    $('#endReview').onclick=()=>showHub();
+    const order = $('#lsOrder'), level = $('#lsLevel'), filterBox = $('#filterBox');
+    const number = it => pad2(lsRanks.get(it.id).index+1);
+    const defaultOrder = store.get('e2.lsOrder','easy');
+    order.value = ['easy','hard','original'].includes(defaultOrder) ? defaultOrder : 'easy';
+    if (learned) order.value = 'recent';
+    const filtering = () => !!(query.value.trim() || category.value || level.value);
+    function badge(it) {
+      const n = lsRanks.get(it.id).level;
+      return `<span class="rankTag rank${n}">${lsLevels[n]}</span>`;
+    }
+    function star(it) {
+      const label = stars[it.id] ? '取消星标' : '添加星标';
+      return `<button class="starMark" data-star="${it.id}" aria-pressed="${!!stars[it.id]}" title="${label}" aria-label="第 ${number(it)} 句${label}">${starIcon}</button>`;
+    }
+    function mark(it) {
+      const label = lsMap[it.id] ? '移回待学' : '标为已学';
+      return `<button class="markDone" data-done="${it.id}" aria-label="第 ${number(it)} 句${label}">${lsMap[it.id] ? prevIcon : tickIcon}${label}</button>`;
+    }
+    function list() {
+      const count = lsLearnCount();
+      for (const [id,on,n] of [['lsPending',!learned,LS_ITEMS.length-count],['lsLearned',learned,count]]) {
+        $('#'+id).setAttribute('aria-pressed',on);
+        $('#'+id+' span').textContent = n;
+      }
+      $('#lsStarred').setAttribute('aria-pressed',onlyStars);
+      $('#lsFilters').classList.toggle('filtered',filtering());
+      $('option[value="recent"]',order).hidden = !learned;
+      $('.library').hidden = !queue.length;
+      $('#lsCount').textContent = (learned ? '已学 ' : '待学 ') + queue.length + ' 句';
+      $('#lsList').innerHTML = queue.slice(0,limit).map(it => {
+        const date = new Date(lsMap[it.id]);
+        const when = lsMap[it.id] && !isNaN(date) ? date.toLocaleDateString('zh-CN') + ' 已学' : '';
+        return `<article class="sentenceRow" data-id="${it.id}">
+          <span class="rowNo">${number(it)}</span>
+          <div><div class="rowInfo">${badge(it)} ${esc(it.cat)} <span>${when}</span></div>
+            <div lang="en" class="rowEn">${lsWordHTML(it.en)}</div></div>
+          <div class="rowActions">${star(it)}${mark(it)}
+            <button class="sjBtn" data-choose="${it.id}" aria-label="讲解第 ${number(it)} 句">${learned?'复习':'选讲'} ${nextIcon}</button>
           </div>
-          <div class="row">
-            <button class="btn on" id="lsShow">看拆解</button>
-            <button class="btn ghost" id="lsNext">下一句 →</button>
-            <button class="btn ghost" id="lsQuit">退出</button>
-          </div>
-          <p class="fineprint">句子里任何一个词都能点开查义、直接加入生词本 · 空格看拆解 · → 下一句 · Esc 退出</p>
-        </div>`;
-      const rev = $('.lsreveal', v);
-      bindLsWords(v);
-      const show = () => {
-        if (opened) return;
-        opened = true;
-        rev.classList.add('on');
-        const sb = $('#lsShow', v);
-        sb.textContent = '已展开';
-        sb.disabled = true;
-        markDone(it);
-        buildSide();
-      };
-      $('#lsShow', v).onclick = show;
-      $('#lsNext', v).onclick = () => {
-        if (!opened) markDone(it);
-        i++;
-        if (i >= queue.length) {
-          if (lsKeysOff) { document.removeEventListener('keydown', lsKeysOff); lsKeysOff = null; }
-          toast('今天的 ' + queue.length + ' 句完成');
-          return renderLongSent();
-        }
-        draw();
-        window.scrollTo(0, 0);
-      };
-      $('#lsQuit', v).onclick = () => {
-        if (lsKeysOff) { document.removeEventListener('keydown', lsKeysOff); lsKeysOff = null; }
-        renderLongSent();
-      };
-      lsKeysOff = e => {
-        const t = e.target;
-        if (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
-        if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); show(); }
-        else if (e.key === 'ArrowRight') { e.preventDefault(); $('#lsNext', v).click(); }
-        else if (e.key === 'Escape') { $('#lsQuit', v).click(); }
-      };
-      document.addEventListener('keydown', lsKeysOff);
+        </article>`;
+      }).join('');
+      $('#lsMore').hidden = queue.length <= limit;
+      if (current) $('#lsList [data-id="'+current.id+'"]')?.setAttribute('aria-current','true');
+    }
+    function resetFilters() {
+      query.value = category.value = level.value = '';
+      onlyStars = false;
+    }
+    function rebuild(preferred, fallback=0) {
+      const cat = category.value, q = query.value.trim().toLowerCase();
+      const items = LS_ITEMS.filter(it => {
+        if (!!lsMap[it.id] !== learned || (onlyStars && !stars[it.id])) return false;
+        if (level.value && lsRanks.get(it.id).level !== Number(level.value)) return false;
+        if (cat && !(cat === 'mine' ? LS_MINE.includes(it) : it.cat === cat)) return false;
+        return /^\d+$/.test(q) ? lsIndex(it.id)+1 === Number(q) :
+          [it.en,it.cn,it.cat].some(s => s.toLowerCase().includes(q));
+      });
+      queue = lsSorted(items, order.value);
+      const next = queue.includes(preferred) ? preferred : queue[Math.min(fallback,queue.length-1)];
+      if (next !== current) { step = cut = 0; revealed = false; closePop(); }
+      current = next;
+      draw();
+      list();
+    }
+    function filter() { limit = 20; rebuild(); }
+    function switchShelf(done) {
+      learned = done;
+      resetFilters();
+      order.value = learned ? 'recent' : store.get('e2.lsOrder','easy');
+      if (!order.value) order.value = 'easy';
+      filter();
+    }
+    $('#lsPending').onclick = () => switchShelf(false);
+    $('#lsLearned').onclick = () => switchShelf(true);
+    $('#lsStarred').onclick = () => { onlyStars = !onlyStars; filter(); };
+    $('#lsFilters').onclick = e => {
+      filterBox.hidden = !filterBox.hidden;
+      e.currentTarget.setAttribute('aria-expanded',!filterBox.hidden);
     };
-    draw();
+    order.onchange = () => {
+      if (!learned) store.set('e2.lsOrder', order.value);
+      filter();
+    };
+    category.onchange = level.onchange = query.oninput = filter;
+    $('#lsMore').onclick = () => { limit += 20; list(); };
+    function toggleStar(it) {
+      stars[it.id] = !stars[it.id];
+      store.set('e2.lsStars',stars);
+      if (onlyStars && !daily) return rebuild(current,queue.indexOf(current));
+      $$('[data-star="'+it.id+'"]',v).forEach(b => {
+        b.setAttribute('aria-pressed',stars[it.id]);
+        b.title = stars[it.id] ? '取消星标' : '添加星标';
+        b.setAttribute('aria-label','第 '+number(it)+' 句'+b.title);
+      });
+    }
+    function moveSentence(it) {
+      if (running) return;
+      const done = !lsMap[it.id], index = queue.indexOf(current);
+      // A falsy value also lets the existing three-way sync propagate an undo.
+      lsMap[it.id] = done ? Date.now() : 0;
+      store.set(K.ls,lsMap);
+      if (done) dailyLSAdd(it.id);
+      else {
+        const d = dailyGet();
+        d.ls = d.ls.filter(id => id !== it.id);
+        dailySave(d);
+      }
+      buildSide();
+      updateDue();
+      toast(`第 ${number(it)} 句已${done ? '移入「已学」' : '移回「待学」'}`);
+      if (daily) {
+        queue = queue.filter(x => x !== it);
+        if (!queue.length) return finishDaily();
+        return select(queue[index] || queue[0]);
+      }
+      rebuild(current,index);
+    }
+    function questionForCut(it) {
+      if (it.id === 'ls01') return [
+        '整句话在说谁？这个词充当什么成分？',
+        'who 指谁？这一部分交代了消费者的什么经历？',
+        'they do not need 修饰哪个名词？前面省略了什么关系词？',
+        'find 的宾语是什么？buying things 又说明了谁的动作？',
+        '最后的 that 指向什么？这些东西有什么特点？'
+      ][cut];
+      const role = it.cuts[cut][1];
+      if (/定语从句|关系从句/.test(role)) return '这部分在说明哪个名词或哪件事？能找出连接它们的词吗？';
+      if (/同位语/.test(role)) return '这一部分在解释前面的哪个概念？试着把两者分开读。';
+      if (/插入|分隔/.test(role)) return '暂时跳过这部分，前后能连起来吗？加回后多了什么信息？';
+      if (/并列|比较/.test(role)) return '这里有哪两部分彼此对应？它们的结构有什么共同点？';
+      if (/状语/.test(role)) return '这部分补充了什么背景？它与主句之间是什么逻辑关系？';
+      if (/主语/.test(role)) return '这部分的中心词是什么？它和句中哪个谓语相呼应？';
+      if (/谓语/.test(role)) return '这个动作或状态属于谁？动词用了什么时态和语态？';
+      if (/主句|主干/.test(role)) return '先只读这一段。谁在做什么，或谁处于什么状态？';
+      if (/宾语/.test(role)) return '这部分接在哪个词后面？能用一个代词替换它吗？';
+      if (/修饰|定语/.test(role)) return '这部分限定或补充了哪个词？去掉它，意思有什么变化？';
+      return cut === 0 ? '这部分能独立成句吗？它在整句中起什么作用？' :
+        '这一部分和前面的哪些词有关？它在句中起什么作用？';
+    }
+    function overview(it) {
+      return `<details class="lessonNotes"><summary>备课速览</summary>
+        <div class="coreLine" lang="en">${lsWordHTML(it.trunk)}</div>
+        <ol>${it.cuts.map(([text,role]) => `<li><span lang="en">${lsWordHTML(text)}</span><div>${esc(role)}</div></li>`).join('')}</ol>
+        <p>${esc(it.cn)}</p>
+        <ul class="takeaways">${it.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+        ${lsWordsChips(it.words)}
+      </details>`;
+    }
+    function explain(it) {
+      if (step === 0) {
+        const prompt = ({
+          ls01: 'Consumers 做了什么？are、need、find 和 serve 中，哪个是主句的谓语？',
+          k225: 'but 前后，哪一半说的是表象，哪一半说的是真相？it 指什么？',
+          k218: '冒号后面的 he 指谁？后半句怎样解释 indirectly？',
+          k219: 'Despite 引出的部分和主句有什么关系？到底是什么很简单？'
+        })[it.id] || lsPrompts[it.cat];
+        return `<div class="question">${askIcon}<div><b>课堂提问</b><div>${esc(prompt)}</div></div></div>`;
+      }
+      if (step === 1) return `<div class="coreLine" lang="en">${lsWordHTML(it.trunk)}</div>
+        <div class="coach">${it.id === 'ls01' ? '主语是 Consumers，谓语是 find。先跳过 who 引导的部分，再读一遍主干。' : '试着只读主干。哪些修饰成分还没有放回去？'}</div>`;
+      if (step === 2) return `<div class="cutNav"><b>意群</b>${it.cuts.map((_,j) => `<button data-cut="${j}" aria-label="第 ${j+1} 个意群" aria-pressed="${j === cut}">${j+1}</button>`).join('')}</div>
+        <div class="cutText" lang="en">${lsWordHTML(it.cuts[cut][0])}</div>
+        ${presenting && !revealed ? `<div class="cutQuestion">${askIcon}${questionForCut(it)}</div>` :
+          `<div class="cutRole">${esc(it.cuts[cut][1])}</div>
+          <div class="coach">${cut+1 === it.cuts.length ? '把各部分连起来，先用自己的话翻译整句。' : '接下来的一组词，和前面哪一部分有关？'}</div>`}`;
+      if (step === 3) return `<div class="translation">${esc(it.cn)}</div>
+        <div class="coach">对照原句，译文中哪些地方调整了语序？</div>`;
+      return `<ul class="takeaways">${it.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+        ${lsWordsChips(it.words)}<div class="coach">回到原句，试着不看提示讲一遍。</div>`;
+    }
+    function draw() {
+      if (stopInk) { stopInk(); stopInk = null; }
+      const remaining = LS_ITEMS.length - lsLearnCount();
+      $('#lsStart').disabled = !remaining;
+      $('#lsStart').textContent = daily ? '退出今日练习' : !remaining ? '全部学完' :
+        today() >= LS_DAILY ? `再练 ${Math.min(remaining,LS_DAILY)} 句` : `今日练习 ${today()} / ${LS_DAILY}`;
+      $('#project').disabled = !current;
+      if (!current) {
+        const filtered = filtering() || onlyStars;
+        const message = filtering() ? '本组没有符合筛选条件的句子' : onlyStars ? '本组还没有星标句' :
+          learned ? '还没有已学的句子' : '所有句子都学完了';
+        const hint = filtering() ? '试试其他关键词、句式或难度。' : onlyStars ? '点击句子旁的星形图标，就能在这里找到它。' :
+          learned ? '点击「标为已学」，句子就会移到这里。' : '可以去「已学」回顾，也可以把想重练的句子移回待学。';
+        board.innerHTML = `<div class="emptyShelf"><h3>${message}</h3><p>${hint}</p>
+          <button class="sjBtn" ${filtered?'data-clear':'data-switch'}>${filtered?'清空筛选':learned?'去学习':'查看已学'}</button></div>`;
+        return;
+      }
+      const it = current, i = queue.indexOf(it), tokens = lsTokens(it.en);
+      const ranges = step === 1 ? outlineRanges(tokens,originalCores[it.id] || it.trunk) :
+        step === 2 ? cutRanges(tokens,it.cuts)[cut] : [];
+      const last = i === queue.length-1;
+      const next = ['显示主干','拆第一个意群',presenting && !revealed ? '揭晓作用' : cut+1 < it.cuts.length ? '下一个意群' : '对照译文','总结考点',
+        reviewing ? '评价记忆' : presenting ? (last ? '结束讲解' : '讲下一句') : lsMap[it.id] ? (last ? '结束复习' : '复习下一句') :
+          (last ? '完成学习' : '学完，下一句')][step];
+      $('#project').innerHTML = boardIcon + (presenting ? '退出投屏' : '投屏讲解');
+      board.innerHTML = `<div class="boardTop">
+          <strong title="原句库编号">编号 ${number(it)}</strong>
+          <span class="catName">${esc(it.cat)}</span>
+          ${badge(it)}
+          ${presenting || reviewing ? '' : star(it)}
+          <button id="inkToggle" class="sjBtn" aria-pressed="false" aria-controls="inkTools">${penIcon}<span>板书模式</span></button>
+          <div class="pager"><button class="sjBtn" data-move="-1" aria-label="上一句" ${i===0?'disabled':''}>${prevIcon}</button>
+          <span>${i+1} / ${queue.length}</span>
+          <button class="sjBtn" data-move="1" aria-label="下一句" ${last?'disabled':''}>${nextIcon}</button></div>
+        </div>
+        <div id="inkTools" hidden></div>
+        <div id="inkZone">
+        <div class="sourceLine ${step===2?'piece':''} ${tokens.length>48?'dense':''}" lang="en">${lsWordHTML(it.en,ranges)}</div>
+        <canvas aria-hidden="true"></canvas></div>
+        <div class="stepRail" aria-label="讲解步骤">${lessonSteps.map((s,j) => `<button data-step="${j}" ${step===j?'aria-current="step"':''}><i>${j+1}</i>${s}</button>`).join('')}</div>
+        <div class="boardAnswer" aria-live="polite">${explain(it)}</div>
+        <div class="boardControl">
+          <span class="keyHelp">${presenting ? '← → 切换步骤　Esc 退出投屏' : '点词查义　·　方向键切换步骤'}</span>
+          ${step ? '<button class="sjBtn" id="prevStep">上一步</button>' : ''}
+          <button class="sjBtn primary" id="nextStep">${next}${nextIcon}</button>
+        </div>${reviewing ? gradeBar(it) : presenting ? '' : `<div class="boardFoot">${daily?'':overview(it)}${mark(it)}</div>`}`;
+      ink.attach(it.id);
+    }
+    function select(it) {
+      closePop();
+      current = it;
+      revealed = false;
+      step = cut = 0;
+      draw();
+      if (!daily && !presenting) {
+        $('#lsList [aria-current]')?.removeAttribute('aria-current');
+        $('#lsList [data-id="'+it.id+'"]')?.setAttribute('aria-current','true');
+      }
+      window.scrollTo(0,0);
+    }
+    function project(on) {
+      if (!on && running) return showHub();
+      presenting = on;
+      document.body.classList.toggle('projecting',on);
+      select(current);
+      if (!on) list();
+    }
+    function finishDaily() {
+      daily = false;
+      document.body.classList.remove('studying');
+      switchShelf(false);
+      window.scrollTo(0,0);
+    }
+    function advance(dir) {
+      const i = queue.indexOf(current), count = current.cuts.length;
+      if (reviewing && dir > 0 && step === 4) {
+        $('.gradeBar button',board).focus();
+        return;
+      }
+      if (dir > 0 && step === 4) {
+        if (!presenting && !lsMap[current.id]) {
+          moveSentence(current);
+          window.scrollTo(0,0);
+          return;
+        }
+        if (i+1 < queue.length) return select(queue[i+1]);
+        if (presenting) return project(false);
+        select(current);
+        return toast('本组复习已完成');
+      }
+      if (presenting && step === 2 && revealed === (dir < 0)) {
+        revealed = !revealed;
+        return draw();
+      }
+      revealed = dir < 0;
+      if (step === 2 && cut+dir >= 0 && cut+dir < count) cut += dir;
+      else {
+        step = Math.max(0,step+dir);
+        if (step === 2) cut = dir > 0 ? 0 : count-1;
+      }
+      draw();
+    }
+    $('#lsStart').onclick = () => {
+      if (daily) return finishDaily();
+      daily = true;
+      learned = false;
+      document.body.classList.add('studying');
+      queue = lsNextQueue(today() >= LS_DAILY ? LS_DAILY : LS_DAILY-today());
+      select(queue[0]);
+    };
+    $('#project').onclick = () => {
+      project(!presenting);
+      if (presenting) $('#nextStep').focus({preventScroll:true});
+    };
+    $('.studio',v).onclick = e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      const d = b.dataset;
+      if (d.lw) {
+        const r = b.getBoundingClientRect();
+        showPop(d.lw,e.clientX || r.left,e.clientY || r.bottom);
+        return;
+      }
+      if (d.grade) return grade(d.grade);
+      if (d.star) return toggleStar(queue.find(it => it.id === d.star));
+      if (d.done) return moveSentence(queue.find(it => it.id === d.done));
+      if ('clear' in d) { resetFilters(); filter(); return; }
+      if ('switch' in d) return switchShelf(!learned);
+      if (d.choose) select(queue.find(it => it.id === d.choose));
+      else if (d.move) select(queue[queue.indexOf(current)+Number(d.move)]);
+      else if (d.step) { step = Number(d.step); cut = 0; revealed = false; draw(); }
+      else if (d.cut) { cut = Number(d.cut); revealed = false; draw(); }
+      else if (b.id === 'nextStep' || b.id === 'prevStep') advance(b.id === 'nextStep' ? 1 : -1);
+      else return;
+      if (!e.detail) ($('#'+(b.id === 'prevStep' && step ? 'prevStep' : 'nextStep')))?.focus({preventScroll:true});
+    };
+    lsKeysOff = e => {
+      if (!current || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.repeat ||
+        /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable ||
+        $('.pop,.syncmask,.agsheet.on,.side.open,.acctmenu.on')) return;
+      if (e.key === 'Escape') {
+        if ($('#inkToggle[aria-pressed="true"]')) { $('#inkToggle').click(); return; }
+        if (reviewing) return showHub();
+        if (presenting) project(false);
+        else if (daily) finishDaily();
+        else if (step) select(current);
+        return;
+      }
+      if ([' ', 'Enter'].includes(e.key) && e.target.closest('button,summary')) return;
+      if (!['ArrowLeft','ArrowRight',' ','Enter'].includes(e.key)) return;
+      e.preventDefault();
+      advance(e.key === 'ArrowLeft' ? -1 : 1);
+    };
+    document.addEventListener('keydown',lsKeysOff,true);
+    if (area !== 'library') return showHub();
+    updateDue();
+    rebuild(linked);
   }
-
   function renderMethod() {
     const v = viewEl();
     const t = STATS.types || {};
@@ -8338,6 +9363,16 @@ window.LS_DATA = {
         out[k] = remote[k]; return;
       }
       if (!(k in remote)) { out[k] = local[k]; return; }
+      // A course is one ordered list. Unioning its arrays would restore removed sentences.
+      if (k === courseKey || k === reviewKey) {
+        const original = kvVal(base && base[k]) || {}, mine = kvVal(local[k]), theirs = kvVal(remote[k]);
+        const records = {...theirs};
+        for (const id of Object.keys(mine)) {
+          if (!(id in theirs) || JSON.stringify(original[id]) !== JSON.stringify(mine[id])) records[id] = mine[id];
+        }
+        out[k] = JSON.stringify(records);
+        return;
+      }
       const m = merge3(kvVal(base && base[k]), kvVal(local[k]), kvVal(remote[k]));
       if (m !== undefined) out[k] = typeof m === 'string' ? m : JSON.stringify(m);
     });
@@ -8379,7 +9414,7 @@ window.LS_DATA = {
   function canRenderNow() {
     const a = document.activeElement;
     if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return false;
-    if (document.querySelector('.pop') || document.querySelector('#lgForm')) return false;
+    if (document.querySelector('.pop, #lgForm, .projecting, .studying, .courseEditor[open], .liveClass, #inkToggle[aria-pressed=true]')) return false;
     return true;
   }
 
@@ -8514,42 +9549,15 @@ create policy "own row" on state
       </div>`;
     }
 
-    const stars = Array.from({ length: 64 }, (_, i) => {
-      const x = Math.round(Math.random() * 100), y = Math.round(Math.random() * 100);
-      const c = i % 13 === 0 ? 'st b' : (i % 3 === 0 ? 'st c' : 'st');
-      const dur = (2 + Math.random() * 3.2).toFixed(2), del = (Math.random() * 5).toFixed(2);
-      return `<i class="${c}" style="left:${x}%;top:${y}%;animation-duration:${dur}s;animation-delay:${del}s"></i>`;
-    }).join('');
 
     v.innerHTML = `<div class="lgcover">
       <button class="lgback" id="lgBack">← 返回学习台</button>
-      <div class="cosmos">
-        ${stars}
-      </div>
+
       <div class="lgbrand">
-        <div class="lgmark">帅</div>
-        <div class="lgkick">帅记</div>
-        <h1>一个账号<br>两台设备<br>同一份进度</h1>
-        <p class="lgline">今天不必一口气学完，<br>只要比昨天多读懂一句。</p>
-        <div class="lgart" aria-hidden="true">
-          <svg viewBox="0 0 360 180" width="100%" height="100%" fill="none" stroke="#d9b978" stroke-linecap="round">
-            <path d="M96 26a21 21 0 1 0 18 32" stroke-width="1.4" opacity=".5"/>
-            <path d="M40 130h300" stroke-width="1" opacity=".32"/>
-            <g stroke-width="1.4" opacity=".85">
-              <path d="M118 130q36 15 72 0"/>
-              <path d="M154 130V84"/>
-              <path d="M154 90l38 40h-38z" fill="rgba(217,185,120,.10)" stroke="none"/>
-              <path d="M154 90l38 40h-38" stroke-width="1.1"/>
-            </g>
-            <g stroke-width="1" opacity=".26">
-              <path d="M144 142h36M152 150h22M158 158h12"/>
-            </g>
-            <path d="M268 62l3 8.6 8.6 3-8.6 3-3 8.6-3-8.6-8.6-3 8.6-3z" stroke-width=".9" opacity=".38"/>
-            <path d="M322 44l2 5.6 5.6 2-5.6 2-2 5.6-2-5.6-5.6-2 5.6-2z" stroke-width=".9" opacity=".3"/>
-            <circle cx="238" cy="34" r="1.6" fill="#d9b978" stroke="none" opacity=".45"/>
-            <circle cx="300" cy="104" r="1.4" fill="#d9b978" stroke="none" opacity=".35"/>
-          </svg>
-        </div>
+        <h1>帅记</h1>
+        <p class="lgline">考研英语二 · 精读与练习</p>
+        ${coast()}
+        <button class="sjBtn primary" id="lsGuest">${boardIcon} 进入长难句课堂</button>
       </div>
       <div class="lgpanel">${body}</div>
     </div>`;
@@ -8569,6 +9577,7 @@ create policy "own row" on state
       if (cloudBaked()) cfgReset.style.display = 'none';
       else cfgReset.onclick = () => { if (confirm('换服务器后需要重新登录，本机数据不动。继续？')) { store.set(CK, null); store.set(CS, null); render(); } };
     }
+    $('#lsGuest').onclick = () => { store.set('e2.gateSkip', true); go('longsent'); };
     const skip = $('#lgSkip');
     if (skip) skip.onclick = () => { store.set('e2.gateSkip', true); go('home'); };
     const back = $('#lgBack');
@@ -8929,7 +9938,7 @@ create policy "own row" on state
     const due = srsDueList(Object.values(vocab).map(x => ({ w: x.w }))).length;
     const lsN = dg.ls.length, qN = dg.q || 0;
     const left = [];
-    if (lsN < LS_DAILY) left.push('长难句还差 ' + (LS_DAILY - lsN) + ' 句');
+    if (!lsGoalMet(lsN)) left.push('长难句还差 ' + Math.min(LS_DAILY - lsN,LS_ITEMS.length - lsLearnCount()) + ' 句');
     if (due) left.push(due + ' 个生词到期');
     if (qN < Q_DAILY) left.push('真题还差 ' + (Q_DAILY - qN) + ' 题');
     const tip = left.length
@@ -8967,7 +9976,7 @@ create policy "own row" on state
     const tips = Array.isArray(it.tips) ? it.tips : [it.tips].filter(Boolean);
     const cuts = (it.cuts || []).slice(0, 3).map(c => '· ' + esc(c[1]) + '：' + esc(c[0])).join('\n');
     return `第 ${n} 句 · ${esc(it.cat)}\n${esc(it.en)}\n\n主干：<b>${esc(it.trunk)}</b>\n${cuts}\n译文：${esc(it.cn)}${tips.length ? '\n考点：' + esc(tips[0]) : ''}`
-      + '<br>' + agBtn('longsent') + '去拆这一句 →</button>';
+      + '<br>' + agBtn('longsent/' + it.id) + '去拆这一句 →</button>';
   }
   function agWord(w) {
     const d = lookup(w);
