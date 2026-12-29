@@ -3233,6 +3233,103 @@ body .wpop .cn.trs{font-size:16px;line-height:1.6}
 }
 @media(prefers-reduced-motion:reduce){.cueBox *,.cueDialog *{animation:none!important}}
 body .wpop .cn.trs .tr{font-size:16px;line-height:1.6} .projecting .wpop .cn.trs .tr{font-size:19px} .projecting .cueDialog .cueDetail{animation:none} .cueDialog button:focus-visible,.cueZoom:focus-visible,.lineWords button:focus-visible{outline:3px solid #11736f;outline-offset:3px}
+
+/* 先看懂，再细讲。Keep the sentence and ink layer fixed while uncovering answers. */
+#board .lessonSwitch{display:inline-flex;align-items:center;gap:2px;background:#ebf1f2;border-radius:11px;padding:3px}
+.lessonSwitch button{border:1px solid transparent;font-size:14px;font-weight:600;color:#466169;background:none;padding:6px 12px;border-radius:8px;cursor:pointer;min-height:33px}
+.lessonSwitch [aria-pressed=true]{background:#fff;color:#00685e;border-color:#d1e5e1;box-shadow:0 1px 3px #18454a14}
+.lessonSwitch button:hover{color:#005849}
+.quickAsk{display:flex;align-items:center;gap:13px;margin:23px var(--inset) 0}
+.quickAsk h3{font-size:clamp(21px,1.7vw,27px);line-height:1.45;margin:0;letter-spacing:0;color:#103c50;text-wrap:pretty}
+.studio .quickAsk svg.sailor{width:49px;height:46px}
+.quickBoard .sourceLine{padding-block:14px 20px;line-height:1.55}
+.quickBoard .sourceLine .readCue{border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;color:#005b54;background:#bbf0e3;box-shadow:inset 0 -2px #3bae99}
+.quickBoard .sourceLine .readCue.altCue{color:#723600;background:#ffe1a4;box-shadow:inset 0 -2px #f0aa41}
+.quickBoard .boardAnswer{margin-block:0 22px}
+.quickPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.quickCard{--tint:#e5f8f3;--shade:#00665d;--linePC:#b5e7d9;background:var(--tint);border:1px solid var(--linePC);border-radius:17px;padding:12px;position:relative;display:flex;align-items:center;gap:16px;text-align:left;color:#183741;font:inherit;line-height:1.45;cursor:pointer;min-width:0;min-height:126px}
+.quickCard:nth-child(2){--tint:#fff5de;--shade:#8e460d;--linePC:#f3d69b}
+.quickNumber{position:absolute;top:9px;left:9px;border-radius:50%;width:26px;height:26px;background:var(--shade);z-index:1;color:white;font:700 15px/26px var(--sans);text-align:center;box-shadow:0 0 0 2px white}
+.quickImage{width:30%;flex-shrink:0}
+.quickCard .cueFrame{border-radius:12px;box-shadow:none;margin:0}
+.quickCard .cueFrame figcaption{display:none}
+.quickCard .cueFrame.paperArt{background:#b9ecdf}
+.quickCard:nth-child(2) .cueFrame.paperArt{background:#ffdfa0}
+.quickCard .cueFrame .cueArt{width:100%;height:auto;aspect-ratio:1.24;object-fit:cover}
+.quickCard .cueArt .cueActor,.quickCard .cueArt .cueDetail{scale:1.06}
+.quickCopy{display:grid;gap:7px;flex:1;min-width:0}
+.quickPhrase{font:600 clamp(17px,1.3vw,21px)/1.26 var(--serif);color:var(--shade);overflow-wrap:anywhere}
+.quickAnswer{font-size:clamp(17px,1.25vw,22px);font-weight:550;animation:seaIn .22s ease-out}
+.quickGuess{font-size:15px;line-height:1.6;color:var(--shade);border-top:1px dashed var(--linePC);padding-top:6px}
+.quickSummary{display:flex;align-items:baseline;gap:17px;line-height:1.65;margin-top:16px;font-size:19px;border-left:4px solid #77b9bd;background:#f3f8fa;padding:13px 18px;border-radius:0 10px 10px 0}
+.quickSummary b{color:#155568;font-size:.86em;white-space:nowrap}
+.quickTool{display:flex;align-items:center;gap:11px;margin-right:auto}
+.quickTool span{font-size:13px;color:#4e7176}
+.quickBoard .boardControl{padding-bottom:20px;flex-wrap:wrap}
+.quickBoard .boardControl .sjBtn{min-height:41px}
+.quickBoard #prevStep{background:transparent;color:#365861}
+.quickBoard .lineWords summary{font-size:14px}
+.quickCard:hover{border-color:var(--shade)}
+.quickCard:focus-visible,.lessonSwitch button:focus-visible{outline:3px solid #19698b;outline-offset:3px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  body:not(.projecting) .quickCard:hover .cueDetail{animation:picturePop .42s ease-out}
+}
+.projecting .quickAsk h3{font-size:clamp(23px,2.2vw,37px)}
+.projecting .quickAsk{margin-top:18px}
+.projecting .quickBoard .sourceLine{font-size:clamp(29px,min(3vw,5.2vh),49px);line-height:1.44}
+.projecting .quickBoard .sourceLine.dense{font-size:clamp(25px,min(2.45vw,4.25vh),40px)}
+.projecting .quickCard{min-height:155px;padding:15px;gap:20px}
+.projecting .quickPhrase{font-size:clamp(22px,1.82vw,31px)}
+.projecting .quickAnswer,.projecting .quickSummary{font-size:clamp(21px,1.7vw,29px)}
+.projecting .quickGuess{font-size:19px}
+.projecting .quickNumber{font-size:18px;line-height:32px;width:32px;height:32px}
+.projecting .quickBoard .boardAnswer{margin-block:0 17px}
+@media(min-width:761px) and (max-height:800px){
+  .projecting .quickAsk{margin-top:12px}
+  .projecting .quickBoard .sourceLine{padding-block:12px 16px;font-size:clamp(26px,4.3vh,34px)}
+  .projecting .quickBoard .sourceLine.dense{font-size:clamp(23px,3.55vh,29px)}
+  .projecting .quickCard{min-height:115px;padding:10px 14px;gap:14px}
+  .projecting .quickImage{max-width:132px}
+  .projecting .quickSummary{margin-top:10px;padding-block:9px}
+}
+@media(max-width:1120px){
+  .quickCard{gap:10px;padding:10px}
+  .quickCard .quickImage{width:28%}
+  .quickNumber{left:5px;top:5px;width:22px;height:22px;line-height:22px;font-size:13px}
+  .quickTool span{display:none}
+  .boardTop{flex-wrap:wrap}
+}
+@media(max-width:760px){
+  .studio .boardTop .lessonSwitch{margin-left:auto}
+  .lessonSwitch button{padding:4px 8px;font-size:13px}
+  .quickAsk,.projecting .quickAsk{gap:8px;margin-top:14px}
+  .studio .quickAsk .sailor{width:36px;height:34px}
+  .quickAsk h3,.projecting .quickAsk h3{font-size:19px}
+  .quickBoard .sourceLine,.projecting .quickBoard .sourceLine,.projecting .quickBoard .sourceLine.dense{font-size:21px;line-height:1.5;padding-block:13px 15px}
+  .quickPair{grid-template-columns:minmax(0,1fr);gap:9px}
+  .quickPair .quickCard,.projecting .quickPair .quickCard{min-height:87px;padding:9px;gap:11px;border-radius:13px}
+  .quickCard .quickImage{width:24%;max-width:100px}
+  .quickPair .quickNumber,.projecting .quickPair .quickNumber{width:20px;height:20px;font-size:12px;line-height:20px}
+  .quickCopy{gap:4px}
+  .quickPhrase,.projecting .quickPhrase{font-size:17px}
+  .quickAnswer,.projecting .quickAnswer,.quickGuess,.projecting .quickGuess{font-size:15px}
+  .quickSummary,.projecting .quickSummary{display:block;font-size:16px;padding:10px 12px;margin-top:12px}
+  .quickSummary b{display:block;margin-bottom:3px}
+  .quickBoard .boardAnswer,.projecting .quickBoard .boardAnswer{margin-block:0 15px}
+  .quickBoard .boardControl{display:flex;gap:7px;flex-wrap:wrap;padding-bottom:14px}
+  .quickBoard .boardControl .sjBtn{width:auto;padding:0 10px;gap:3px;font-size:14px}
+  .quickBoard .boardControl #nextStep{flex:1}
+  .quickBoard .boardControl .sjBtn svg{width:16px}
+  .quickTool .sjBtn svg{display:none}
+  .quickTool{margin:0}
+  .quickBoard .lineWords summary span{font-size:12px}
+}
+@media(max-width:385px){
+  .quickBoard .boardControl .sjBtn{font-size:13px;padding-inline:7px}
+  .quickBoard .boardControl #nextStep svg{display:none}
+  .boardTop:has(.lessonSwitch) .rankTag{display:none}
+  .lessonSwitch button{font-size:12px;padding-inline:6px}
+}
 </style>
 </head>
 <body>
@@ -8584,7 +8681,7 @@ window.LS_DATA = {
         <span class="sealTip" id="sealTip" role="status" hidden></span>
         <div>
           <h3>长难句精讲</h3>
-          <p>先找主干，再把修饰语一层层放回去。</p>
+          <p>先看两处重点，再读懂整句话。</p>
           <button class="sjBtn primary" data-go="longsent">${boardIcon} 开始讲解</button>
         </div>
       </section>
@@ -8597,7 +8694,7 @@ window.LS_DATA = {
         <div class="taskrows">
           <button class="taskrow" id="tLs">
             <span class="tkbox ${lsComplete ? 'on' : ''}">${lsComplete ? '✓' : lsTodayN}</span>
-            <span class="tkmain"><b>长难句 ${lsTodayN} / ${LS_DAILY} 句</b><i>${lsComplete ? '今天的已经拆完' : '从主干到译文，每日精读 3 句'}</i></span>
+            <span class="tkmain"><b>长难句 ${lsTodayN} / ${LS_DAILY} 句</b><i>${lsComplete ? '今天的已经拆完' : '看图读懂两处重点，每天练 3 句'}</i></span>
             <span class="tkgo">${lsComplete ? '已完成' : '去精读 →'}</span>
           </button>
           <button class="taskrow" id="tVocab">
@@ -9650,6 +9747,247 @@ window.LS_DATA = {
   function pairArt(it,open=false) {
     return `<span class="cuePair">${storyPairs[it.id][0].map((p,i)=>frameImage(p,i,open)).join('')}</span>`;
   }
+  // One spoken question and two pieces of evidence per lesson.
+  // [question, first English cue, meaning, second English cue, meaning]
+  const quickRead = {
+    ls01:["明明不需要，怎么还是买了？","repeatedly exposed to advertisements","同一类广告看了一遍又一遍","find themselves buying things","不知不觉就买了没用的东西"],
+    ls02:["公司为什么裁员？听听老板怎么说。","cut its workforce by a fifth","五个人里裁掉了一个","a shift in strategy","老板说是换策略，并非销量下滑"],
+    ls03:["大家到底想让委员会公开什么？","The criteria","做决定的标准还不清楚","they be made public","大家要求公开这些标准"],
+    ls04:["毕业工作五年后，哪组人更满意？","public sector","在公共部门工作的人","greater satisfaction","他们比在私企的同龄人更满意"],
+    ls05:["能源涨价，哪些城市最吃亏？","depend heavily on manufacturing","主要靠工厂生产的城市","raises the cost of energy","能源变贵，这些城市可能最受影响"],
+    ls06:["学校经费照旧分，会怎样？","without a fundamental change","如果拨款办法不彻底改变","will continue to widen","贫富学生的差距还会拉大"],
+    ls07:["想缓解缺人手的问题，企业得做什么？","invest in training","企业得肯花钱培训员工","unlikely to ease","否则缺技术工人的问题短期内很难缓解"],
+    ls08:["为什么习惯这么难改？","a habit has been formed","一件事做成了习惯","become automatic","后来就不用想，顺手就做了"],
+    ls09:["饮料加税，大家就会少喝很多吗？","raises taxes on sugary drinks","即使含糖饮料加了税","unlikely to fall sharply","消费量也未必大降，价格只是一个因素"],
+    ls10:["智力受什么影响？两派怎么说？","genetic factors","一派强调遗传","early childhood experience","另一派更看重环境，尤其是童年经历"],
+    ls11:["学得好，就一定是学得久吗？","the amount of time","关键不在学了几个小时","how they use that time","而在这几个小时怎么用"],
+    ls12:["有人拿什么理由为教育不平等辩解？","talent is fixed at birth","有人说天赋一出生就定了","justify inequalities","这话常被拿来为教育不平等找理由"],
+    ls13:["孩子没做好，一定是能力不够吗？","less to do with ability","问题可能不主要在能力","the pressure","反而可能是父母给的压力太大"],
+    ls14:["机器要像老师，最难的是什么？","replace teachers","重点不在能不能代替老师","particular needs","而在能不能照顾每个孩子的不同需要"],
+    ls15:["青少年读得少了，原因查清了吗？","loss of interest","可能是真的不爱读了","a change in the medium","也可能只是换了阅读方式，还没定论"],
+    ls16:["自动化带来的好处落到谁手里？","far from being shared evenly","大家分到的远不一样","those who own the technology","好处集中在掌握技术的人手里"],
+    ls17:["以前觉得装不起，现在为什么又考虑了？","cost of solar panels","太阳能板的价格大降","reconsidering an investment","不少房主又开始算这笔账"],
+    ls18:["研究蜜蜂多年，什么让他吃惊？","behaviour of bees","他研究的是蜜蜂的行为","patterns of communication","蜜蜂传递信息的方式竟然很像人"],
+    ls19:["塑料都收回来了，为什么还难处理？","reduce plastic waste","大家想减少塑料垃圾","a lack of facilities","却缺少能处理这些塑料的设施"],
+    ls20:["学校为什么很难适应新规定？","without consulting teachers","定政策前没问老师","struggling to adapt","学校执行起来很吃力"],
+    ls21:["叫“知识经济”，工作就都需要很多知识吗？","knowledge economy","文件里常说“知识经济”","little formal knowledge","可不少受推崇的工作用不上多少书本知识"],
+    ls22:["按这个说法，为什么要让年轻人进城？","where innovation happens","城市是产生新点子的地方","against growth","拦着年轻人进城，也会妨碍经济增长"],
+    ls23:["没睡够，记性和心情哪个受影响更大？","sleep loss","睡不够时，两者都会受影响","affects memory more","研究发现，记性受的影响更大"],
+    ls24:["资料越多就越好吗？","how much information we can access","能找到多少资料不是重点","actually use","关键看真正用得上多少"],
+    ls25:["经济放缓，部分专家看到了什么？","recent slowdown","眼前是增长变慢了","deeper structural problem","他们认为背后还有更深的结构问题"],
+    ls26:["网购发展太快，老店怎么样了？","growth of online shopping","网购增长得特别快","forced to close stores","许多老店只好关门"],
+    ls27:["大家什么时候才知道实验花了多少钱？","the results were published","先公布实验结果","did the public learn","到这时大家才知道花费"],
+    ls28:["什么时候才发现原来理解错了？","data were re-examined","把数据重新看了一遍","based on a misunderstanding","这才发现原来的结论建立在误解上"],
+    ls29:["技术会拉大还是缩小贫富差距？","the way it is used","关键看人们怎么用技术","widens or narrows","用法决定差距变大还是变小"],
+    ls30:["当初要是听了警告，结果可能怎样？","warnings been taken seriously","假如当初重视了警告","might have been avoided","危机也许就能避免"],
+    ls31:["知道该吃什么，为什么还是吃不到？","more expensive","健康食品对不少家庭来说更贵","harder to obtain","而且更难买到"],
+    ls32:["越仔细看证据，就越能怪社交媒体吗？","more closely","证据看得越仔细","less convincing","越难相信青少年焦虑全怪社交媒体"],
+    ls33:["除了钱，做研究还需要什么？","money spent on research","研究经费很重要","the freedom","自由探索暂时看似无用的问题也一样重要"],
+    ls34:["哪种公司更能留住人？","invest in employee training","肯投入培训的公司","more likely to retain staff","比把人当成随时能换的公司更能留人"],
+    ls35:["政府面前只有哪两条路？","higher taxes","一是接受加税","public services will continue to decline","二是接受公共服务继续变差"],
+    ls36:["有了互联网，住哪儿就不重要了吗？","make geography irrelevant","过去不少人觉得地点不再重要","turned out to be mistaken","后来发现这个想法错了"],
+    ls37:["要解释国家贫富差别，还得看什么？","account for institutions","得把制度考虑进去","rules that shape how people cooperate","制度就是影响大家如何合作的规则"],
+    ls38:["家和工作地点分开，有什么代价？","where people live","人住的地方和上班的地方分开了","imposes costs","带来了当初很少有人想到的成本"],
+    ls39:["信息更好找了，讨论就更有根据吗？","never been more accessible","信息从没这么容易找到","less informed","公共讨论却好像更缺乏事实依据"],
+    ls40:["方案能不能成功，更要看谁？","their design","方案怎么设计不是最关键的","worth the effort","更要看执行的人觉得值不值得做"],
+    k201:["一个群体为什么会起来反抗？","revolts against","眼前看到的是反抗","underlying forces","还得追问，是什么让他们觉得自己被排斥了"],
+    k202:["谈判还要很久，双方有信心吗？","weeks of negotiations","还要谈好几周，中间也许有波折","optimistic","两边的领导仍相信分歧能解决"],
+    k203:["新理论得回答哪两个问题？","valid predictions","旧理论说对的地方，新理论能说通吗？","why those predictions succeeded","在原来的条件下，旧理论为什么能说对？"],
+    k204:["哪些总统的就职演说最让人记得住？","communicate effectively","好领导得会把话讲清楚","exceptional Presidents","作者说，最出彩的演说来自杰出的总统"],
+    k205:["为什么没人愿意投这些行业？","rapidly changing environmental restrictions","环保规定变得太快","profitable return","投进去的钱很难赚到利润"],
+    k206:["大家为什么觉得他总把人往坏处想？","a cynical man","大家觉得他不相信别人有好心","distrust","他每天都表现出对人性和动机的怀疑"],
+    k207:["一本出版的剧本能代表整个时代吗？","a published play","这部剧能出版，本身就可能很特别","unrepresentative","所以不能拿它代表十五世纪的全部戏剧"],
+    k208:["按作者的说法，为什么这里更看重名词？","statically","文中说人们把时间看成静止的","nouns","名词更能表示事物中稳定的部分"],
+    k209:["怎么知道两个人相信的东西不同？","different beliefs","心里的信念看不见","different modes of action","看它们让人怎么做，就能分辨"],
+    k210:["苹果为什么叫 apple？","no necessary intrinsic connection","词和实物之间没有天生的联系","purely conventional","大家约好这么叫，就这么叫了"],
+    k211:["评价一所学校，先看哪段时间？","recent performance","先看它最近表现怎么样","earlier victories","以前的成绩，批评者不太愿意算进去"],
+    k212:["为什么有人觉得做好事也有私心？","disinterestedness","有人不相信人能做到无私","everybody has an angle","反而把“人人都有小算盘”当成聪明话"],
+    k213:["医生答应保密有什么用？有没有例外？","promise of confidentiality","承诺保密，病人才更敢说真话","moral responsibility","但文中说，有时道德责任会要求破例"],
+    k214:["苏格兰山多，主干道就很陡吗？","mountainous","那里的山确实很多","free from severe grades","主干道却很少有大陡坡"],
+    k215:["沃波尔成就不少，后来的人怎么看他？","never out of print","他有大量藏品，小说也一直在印","insignificant","维多利亚时代的人却觉得他无足轻重"],
+    k216:["他说自己反对争论，为什么让人吃惊？","attacks other scholars","他自己常常抨击其他学者","objection to disputes","可他偏偏又说反对争论"],
+    k217:["同样一件东西，哪种装饰得更精细？","prayer or ritual","用于祈祷或仪式的器物更讲究","everyday use","同类的日用品就没那么华丽"],
+    k218:["弗洛伊德怎么了解人的童年？","adult memory","先从成年人的回忆里找线索","reconstructed childhood processes","再用线索拼出童年经历，所以是间接了解"],
+    k219:["到底是做法复杂，还是道理复杂？","complexity of this procedure","看着乱的是操作步骤","principle is quite elementary","背后的道理其实很简单"],
+    k220:["哪一群人的行为标准还不清楚？","children and adults","儿童和成人怎样做才合适，已有较明确的标准","adolescents","轮到青少年，大家反而拿不准"],
+    k221:["一个国家什么时候需要盟友？","dominate all others","只要它还不能靠自己压倒其他国家","depend on allies","它就得靠盟友帮忙"],
+    k222:["73% 和 34% 是工资比例吗？","73 percent of the men","受访男性中，73% 认为男女同酬","34 percent of the women","受访女性中，只有 34% 这么想"],
+    k223:["想让噪声消失，除了关掉声源还能怎么办？","eliminating its sources","一种办法是让声源不出声","opposite wave pattern","另一种是加上相反的声波，把噪声抵消"],
+    k224:["在德国很有名，为什么英语读者不太认识她？","widely admired","德国人很欣赏她写小说的才华","difficulties of translating","她的文风特别，很难翻出原来的味道"],
+    k225:["他们在开玩笑，关系真的好吗？","seemed friendly","表面上，两人好像很友好","masked a long-standing hostility","其实两人早就互有敌意，玩笑把它藏住了"],
+    k226:["工作机会多了，人们就不怕失业了吗？","jobs become plentiful","就算工作机会多了","fear that unemployment could return","人们还是怕转眼又失业"],
+    k227:["为什么把科学进步画成越绕越大的圈？","embraces the phenomena","新理论能解释旧理论解释过的现象","adds to those explanations","还在原来的解释上加了新东西"],
+    k228:["为什么艺术史家对民间艺术说不准？","neither completely rejected nor accepted","他们没完全否定，也没完全认可","equivocal","所以最后的评价也不明确"],
+    k229:["为什么算不准员工不满给公司带来的损失？","measure all the business costs","很难把所有损失都量出来","an accurate estimate","总损失自然就估不准"],
+    k230:["两组金星研究结果都冲突吗？","complementary","不少发现正好能互相补充","could not be reconciled","但关于大气的两组结果很难对得上"],
+    k231:["这个地方还能只叫农业区吗？","solely an agricultural one","过去经济学家只把它看作农业区","diversity","居民的职业很多样，老叫法已经过时了"],
+    k232:["识字的人越多，消费就一定越旺吗？","degree of literacy","比较各地有多少人识字","uncorrelated","识字率高低和消费风气的兴起没有明显关联"],
+    k233:["为什么先让学员看一本做好的手册？","a finished manual","先给他们看成品","tacit","看他们能不能自己找出没写明的编写规则"],
+    k234:["为什么镜头一停，观众就不耐烦？","speed watchers","观众习惯了快节奏","interest of the audience flags","镜头停太久，他们的兴趣就淡了"],
+    k235:["为什么别的事看起来几乎都不值得管？","smoking and driving","先拿吸烟和开车的风险作比较","relatively risk-free","别的事一比就显得风险很小"],
+    k236:["恶作剧是想控制局面，还是想把事情搅乱？","mastery in miniature","有人觉得，这是想在小范围内做主","reducing all transactions to chaos","另一些人说，目的就是把一切搅乱"],
+    k237:["批评医生这个行业的人，怎么看自己的医生？","medical profession as a whole","说起整个行业，他们常常很挑剔","personal doctors","对自己的医生，他们很少这么看不起"],
+    k238:["上学少，就一定没读过经典吗？","little formal education","莎士比亚受的正规教育不多","undermined the view","研究却让人怀疑“他不熟悉经典”这个说法"],
+    k239:["为什么不能只说有一种美洲原住民文化？","more than 300 cultural groups","当时北美有三百多个文化群体","different customs","各群体的习俗、语言等各不相同"],
+    k240:["美国读者看这本书，什么陌生，什么熟悉？","Russian life","有些俄罗斯生活细节让人意外","major themes","书里主要讲的话题却很熟悉"],
+    k241:["法国民间故事常发生在哪两种地方？","household and village","一处是家里和村庄里","the open road","另一处是离开村子后的大路上"],
+    k242:["一个人做错事，为什么会连累整个机构？","misdeeds of individuals","犯错的可能只是个别成员","discredit the institutions","别人却常拿这件事说整个机构不好"],
+    k243:["结果有偶然性，是不是就没法解释了？","one possibility among millions","发生的只是无数可能中的一种","rationally interpreted","即使如此，结果仍然可以解释清楚"],
+    k244:["寓言没直接说出道理，我们也能懂吗？","not explicit","故事没有把意思挑明","effectively communicated","读者还是能明白它想说什么"],
+    k245:["文中的准则给基因操作加了什么限制？","only to correct diseases","只能出于治疗疾病的目的","alternative treatments are unsatisfactory","而且其他治疗办法的效果得不理想"],
+    k246:["反对他诗歌的人少了，称赞的人就多了吗？","softened","原先的敌意慢慢淡了","only a few","可直到现在，公开称赞的独立评论者还是很少"],
+    k247:["科学家为什么会提出听起来很怪的猜想？","existing theories","现有理论解释不了新现象","seemingly absurd assumptions","所以有时只能试试看似荒唐的假设"],
+    k248:["评审为什么从不信变成相信这楼能建？","too visionary","起初觉得设计太理想化","careful analysis","建筑师逐项分析，证明结构上行得通"],
+    k249:["大家为什么谈不拢能源政策？","divergent assumptions","不同议员一开始的想法就差得很远","developing a consensus","所以很难达成一致"],
+    k250:["这份声明挑不出什么错，就没人反对了吗？","hardly be faulted","将军的声明很谨慎，几乎挑不出错","took exception to","可还是有人表示反对"],
+    k251:["重要功能有个备用办法，为什么更好？","single kind of organ","全靠一种器官，一出问题就危险","redundancy","有备用功能，物种就更容易生存"],
+    k252:["女王对这场战争有哪两手打算？","avoid","能不打就不打","postpone","实在躲不开，就尽量晚点打"],
+    k253:["艺术家用到科学，就得是科学家吗？","fruits of science","艺术家会用科学成果","need not understand","但不一定非得懂背后的理论"],
+    k254:["小农庄里，受了伤的人为什么很少索赔？","rarely sue","受伤的人很少起诉别人","elude responsibility","当地人觉得索赔像是在推卸自己的责任"],
+    k255:["昨晚才艺比赛的表演水平怎么样？","acceptable","差一点的也还过得去","excellent","好一点的非常出色"],
+    k256:["好懂的话一定好说吗？","easy for the receiver to understand","让别人听得懂的话，往往不容易说","easily formulated","随口就能说出的话，别人反而可能听不懂"],
+    k257:["重视大学课程，就能忽略课外活动吗？","academic education","课堂学习很重要，不能打折扣","extracurricular","课外活动也很重要，不能丢"],
+    k258:["有用的生物特征能帮上哪两种忙？","control over the environment","一种让生物更能改变环境","more independent of it","另一种让生物少受环境的影响"],
+    k259:["如果大出版社只追流行，新人怎么才能出书？","popular literary trends","出版社只看现在流行什么","cater to popular tastes","新人想出第一本书，就得愿意迎合读者口味"],
+    k260:["保护创新的法律，怎么反而可能妨碍创新？","encourage innovation","保证发明人能拿到钱，原意是鼓励创新","fears of lawsuits","保护过头，创业者可能怕打官司而不敢创新"],
+    k261:["为什么家庭医生未必能把饮食问题讲清楚？","courses in nutrition","医学院常常忽视营养课","unlikely to be","所以作者认为，家庭医生未必是理想的讲解者"],
+    k262:["为什么叶子长得不一样？","light and moisture","有的地方光强，有的地方水分多","adaptations","叶子会适应环境，形态和功能也会变化"],
+    k263:["了解别人的文化，对认识自己有什么用？","through comparisons","我们常常靠比较来学习","our own","研究别人的文化，也能帮我们看懂自己的文化"],
+    k264:["南方作家为什么受到称赞？","high seriousness","他们写的故事读起来很严肃","philosophical bent","这种严肃部分来自哲学思考，人们欣赏这一点"],
+    k265:["软件贵是因为盗版多，还是反过来？","result from widespread illegal copying","一种说法是盗版多，让软件变贵","high prices are the cause","反过来，高价催生盗版也说得通"],
+    k266:["文中说旁观者要分清哪两件事？","diagnose the problem","不要求旁观者判断是什么病","counter its effects","文中强调的是尝试应对失去意识的后果"],
+    k267:["评委意见差得很远，为什么还得谈？","increasing polarity","大家的意见越来越对立","award could be presented","可要把奖颁出去，就得先达成一致"],
+    k268:["作者为什么说人被钟表管住了？","systematic timekeeping","时间被安排得越来越精确","surrender to the authority of the clock","人做什么都得听钟表的，仿佛被它支配"],
+    k269:["提到爱尔兰文化，作者先想到文字还是图画？","Irish literature","爱尔兰文学一直很兴盛","visual arts","视觉艺术却没有同样兴盛的传统"],
+    k270:["画家学会画出深浅以后，画面有什么变化？","two-dimensional space","原来的画面像一个平面","illusion of actual space","后来能让人看出远近，像有真实空间"],
+    k271:["换个词序，就是违反自然规律吗？","decided merely by custom","人们习惯怎么说，就形成了怎样的词序","natural law","所以不能把每次变化都说成违反自然规律"],
+    k272:["后现代建筑是把老房子照搬回来吗？","returning to the past","目标不是简单地回到过去","integrating historical forms","而是把旧样式融进全新的设计里"],
+    k273:["改革者想用什么替换什么？","overlapping programs","现在有很多重复交叉的福利项目","a single","他们想改成一个由联邦出钱的统一制度"],
+    k274:["公众对总统有哪两种担心？","too powerful","总统权力太大，大家不放心","does not act decisively","可他做事不果断，大家也不安"],
+    k275:["化石燃料少了，要补上多少能源？","decline","以后能用的化石燃料会大幅减少","at least an equivalent","替代能源至少要补足同样的量"],
+    k276:["为什么研究经济大崩盘的人觉得奇怪？","in retrospect","现在回头看，危险信号很明显","did not recognize","当时连消息最灵通的人都没看出来"],
+    k277:["为什么说这项“成就”值得打个问号？","nobody would think of denying","六十四岁的作者文风成熟，大家本就认同","dubious distinction","证明一件没人怀疑的事，有什么好得意的？"],
+    k278:["小步舞看着简单，学起来也简单吗？","appeared simple","台上看起来轻松","intricate steps","台下要仔细练好复杂的舞步，才能跳得优雅"],
+    k279:["这次实验动摇了哪两样东西？","old assumptions","过去的想法可能不对","prevailing methodology","大家一直用的研究方法也得重新想想"],
+    k280:["新方法解决了问题，为什么还被拒绝？","resolved some problems","确实解决了一些老问题","new complications","可是又带来了新的麻烦"],
+    k281:["经典物理学里藏着怎样的矛盾？","does not allow for creative reasoning","机械式的理论里容不下创造性思考","made the formulation","可当初建立这些理论，靠的正是这种思考"],
+    k282:["有权力的人可以选择不负责吗？","control over the course","如果能影响未来就意味着有责任","whether they like it or not","那么有权力的人愿不愿意都得负责"],
+    k283:["作者让我们去哪里查专家说得准不准？","government records","翻一翻政府记录","failure","就能看到专家在不少领域也判断错过"],
+    k284:["科学家提出一个初步想法后，该怎么做？","tentative hypothesis","假说还只是暂时的猜想","every possible kind of examination","研究者有责任让它接受各种检验"],
+    k285:["按文中说法，碳为什么对生命这么重要？","different molecules","碳原子能组成多种多样的分子","possibility of variety","这让生命有了丰富多样的可能"],
+    k286:["按这段话，科学家为什么还拿不准？","normal climatic fluctuations","升温趋势还没超出气候正常波动的范围","considerable uncertainty","在此之前，文中的科学家对长期影响仍不确定"],
+    k287:["进口依赖减少了，问题就解决了吗？","though diminishing","对外国重金属的依赖确实在减少","remains a problem","但对美国外交来说，这仍然是个问题"],
+    k288:["有人听到夸奖就说“哪有”，图什么？","shrug off compliments","有人对夸奖摆摆手","praised twice","按文中那群人的看法，这是想再听一遍夸奖"],
+    k289:["做事前和做事后，他的良心分别有多大作用？","before he acted","做之前，良心几乎没有推动他","after he acted","做完后，他也几乎不觉得自责"],
+    k290:["语言怎样把连续的体验分开？","manage experience","为了把经历说清楚，大家一起想办法","discrete parcels","用一个个词把连续的体验分成一小块一小块"],
+    k291:["为什么学者想找一种特别的研究办法？","uniqueness","他们认为“国家”这个概念很特别","distinctive mode of study","所以想用一种同样特别的方法研究它"],
+    k292:["中世纪一些女性为什么转向宗教读写？","not welcomed","她们公开参加宗教活动不受欢迎","privacy","私下读写不惹人反对，成了另一种参与方式"],
+    k293:["长期噪声和血压的关系确定了吗？","impair blood pressure regulation","有人说长期噪声会影响血压调节","inconclusive results","但有些研究没得出明确结果"],
+    k294:["移动房屋为什么后来更受欢迎？","increasingly expensive","普通住房越来越贵","gaining favor","于是更多人开始考虑移动房屋"],
+    k295:["作者怎么说明德昆西没有被彻底打败？","opium dominated his life","鸦片曾经支配了他的生活","published the story","他却把这段经历写成文章发表了"],
+    k296:["作者为什么把外国行业的缺点写得很轻？","overlooks or minimizes","有些问题他故意不提，或者轻轻带过","emulate","为的是突出我们值得学的长处"],
+    k297:["想让新技术真正用起来，不同工作怎么配合？","distinct activities","几项工作各有分工","constant interplay","但要一直配合，技术才能开发并用起来"],
+    k298:["本来想研究甲，却发现了乙，这说明什么？","other phenomena","很多定律是在研究别的问题时发现的","natural forces","这提示我们，实验结果受自然规律支配，未必照计划走"],
+    k299:["南极冰里的小气泡，为什么像时间胶囊？","thousands of years ago","气泡把几千年前的空气留了下来","history of the atmosphere","科学家能用它了解过去的大气"],
+    k300:["为什么以前越禁一本书，它反而越好卖？","censorship","书被审查，反倒引来更多关注","helped the sale","大家都知道了这本书，销量也受益"],
+    k301:["按过去的情况预测未来，什么时候会失准？","much like the past","未来和过去差不多，预测通常比较准","major shifts","一旦环境大变，预测就可能错得离谱"],
+    k302:["为什么天气变化会牵扯到计时方法？","Earth's rotation","人们发现天气对地球转速的影响比想象中大","time-keeping methods","所以整套计时方法都得重新调整"],
+    k303:["为什么越独立，有些人反而越想逃？","more independent","人和人越来越不依赖对方","so isolated and lonely","孤独到一定程度，连自由也成了负担"],
+    k304:["评论家把诗人刻意写出的自然感，看成了什么？","simplemindedness","他们以为诗人头脑简单","constructed with such cunning","其实这种自然的感觉是她精心写出来的"],
+    k305:["为什么有人觉得科学会伤害艺术？","sciences have been neglected","按文中的说法，科学受到冷落时","arts have flourished","艺术才兴盛起来，这看似支持了那个观点"],
+    k306:["医学实验里，为什么随机分组不容易？","random assignment","研究需要随机决定谁接受哪种治疗","persuading patients","但不容易说服病人接受这样的安排"],
+    k307:["怎样让安全记录差的雇主更重视安全？","steep fines","员工发生工伤时，对雇主重罚","safer workplace","这可能促使雇主改善工作环境"],
+    k308:["为什么剧院少的地方，反而有人想建剧院？","lack of theaters","剧院太少，城市落下了不爱看戏的名声","build new theaters","商人却从中看到了新建剧院的机会"],
+    k309:["战前学者在争论美国文学的什么问题？","national literature","美国文学能独立成一家吗？","branch of English literature","还是只能算英国文学的一个分支？"],
+    k310:["马里森发现新原理，比别人早在哪里？","discerning","他早早就看出了重要的新原理","general recognition","过了很久，大家才普遍认可"],
+    k311:["反对现行州所得税的候选人还得回答什么？","oppose","你可以反对现在的税","alternate ways","但你得说清楚，州政府改从哪里拿钱运转"],
+    k312:["有了自己的收入，艾丽斯还得到了什么？","material independence","生活上不用再依靠别人","security in her emotional life","感情上也多了几分安全感"],
+    k313:["作者为什么不认同对这段和平的赞美？","Augustan peace","有些历史学家称赞这段和平","that of death","作者却说，这份安静很多时候像死寂"],
+    k314:["电脑程序能让学生从被动变成怎样？","recipients of knowledge","原来只是等着接收知识","participate in learning","程序可以让学生必须亲自参与学习"],
+    k315:["面对价值观变化，许多人先做什么？","resist","一开始会抵抗，想守住老原则","adapting","之后才慢慢适应新的看法"],
+    k316:["按这句话，为什么大量动物测试仍不够？","tests","哪怕已经在动物身上做过很多次测试","biological uniqueness","作者认为人有自身特点，人体效果仍需另行验证"],
+    k317:["只收过路费，就有足够的钱修路吗？","imposing tolls","有人认为收过路费就不用再加税","phenomenal expense","可是路网太大，养路太贵，还是得靠一般税收"],
+    k318:["为什么大家不信这位参议员不想连任？","ambitious tone","最近的演说听起来很有雄心","futile","再说自己无意连任，也很难让人相信"],
+    k319:["为什么实验结果造假容易露馅？","fraudulent claims","有人可能谎报实验结果","cannot duplicate","别人重复实验却得不到同样结果，就可能发现问题"],
+    k320:["读一本新小说，怎么像婴儿认识世界？","initially strange","刚进去时，这个世界很陌生","infants' adjustment","读者慢慢熟悉书里的规矩，就像婴儿适应环境"],
+    k321:["卢梭这篇文章在哪一点上不太一样？","cautious, unadorned","大部分文字和当时一样，谨慎又朴素","unrestrained discussion","谈到自然科学时，他却放开了写"],
+    k322:["这个国家为什么得另找水源？","about four inches","一年平均只下四英寸左右的雨","supplementary sources","雨水不够，得再找别的水源"],
+    k323:["电视里的生活，普通人容易过上吗？","commercials and programs","广告和节目都把物质生活拍得不太真实","not attain","那样的生活水平，多数人可能达不到"],
+    k324:["同样是看别人表演，为什么两种观众待遇不同？","museum-goers","很少有人怪看画的人不画画","spectators","却常有人怪看比赛的人不运动"],
+    k325:["陪审团为什么能减小个人偏见的影响？","act alone","法官得独自作决定","as a group","陪审团先讨论，再一起决定，个人偏见的影响就小了"],
+    k326:["历史学家和文学评论家在哪件事上看法一致？","historical analysis","他们都不愿把历史分析当成虚构","distinct orders of experience","因为历史和小说处理的是两类不同的经验"],
+    k327:["为什么通俗文学后来发展起来了？","expansion in literacy","认字的人多了，印刷也便宜了","rise of popular literature","这些变化给通俗文学的发展创造了条件"],
+    k328:["人们对精神分析的态度怎么变了？","withdrawal of belief","人们不像以前那么相信它了","solve our emotional problems","不再指望它能解决我们的情绪问题"],
+    k329:["如果能不能上大学全看钱，会怎样？","ability to pay","上大学先得付得起学费","deprived of further education","不少本来合格的年轻人就没机会继续读书"],
+    k330:["文中认为文化和生物因素分量一样吗？","equally","有人说两者对群体差异的影响一样大","cultural programming","文中却说，很多差异主要来自文化影响"],
+    k331:["过去普遍相信的说法，新研究支持吗？","selection at the level of populations","过去常把生物适应归因于种群层面的选择","found no basis","文中说，后来的研究没找到支持这一说法的依据"],
+    k332:["为什么不知道一个人一生最多读过多少本书？","no comprehensive records","没有完整的个人阅读记录","greatest number","所以算不出谁一辈子读的书最多、读了多少"],
+    k333:["设计里的小细节，为什么也值得研究？","seemingly insignificant","有些设计看着不起眼，人们常忽略","mask social choices","背后却可能藏着影响很大的社会选择"],
+    k334:["一个物理发现为什么容易被小看？","all bodies fall at the same rate","不算摩擦，物体下落一样快，听起来很简单","underrate","因为太容易懂，人们反而低估了它的重要性"],
+    k335:["机器代替人力，旧分工就一定会改变吗？","revolutionary effect","大家以为机器会彻底改变工人的生活","reinforce","证据却显示，女性的一些传统角色反而被强化了"],
+    k336:["寄生物真的能改变宿主的行为吗？","not mere fiction","这事并非编出来的","not even rare","而且这种情况并不少见"],
+    k337:["杜博伊斯的旅行只有出国这一部分吗？","foreign trips","出国是他旅行中的亮点","across and around the United States","但他也经常在美国各地奔走"],
+    k338:["英国戏剧界的年轻人，台前和幕后一样受认可吗？","onstage","年轻人在台上比较容易被看见","offstage","做编剧、导演等幕后工作却往往默默无闻"],
+    k339:["现在这个项目就是最后的成果吗？","first step","眼前的项目只是第一步","new prototype","最终要做出新样机，还得等很多年"],
+    k340:["人口太多，吃的东西会怎么变？","population increase","人口超过一定数量","vegetable foods","就得更多依靠植物性食物，选肉食的余地会变小"],
+    k341:["94% 和 74% 分别在数什么？","ninety-four percent of companies","94% 的企业允许女性参加培训","seventy-four percent of those programs","但有女性实际参加的培训项目占 74%"],
+    k342:["思想自由和行动自由，哪一个限制更多？","freedom of thought","作者认为思想自由应得到更充分的保护","freedom of action","行动自由还得顾及别人的权利"],
+    k343:["为什么研究气候变暖不能只看一个因素？","components of the problem are linked","各个因素是连在一起的","affect the others","一个变了，其他的也会跟着受影响"],
+    k344:["爱和骄傲能同时存在吗？能相处好吗？","same individual","同一个人身上常常两者都有","mutually weaken","但它们会互相削弱，甚至互相毁掉"],
+    k345:["为什么给事物分类时很难一刀切？","absolute distinctions","分类时，人们总想画一道清楚的界线","only gradations","现实却常常像颜色一样，一点一点地变"],
+    k346:["街头犯罪和企业犯罪，哪一类说法更多？","street crime","说到街头犯罪，我们有很多细分的词","corporate crime","说到企业犯罪，词少得多，公众了解也少"],
+    k347:["他们先忠于谁，最后又轮到谁？","first to oneself","先是自己，再是亲人","fellow tribe members","然后是同部落的人，最后是同胞"],
+    k348:["你怎么对别人，别人会怎么回应？","respect","尊重别人，自己也会得到尊重","disrespect","轻视别人，尤其是下属，就会招来怨恨"],
+    k349:["有人凭什么说物理学的方法不适合研究生物？","Superficial differences","他们看到两门学科在问题和方法上的表面差别","not adequate","就拿它来说明物理方法不够用，这是被引用的观点"],
+    k350:["想象力除了打破旧东西，还能做什么？","destroys and alters","能打破或改变旧想法","fuses","也能把原本分散的想法连成一个整体"],
+    k351:["什么情况下，庄稼增产特别划算？","increase the yield","地里能收获更多粮食","commensurate increases","人力、能源等投入却不用跟着按比例增加"],
+    k352:["文中这种理论，为什么说动物没有思维？","language","它把语言看成思维的基础","animals are mute","于是从动物不会说话推断它们不会思考，这只是该理论的说法"],
+    k353:["分工越来越细，为什么人和人反而有了隔阂？","specialization","每个人钻研的领域越来越专","understood by others","人人都觉得别人不可能，甚至不应该懂自己的专业"],
+    k354:["他们在等什么，谁知道？","apparent to others","旁人看不出来","their own minds","也许他们自己也说不清"],
+    k355:["新艺术没照着旧作抄，为什么看着还很像？","not direct copies","并没有直接照搬","spirit of older Roman models","却沿用了古罗马作品的思路，所以保留了许多旧特点"],
+    k356:["研究人员看到猴子在做什么？","unaware","猴子没有察觉附近有人","go about their business","它们照常忙自己的事"],
+    k357:["这个理论最吸引人的地方，怎么也成了弱点？","simplicity","大家喜欢它，因为它简单","rejecting the assumptions","可要解释新发现，就得放弃它原来的假设"],
+    k358:["为什么每篇讲稿都好，全书却不一定好？","individual contributions","单独看，每篇都很出色","as a whole","合在一起读，前后却连不起来"],
+    k359:["宿主消失了，靠它生活的寄生物会怎样？","live long enough","宿主得活得够久，寄生物才能繁殖","so do its parasites","宿主物种灭绝，依靠它的寄生物也会灭绝"],
+    k360:["为什么文学里的世界和现实不完全一样？","their own vision","作者先用自己的眼光看世界","between the reader and reality","读者看到的现实，已经过了作者这层滤镜"],
+    k361:["医生为什么不能永远只靠在学校学的东西？","continue to change","医学知识一直在变","never be an absolute guide","上学时受的训练不能永远当作唯一准则"],
+    k362:["现在对学校的要求，更像是在培养哪种人？","active citizens","重点似乎不在培养关心社会、主动参与的公民","productive workers","而在培养守纪律、干活效率高的员工"],
+    k363:["戴维斯这本书为什么让人不安？","disturbing","很多人读完心里不舒服","undermine","因为书里故意挑战了他们一直深信的看法"],
+    k365:["她明明很勤奋，同事为什么还批评她？","minutely prepared","她每个案子都准备得太细","failed to bring","结果能送上法庭的案子没达到预期数量"],
+    k366:["眼前的感受一定比远方的事更能推动人行动吗？","material sensations","亲身感受到的事，有时影响反而小","ideas of remote facts","想到远方发生的事，反而更能让人行动"],
+    k367:["为什么她成年后才感兴趣，让人觉得意外？","grew up","她从小就生活在原住民文化很丰富的地方","until adulthood","却到了成年才对原住民艺术产生兴趣"],
+    k368:["那位演讲者为什么说学农业没用？","natural ability","他认为种地赚钱靠天分","rather than learning","他觉得这不是学来的，所以否定了农业教育"],
+    k369:["不同意卡门的人，为什么也很少怪她说出来？","controversial","她的观点确实很有争议","thoughtful","但那些观点也经过了认真思考"],
+    k370:["画真的很小吗？为什么看起来小？","larger than it appeared","画的实际尺寸比看起来大","perspective","它挂在暗处，从那个角度看显得小"],
+    k371:["达尔文的方法一定要用“种族”这个概念吗？","did not really require","文中说，其实并不需要把种族当作重要分类","even the much more central idea","连更核心的物种概念，也主要是为了方便说明理论"],
+    k372:["这些艺术史家只是想修改文艺复兴的说法吗？","revise","只说他们想修改，还说轻了","eliminate","他们甚至想去掉这个概念，质疑它是否存在"],
+    k373:["动物是在学习，还是只靠本能？","survive through learning","许多动物确实靠学习生存","genetic programming","但学习方式受遗传限制，固定得像本能一样"],
+    k374:["法语的词序为什么没有以前灵活了？","much freer","古法语里，词的位置可以更灵活","lost its case distinctions","后来词形不再清楚标明语法角色，词序就受限制了"],
+    k375:["科学家喜欢报告什么？什么又可能更有用？","supporting evidence","找到支持自己猜想的证据，报告时更开心","detection of errors","但找到错误，往往更有用"],
+    k376:["猛冲一下和持续努力，作者更看好哪一个？","making a violent effort","只猛冲一下，作用有限","maintaining a steady one","一直稳稳地努力更有用"],
+    k377:["只看写了多少页，就能衡量文化成就吗？","a page of junk mail","按页数算，一页垃圾邮件","a page of great literature","就和一页文学名著一样值钱。这样算合理吗？"],
+    k378:["她做了什么，让大家觉得她并不全力支持？","less than wholehearted","她对新计划的支持有所保留","declined to make a speech","大家是从她拒绝发言支持这件事看出来的"]
+  };
+
+  function quickQuestion(it) {
+    return `<div class="quickAsk">${sailor()}<h3>${esc(quickRead[it.id][0])}</h3></div>`;
+  }
+  function quickBody(it, open) {
+    const row = quickRead[it.id], pictures = storyPairs[it.id][0];
+    // Start with hindsight in this question. The memory exercise stays chronological.
+    const frames = it.id==='k276' ? pictures.slice().reverse() : pictures;
+    return `<div class="quickPair">${frames.map((frame,j)=>{
+      const phrase = row[1+j*2], meaning = row[2+j*2], shown = open > j;
+      return `<button type="button" class="quickCard" data-quick="${j}" aria-expanded="${shown}" aria-controls="simpleAnswer${j}">
+        <span class="quickNumber">${j+1}</span>
+        <span class="quickImage" aria-hidden="true">${frameImage(frame,j,false)}</span>
+        <span class="quickCopy"><span class="quickPhrase" lang="en">${esc(phrase)}</span>
+        <span class="quickAnswer" id="simpleAnswer${j}" ${shown?'':'hidden'}>${esc(meaning)}</span>
+        ${shown?'':`<span class="quickGuess">${j && !open ? '再看这一处' : '想一想，点开看意思'}</span>`}
+        </span></button>`;
+    }).join('')}</div>
+    ${open===3?`<div class="quickSummary"><b>连起来读</b><span>${esc(it.cn)}</span></div>`:''}`;
+  }
   function pictureLesson(it,prompt) {
     const [frames,key,tip]=storyPairs[it.id];
     return `<div class="cueBox">
@@ -9812,16 +10150,17 @@ window.LS_DATA = {
     k357:'The simplicity … is also its undoing',
     k362:'The current demand … seems to ask not for the development … but for disciplined and productive workers'
   };
-  function lsWordHTML(text, ranges = []) {
+  function lsWordHTML(text, ranges = [], simple = false) {
     const tokens = lsTokens(text);
     let html = '', last = 0;
     tokens.forEach(({raw, pos, key},i) => {
       html += esc(text.slice(last,pos));
-      if (ranges.some(([a]) => a === i)) html += '<mark>';
+      const cue = ranges.findIndex(([start])=>start===i);
+      if (cue>=0) html += simple ? '<span class="readCue'+(cue?' altCue':'')+'">' : '<mark>';
       const w = esc(raw);
       const tag = vocab[key] ? ' mine' : lvOf(key) === 'adv' ? ' adv' : '';
       html += /[a-z]/i.test(raw) ? `<button class="lsw${tag}" data-lw="${w}">${w}</button>` : w;
-      if (ranges.some(([,b]) => b === i+1)) html += '</mark>';
+      if (ranges.some(([,b]) => b === i+1)) html += simple ? '</span>' : '</mark>';
       last = pos + raw.length;
     });
     return html + esc(text.slice(last));
@@ -10199,6 +10538,8 @@ window.LS_DATA = {
     let onlyStars = false, stars = store.get('e2.lsStars',{}) || {};
     let queue = [], current = null, daily = false, limit = 20;
     let step = 0, cut = 0, presenting = false, revealed = false;
+    let simple = true, opens = 2;
+    const startSimple = () => presenting || reviewing || daily ? 0 : 2;
     const today = () => dailyGet().ls.length;
     const options = cats => cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
     v.innerHTML = `<section class="studio">
@@ -10456,6 +10797,8 @@ window.LS_DATA = {
     }
     function overview(it) {
       return `<details class="lessonNotes"><summary>备课速览</summary>
+        <p><b>先问大家　</b>${esc(quickRead[it.id][0])}</p>
+        <ol>${[1,3].map(k=>`<li><b lang="en">${esc(quickRead[it.id][k])}</b>　${esc(quickRead[it.id][k+1])}</li>`).join('')}</ol>
         ${proofNotes[it.id]?'<p class="sourceCheck"><b>原句校对提醒　</b>'+esc(proofNotes[it.id])+'</p>':''}
         <p><b>图解记忆　</b>${esc(storyPairs[it.id][2])}</p>
         <div class="coreLine" lang="en">${lsWordHTML(it.trunk)}</div>
@@ -10505,32 +10848,39 @@ window.LS_DATA = {
         return;
       }
       const it = current, i = queue.indexOf(it), tokens = lsTokens(it.en);
-      const ranges = step === 1 ? outlineRanges(tokens,originalCores[it.id] || it.trunk) :
+      const ranges = simple ? [1,3].map(k=>phraseRanges(tokens,quickRead[it.id][k])[0]) : step === 1 ? outlineRanges(tokens,originalCores[it.id] || it.trunk) :
         step === 2 ? cutRanges(tokens,it.cuts)[cut] : [];
       const last = i === queue.length-1;
-      const next = ['显示主干','拆第一个意群',presenting && !revealed ? '揭晓作用' : cut+1 < it.cuts.length ? '下一个意群' : '对照译文','总结考点',
+      const next = simple && opens < 3 ? ['看第一处','看第二处','连起来读'][opens] : ['显示主干','拆第一个意群',presenting && !revealed ? '揭晓作用' : cut+1 < it.cuts.length ? '下一个意群' : '对照译文','总结考点',
         reviewing ? '评价记忆' : presenting ? (last ? '结束讲解' : '讲下一句') : lsMap[it.id] ? (last ? '结束复习' : '复习下一句') :
-          (last ? '完成学习' : '学完，下一句')][step];
+          (last ? '完成学习' : '学完，下一句')][simple ? 4 : step];
       $('#project').innerHTML = boardIcon + (presenting ? '退出投屏' : '投屏讲解');
+      board.classList.toggle('quickBoard',simple);
       board.innerHTML = `<div class="boardTop">
           <strong title="原句库编号">编号 ${number(it)}</strong>
-          <span class="catName">${esc(it.cat)}</span>
+          ${simple ? '' : '<span class="catName">'+esc(it.cat)+'</span>'}
           ${badge(it)}
           ${presenting || reviewing ? '' : star(it)}
+          <div class="lessonSwitch" role="group" aria-label="讲解方式">
+            <button data-mode-read="simple" aria-pressed="${simple}">看懂句子</button>
+            <button data-mode-read="detail" aria-pressed="${!simple}">语法拆解</button>
+          </div>
           <button id="inkToggle" class="sjBtn" aria-pressed="false" aria-controls="inkTools">${penIcon}<span>板书模式</span></button>
           <div class="pager"><button class="sjBtn" data-move="-1" aria-label="上一句" ${i===0?'disabled':''}>${prevIcon}</button>
           <span>${i+1} / ${queue.length}</span>
           <button class="sjBtn" data-move="1" aria-label="下一句" ${last?'disabled':''}>${nextIcon}</button></div>
         </div>
+        ${simple?quickQuestion(it):''}
         <div id="inkTools" hidden></div>
         <div id="inkZone">
-        <div class="sourceLine ${step===2?'piece':''} ${tokens.length>48?'dense':''}" lang="en">${lsWordHTML(it.en,ranges)}</div>
+        <div class="sourceLine ${step===2?'piece':''} ${tokens.length>48?'dense':''}" lang="en">${lsWordHTML(it.en,ranges,simple)}</div>
         <canvas aria-hidden="true"></canvas></div>
-        <div class="stepRail" aria-label="讲解步骤">${lessonSteps.map((s,j) => `<button data-step="${j}" ${step===j?'aria-current="step"':''}><i>${j+1}</i>${s}</button>`).join('')}</div>
-        <div class="boardAnswer" aria-live="polite">${explain(it)}</div>
+        ${simple?'':`<div class="stepRail" aria-label="讲解步骤">${lessonSteps.map((s,j) => `<button data-step="${j}" ${step===j?'aria-current="step"':''}><i>${j+1}</i>${s}</button>`).join('')}</div>`}
+        <div class="boardAnswer" aria-live="polite">${simple ? quickBody(it,opens) : explain(it)}</div>
         <div class="boardControl">
-          <span class="keyHelp">${presenting ? '← → 切换步骤　Esc 退出投屏' : '点词查义　·　方向键切换步骤'}</span>
-          ${step ? '<button class="sjBtn" id="prevStep">上一步</button>' : ''}
+          ${simple ? `<div class="quickTool"><button class="sjBtn" data-recall>${picGlyph}看图填词</button>
+            <span>${presenting?'← → 逐步讲解':'点英文查词，点图收起或查看解释'}</span></div>` : `<span class="keyHelp">${presenting ? '← → 切换步骤　Esc 退出投屏' : '点词查义　·　方向键切换步骤'}</span>`}
+          ${(simple?opens:step) ? '<button class="sjBtn" id="prevStep">上一步</button>' : ''}
           <button class="sjBtn primary" id="nextStep">${next}${nextIcon}</button>
         </div><details class="lineWords"><summary>全句词义<span>按原句顺序 · 点词查看详情</span></summary><div></div></details>${reviewing ? gradeBar(it) : presenting ? '' : `<div class="boardFoot">${daily?'':overview(it)}${mark(it)}</div>`}`;
       ink.attach(it.id);
@@ -10553,6 +10903,7 @@ window.LS_DATA = {
       current = it;
       revealed = false;
       step = cut = 0;
+      opens = startSimple();
       draw();
       if (!daily && !presenting) {
         $('#lsList [aria-current]')?.removeAttribute('aria-current');
@@ -10575,11 +10926,16 @@ window.LS_DATA = {
     }
     function advance(dir) {
       const i = queue.indexOf(current), count = current.cuts.length;
-      if (reviewing && dir > 0 && step === 4) {
+      if (simple && (dir < 0 || opens < 3)) {
+        opens = Math.max(0,opens+dir);
+        draw();
+        return;
+      }
+      if (reviewing && dir > 0 && (simple || step === 4)) {
         $('.gradeBar button',board).focus();
         return;
       }
-      if (dir > 0 && step === 4) {
+      if (dir > 0 && (simple || step === 4)) {
         if (!presenting && !lsMap[current.id]) {
           moveSentence(current);
           window.scrollTo(0,0);
@@ -10623,6 +10979,22 @@ window.LS_DATA = {
         showPop(d.lw,e.clientX || r.left,e.clientY || r.bottom,current);
         return;
       }
+      if (d.modeRead || d.quick !== undefined) {
+        if (d.modeRead) {
+          const useSimple=d.modeRead==='simple';
+          if (simple===useSimple) return;
+          simple=useSimple;
+          revealed=false;
+          step=cut=0;
+        } else {
+          const n=Number(d.quick);
+          opens=opens>n?n:n+1;
+        }
+        draw();
+        const nextFocus=d.modeRead ? '[data-mode-read="'+d.modeRead+'"]' : '[data-quick="'+d.quick+'"]';
+        $(nextFocus,board)?.focus({preventScroll:true});
+        return;
+      }
       if ('hint' in d) return flipPicture(b,current);
       if ('recall' in d) return openRecall(current);
       if (d.grade) return grade(d.grade);
@@ -10636,7 +11008,7 @@ window.LS_DATA = {
       else if (d.cut) { cut = Number(d.cut); revealed = false; draw(); }
       else if (b.id === 'nextStep' || b.id === 'prevStep') advance(b.id === 'nextStep' ? 1 : -1);
       else return;
-      if (!e.detail) ($('#'+(b.id === 'prevStep' && step ? 'prevStep' : 'nextStep')))?.focus({preventScroll:true});
+      if (!e.detail) ($('#'+(b.id === 'prevStep' && (simple ? opens : step) ? 'prevStep' : 'nextStep')))?.focus({preventScroll:true});
     };
     lsKeysOff = e => {
       if (!current || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.repeat ||
@@ -12487,5 +12859,3 @@ create policy "own row" on state
 </script>
 </body>
 </html>
-
-
