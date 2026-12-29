@@ -2992,6 +2992,160 @@ body:has(.courseEditor[open]){overflow:hidden}
   .compose{display:block}
   .pickScroll{max-height:200px}
 }
+
+/* 帅记 • 小帆的精读课堂 */
+body.auth-mode #view{max-width:none!important}
+.skyGate{position:relative;isolation:isolate;background:linear-gradient(#b5e7ff,#e7f9ff 55%,#fff6dc);overflow:hidden;color:#10394c}
+.portTop{display:flex;position:absolute;z-index:4;align-items:center;inset:22px 4% auto;gap:10px}
+.portTop h1{display:flex;gap:8px;align-items:center;font-size:29px;letter-spacing:.04em;margin:0 auto 0 0}
+.portTop h1 svg{width:44px}
+.seaToggle{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:#ffffffdb;border:1px solid var(--line);color:#255164;border-radius:30px;padding:0 12px;min-height:32px;cursor:pointer;font-size:13px}
+.portTop .seaToggle{height:38px;border-color:#fff}
+.seaToggle:hover{background:#fff;color:#006661;border-color:#36a2aa}
+.sidefoot .seaToggle{display:none}
+@media(max-width:980px){.sidefoot .seaToggle{display:flex;width:100%;margin-bottom:6px}}
+body .skyGate .portLayout{grid-template-columns:minmax(0,1fr) 410px!important;min-height:100svh;max-width:1060px!important;padding:84px 5% 60px!important;overflow:visible;align-content:center}
+body .skyGate .lgpanel{border-radius:26px!important;padding:30px 34px 24px!important;box-shadow:0 24px 60px -14px #124c6940,0 5px 0 #bddde8!important}
+.portLayout .lgpanel h2{font-size:31px;letter-spacing:.02em;margin:0;line-height:1.2;color:#10394c}
+.portLayout h2 span{position:relative;display:inline-block}
+.portLayout h2 span:after{content:"";position:absolute;height:6px;bottom:-2px;right:-6px;width:74px;transform:rotate(-4deg);border-radius:60% 30%;background:#ffb334}
+body .portLayout .lgpanel p.welcome{margin:10px 0 20px;color:#456574!important;font-size:15px!important}
+body .portLayout .lgtabs{background:#eaf4f7!important;margin-bottom:16px!important}
+body .portLayout .lgfield span{font-size:13px!important;color:#35576a!important}
+body .portLayout input{background:#f6fafc!important;border:1px solid #d3e6eb!important;font-size:16px!important}
+body .portLayout #lgGo{display:flex;justify-content:center;align-items:center;background:#00766f!important;border-radius:13px!important;box-shadow:0 4px 0 #025851!important}
+body .portLayout #lgGo:hover{background:#00857c!important}
+body .portLayout .lgpanel p.lgnote{color:#526c75!important;font-size:13px!important}
+body .portLayout .lglink{justify-content:center!important;padding-top:8px!important;margin-top:10px!important}
+.foamy{position:absolute;width:118%;left:-9%;bottom:-1%;height:clamp(105px,18vh,240px);animation:tide 9s ease-in-out infinite alternate}
+.foamy path:nth-child(even){animation:tide 6s ease-in-out infinite alternate-reverse}
+.puff{position:absolute;width:160px;height:34px;border-radius:35px;background:white;opacity:.78;animation:tide 10s ease-in-out infinite alternate}
+.puff:before,.puff:after{content:"";position:absolute;background:white;border-radius:50%;width:80px;height:80px;bottom:0;left:27px}
+.puff:after{width:55px;height:55px;left:86px}
+.puffOne{top:25%;left:3%}
+.puffTwo{top:39%;right:-1%;scale:1.3;animation-delay:-4s}
+.puffThree{top:13%;left:44%;scale:.55;animation-delay:-7s}
+.passDock{display:grid;justify-items:center;align-content:center;gap:52px;position:relative}
+.seaPass{font:600 15px var(--sans);position:relative;display:block;width:290px;cursor:grab;touch-action:none;user-select:none;color:#143951;background:#fffefa;padding:36px 15px 20px;border:3px solid white;border-radius:24px;box-shadow:inset 0 0 0 1px #07436a17,0 5px 0 #adcbd6,0 27px 38px -10px #23527145;transform:rotate(-5deg);transition:transform .76s cubic-bezier(.25,1.7,.42,1)}
+.seaPass.held{transition:none;cursor:grabbing;z-index:5}
+.seaPass:before{content:"";position:absolute;left:50%;translate:-50%;top:12px;width:66px;height:10px;border-radius:9px;background:#93bdd1;box-shadow:inset 0 3px 3px #19425570}
+.strap{position:absolute;width:43px;height:calc(100vh + 18px);left:50%;translate:-50%;bottom:calc(100% - 20px);background:repeating-linear-gradient(0deg,#89200018 0 1px,transparent 1px 3px),#ff7237;border-radius:0 0 6px 6px;box-shadow:inset 0 -5px 2px #be481f66,3px 4px 4px #15384e20;pointer-events:none}
+.strap:before{position:absolute;content:"";inset:0 4px;border-inline:2px dashed #ffcca4}
+.strap:after{content:"";position:absolute;bottom:26px;left:-4px;right:-4px;height:17px;background:linear-gradient(110deg,#13425c,#346580,#103347);border-radius:4px;box-shadow:0 3px 0 #102f44}
+.cardTop,.crewName{display:flex;align-items:center;gap:8px;margin:0 5px}
+.cardTop b{margin-left:auto;font:700 11px monospace;letter-spacing:.12em}
+.cardTop i{color:#ec5519}
+.portPic{display:grid;place-items:end center;position:relative;margin:12px 0 16px;border-radius:14px;background:linear-gradient(#86d6ff 0%,#cff6ff 66%,#58d4d8 66%,#0c9fae);overflow:hidden}
+.portPic:before,.portPic:after{content:"";position:absolute;top:8%;right:8%;width:24%;aspect-ratio:1;border-radius:50%;background:#ffd055}
+.portPic:after{background:#fff;top:30%;width:32%;height:6px;right:0;box-shadow:-200px 22px white, -178px 12px white,-20px 126px white,-175px 111px white}
+.portPic i,.seaSpark{position:absolute;width:20px;height:26px;background:#fff;clip-path:polygon(50% 0,66% 35%,100% 50%,66% 65%,50% 100%,34% 65%,0 50%,34% 35%)}
+.portPic i{left:7%;top:19%;transform:rotate(12deg)}
+svg.sailor{position:relative;display:block;overflow:visible;stroke:none!important;fill:none;z-index:1}
+.portPic svg.sailor{width:90%;margin:15px auto 0}
+.crewName{font-size:14px;color:#436373}
+.crewName strong{font-size:25px;color:#12384b;margin-right:5px}
+.crewName i{margin-left:auto;height:26px;width:67px;background:repeating-linear-gradient(90deg,#12384b 0 2px,transparent 2px 4px,#12384b 4px 5px,transparent 5px 7px,#12384b 7px 11px,transparent 11px 13px)}
+.dragCue{position:absolute;right:calc(50% + 171px);top:43%;color:#19576d;transform:rotate(-13deg);font:700 18px KaiTi,cursive;pointer-events:none;white-space:nowrap}
+.dragCue svg{display:block;transform:rotate(-10deg);margin-left:16px}
+#lsGuest{position:relative;min-height:52px;padding:0 20px;gap:10px;border-radius:14px;color:white;background:#113a50;border:0;box-shadow:0 4px 0 #071f35;font-size:16px}
+.sealTip{position:absolute;z-index:6;top:-24px;left:50%;transform:translateX(-50%);padding:10px 17px;border-radius:18px;background:white;color:#143951;box-shadow:0 4px 12px #15374723;font-size:15px;white-space:nowrap;font-weight:700;pointer-events:none;animation:seaIn .23s ease-out}
+.sealTip:after{content:"";position:absolute;left:46%;bottom:-8px;border:9px solid transparent;border-top-color:white;border-bottom:0}
+.seaSpark{position:fixed;z-index:9999;pointer-events:none;width:13px;height:15px;animation:spray .68s ease-out both}
+.sealEyes,.sealLook,.sealHead,.littleBoat{transform-box:fill-box;transform-origin:center}
+.sealEyes{animation:blink 5.7s infinite}
+.sealLook{transform:var(--look);transition:transform .12s}
+.sealHead{transition:transform .28s}
+#meetSeal:hover .sealHead,.question:hover .sealHead,#agBtn:hover .sealHead{transform:rotate(7deg) translateY(-4px)}
+#meetSeal.glad .sealHead{animation:helloSeal .55s ease-in-out}
+.littleBoat{animation:rock 4s infinite alternate ease-in-out}
+.coastBanner{background:#daf6fa;border-radius:22px}
+.coastBanner .coast{right:0;width:min(64%,560px);max-width:none}
+.seaReader{position:absolute;right:1%;bottom:-7px;background:none;border:0;cursor:pointer;padding:0;width:min(21%,176px)}.seaReader .sailor{animation:bob 4s ease-in-out infinite alternate}
+.seaReader svg.sailor{width:100%}
+.coastBanner .sealTip{left:auto;right:16%;top:12%;transform:none}
+.coastBanner .sealTip:after{left:88%}
+.coastBanner h3{color:#10394c;font-size:30px}
+body .sjBtn.primary,.markDone,.taskrow .tkgo{transition:transform .2s ease-out,background-color .2s}
+body .sjBtn.primary{box-shadow:0 3px 0 #004e49;border-radius:11px}
+@media(hover:hover){
+  body .sjBtn.primary:hover,.markDone:hover{transform:translateY(-2px)}
+  .taskrow:hover .tkgo{transform:translateX(4px)}
+}
+body .sjBtn.primary:active{transform:translateY(2px)}
+.studyPlan #tQ .tkbox:not(.on){background:#fff0d4;color:#954011}
+.studyPlan #tLs .tkbox:not(.on){background:#d9efff;color:#175782}
+body #agBtn{gap:6px;padding-left:6px}
+body #agBtn svg.sailor{height:37px;width:40px}
+body .question svg.sailor{width:57px;height:auto;align-self:center;margin:0}
+body:not(.projecting,.studying) .question:has(.sailor){background:#e8f7fd;color:#163c50;align-items:center;gap:16px}
+body .question:has(.sailor) b{color:#146181}
+body:not(.projecting,.studying) .boardAnswer{animation:seaIn .22s ease-out}
+body:not(.projecting,.studying) .stepRail [aria-current] i,.starMark[aria-pressed=true] svg{animation:popSeal .36s ease-out}
+body:not(.projecting,.studying) .sourceLine mark{background:linear-gradient(#b9f1dc,#b9f1dc) left center/100% 100% no-repeat;animation:marker .33s ease-out}
+body:not(.projecting,.studying) .sourceLine.piece mark{background-image:linear-gradient(#ffe2a3,#ffe2a3)}
+@keyframes marker{from{background-size:0 100%}}
+@keyframes seaIn{from{opacity:.35;translate:0 5px}}
+@keyframes popSeal{40%{transform:scale(1.18) rotate(-8deg)}}
+@keyframes spray{from{opacity:1}to{transform:var(--fly);opacity:0}}
+@keyframes helloSeal{35%{transform:translateY(-13px) rotate(-9deg)}75%{transform:rotate(6deg)}}
+@keyframes blink{0%,42%,45%,52%,55%,100%{transform:scaleY(1)}43.5%,53.5%{transform:scaleY(.1)}}
+@keyframes bob{to{transform:translateY(5px) rotate(2deg)}}
+@keyframes rock{from{transform:rotate(-3deg)}to{transform:translate(-10px,4px) rotate(3deg)}}
+@keyframes tide{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
+@media(max-width:1050px){.dragCue{display:none}}
+@media(min-width:761px) and (max-width:900px){
+  .portTop h1{font-size:23px;gap:5px}
+  .portTop h1 svg{width:33px}
+  .strap{transform-origin:bottom;transform:rotate(5deg)}
+  body .skyGate .portLayout{grid-template-columns:1fr 360px!important;gap:18px!important;padding-inline:3%!important}
+}
+@media(max-width:760px){
+  body .skyGate .portLayout{grid-template-columns:1fr!important;padding:78px 16px 66px!important;gap:19px!important}
+  .portTop{inset:12px 9px auto;gap:5px}
+  .portTop h1{font-size:19px;gap:4px}
+  .portTop h1 svg{width:29px}
+  .portTop .seaToggle{font-size:12px;padding:0 8px;height:34px}
+  .passDock{gap:14px}
+  .seaPass{width:135px;padding:18px 6px 6px;border-radius:14px;border-width:2px}
+  .cardTop,.crewName i{display:none}
+  .seaPass:before{width:36px;top:6px;height:6px}
+  .strap{width:25px;bottom:calc(100% - 11px)}
+  .strap:after{height:10px;left:-2px;right:-2px;bottom:13px}
+  .crewName{justify-content:center;font-size:10px;gap:5px;margin:0}
+  .crewName strong{font-size:14px;margin:0}
+  .portPic{margin:0 0 3px;border-radius:8px}
+  .portPic svg.sailor{margin:4px auto 0;width:79%}
+  .portPic i{width:10px;height:12px}
+  .dragCue{display:block;right:calc(50% + 80px);top:15%;font-size:14px}
+  .dragCue svg{width:34px;height:26px}
+  #lsGuest{min-height:42px;font-size:14px}
+  body .skyGate .lgpanel{padding:21px 22px 15px!important;max-width:410px!important;margin:auto!important}
+  .portLayout .lgpanel h2{font-size:24px}
+  body .portLayout .lgpanel p.welcome{font-size:14px!important;margin:7px 0 13px}
+  body .portLayout .lgtabs{margin-bottom:10px!important}
+  body .portLayout input,body .portLayout #lgGo{height:44px!important}
+  .coastBanner .coast{width:330px;max-width:none;right:0}
+  .coastBanner>div{padding:20px 18px 116px}
+  .coastBanner h3{font-size:24px}
+  .coastBanner .seaReader{width:117px;right:1%}
+  .coastBanner .sealTip{top:auto;bottom:112px;right:5%}
+  body .question svg.sailor{width:39px;align-self:flex-start}
+  body:not(.projecting,.studying) .question:has(.sailor){gap:9px}
+  body:has(.studio) #agBtn{padding:0}
+  body:has(.studio) #agBtn svg.sailor{width:32px;height:30px}
+}
+body.stillSea *,body.stillSea *:before,body.stillSea *:after,body:is(.projecting,.studying) .sailor *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body.stillSea .seaPass{cursor:pointer;touch-action:auto}
+body.stillSea .dragCue,body.stillSea .seaSpark{display:none}
+body.stillSea .sealHead,body.stillSea .sealLook{transform:none!important}
+@media(max-width:760px){
+  .portTop button[data-motion]{font-size:0;width:34px;gap:0}
+  .portTop #lgBack{padding:0 6px}
+}
+
+@media(min-width:761px) and (max-width:1060px){body .skyGate .portLayout{padding-inline:3%!important}}
+@media(max-width:360px){.portTop #lgBack{font-size:11px;padding:0 5px}.portTop{gap:3px}.dragCue{font-size:12px}.portTop button[data-motion]{order:-1}}
+@media(prefers-reduced-motion:reduce){.skyGate *, .coastBanner *, .studio *, .sailor *{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -3027,6 +3181,7 @@ body:has(.courseEditor[open]){overflow:hidden}
     <nav class="nav" id="nav"></nav>
 
     <div class="sidefoot">
+        <button class="seaToggle" data-motion></button>
       <button class="acctcard" id="btnAcct" title="注册 / 登录，跨设备自动同步">
         <span class="avt" id="acctAvt">帅</span>
         <span class="amain">
@@ -3042,6 +3197,7 @@ body:has(.courseEditor[open]){overflow:hidden}
     <div class="topbar">
       <div class="crumbs"><span class="cbrand">帅记</span><i>/</i><span id="tbPage">今日学习</span></div>
       <div class="tbutil">
+        <button class="seaToggle" data-motion></button>
         <button id="tbToday" class="tbtn"><span class="tdot"></span><span id="tbTodayTx">今日任务</span></button>
         <button id="tbWords" class="tbtn"><span id="tbWordsTx">生词 0</span></button>
       </div>
@@ -6957,13 +7113,141 @@ window.LS_DATA = {
     return c;
   }
 
+  // 小帆 • a shared inline illustration for the pass, study desk and lesson.
+  function sailor() {
+    return `<svg class="sailor" aria-hidden="true" viewBox="0 0 240 222">
+      <g stroke="#12374b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#fffdf5">
+        <path d="M49 207Q42 114 119 113Q191 111 193 207Z"/>
+        <path fill="#ff7044" d="M158 147q35-20 65-5l-16 6 14 14q-32 6-63-7"/>
+        <path fill="#ff7044" d="M55 126q66 23 127-1l-3 21q-57 32-120 2z"/>
+        <g class="sealHead">
+          <path d="M32 109C32 60 68 28 120 28S208 64 208 109C208 167 32 170 32 109Z"/>
+          <path stroke="none" fill="#d7ebe9" d="M39 119Q58 146 128 144T205 101Q218 150 121 151Q50 151 39 119"/>
+          <g fill="#ffae90" stroke="none"><ellipse cx="67" cy="115" rx="15" ry="8"/><ellipse cx="173" cy="115" rx="15" ry="8"/></g>
+          <g fill="#12374b" stroke="none" class="sealLook">
+            <g class="sealEyes"><ellipse cx="82" cy="94" rx="8" ry="11"/><ellipse cx="158" cy="94" rx="8" ry="11"/>
+            <circle cx="80" cy="90" r="2.7" fill="white"/><circle cx="156" cy="90" r="2.7" fill="white"/></g>
+          </g>
+          <g fill="none" stroke-width="3.3">
+            <path d="M47 111l-22-5m23 14-20 6m166-15 22-5m-23 14 20 6M76 73l7-3m73 0 7 3"/>
+            <path fill="#ff8066" d="M109 116q2 14 11 14t11-14l-11-5z"/>
+            <path fill="#fffdf5" d="M100 111c0 12 16 10 20 0 4 10 20 12 20 0"/>
+            <path fill="#12374b" d="M113 104q7-4 14 0 0 4-7 7-7-3-7-7Z"/>
+          </g>
+          <g transform="rotate(-14 96 39)">
+            <path d="M60 42Q26 5 96 5t36 37z"/>
+            <path fill="#12374b" d="M60 35q37-6 72 0v10q-28 20-72 0Z"/>
+            <path stroke="#ffc646" stroke-width="3" d="M63 41q36-5 66 0"/>
+            <path fill="#ffbe32" d="m96 10 4 8 9 1-7 6 2 9-8-4-8 4 2-9-7-6 9-1z" stroke-width="2.5"/>
+          </g>
+        </g>
+        <path fill="#fff" d="M52 151q37-7 68 12 33-19 68-12v50H52z"/>
+        <path fill="#ffbe38" d="M48 157q41-4 72 12 30-16 72-12v49q-42-4-72 12-31-16-72-12z"/>
+        <path d="M120 169v46m15-38 21-6" fill="none" stroke-width="3"/>
+        <path d="M53 151c-51 12-28 75 14 39 13-10 5-26-15-20m135-19c51 12 28 75-14 39-13-10-5-26 15-20"/>
+      </g>
+    </svg>`;
+  }
+
+  function sea() {
+    return `<svg class="foamy" aria-hidden="true" viewBox="0 0 1440 180" preserveAspectRatio="none">
+      <path fill="#a1e5e6" d="M0 21q115 51 290 11t370 2 370-4 410-2v160H0z"/>
+      <path fill="#5accd4" d="M0 79Q135 4 357 64t399 9 366-5 318-18v150H0z"/>
+      <path fill="#159faf" d="M0 78q133 67 365 23t403 5 402-4 270 5v90H0z"/>
+      <path fill="#087988" d="M0 124q160-38 330 8t383 4 390 4 337-10v65H0z"/>
+      <path stroke="white" stroke-width="4" opacity=".65" stroke-linecap="round" d="M94 84h61m-32 9h48m55-40h30m204 89h95m-41 11h20m420-11h40m260-71h59m-42 9h90M760 102h62"/>
+    </svg>`;
+  }
+
+  const calmSea = matchMedia('(prefers-reduced-motion: reduce)');
+  let still = store.get('e2.still', false);
+  function setMotion() {
+    const calm = calmSea.matches || still;
+    document.body.classList.toggle('stillSea',calm);
+    $$('[data-motion]').forEach(btn => {
+      btn.disabled = calmSea.matches;
+      btn.title = calmSea.matches ? '已跟随系统减少动态效果' : calm ? '开启动画' : '暂停动画';
+      btn.setAttribute("aria-label",btn.title);
+      btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="${calm?'M4 2l10 6-10 6z':'M3 2h4v12H3zm6 0h4v12H9z'}"/></svg>${btn.title.slice(0,4)}`;
+      if (btn.disabled) btn.lastChild.textContent = '动画已关';
+      btn.onclick = () => {
+        still = !still;
+        store.set('e2.still',still);
+        setMotion();
+      };
+    });
+  }
+  calmSea.addEventListener('change',setMotion);
+  $('#agBtn svg').outerHTML = sailor();
+  setMotion();
+
+  function twinkle(origin) {
+    if (!origin || document.body.matches('.stillSea,.projecting,.studying')) return;
+    const r = origin.getBoundingClientRect();
+    const x = r.left+r.width/2, y = r.top+r.height/2;
+    if (y<0 || y>innerHeight) return;
+    for (let i=0;i<12;i++) {
+      const a = i*Math.PI/6, d = (i%2?40:62)+Math.min(85,r.width/4);
+      const dot = document.createElement('i');
+      dot.className = 'seaSpark';
+      dot.style.cssText = `left:${x}px;top:${y}px;background:${['#ffb626','#04b4b1','#ff7445','#69b7ff'][i%4]};--fly:translate(${Math.cos(a)*d}px,${Math.sin(a)*d-16}px) rotate(130deg)`;
+      document.body.appendChild(dot);
+      setTimeout(()=>dot.remove(),750);
+    }
+  }
+
+  function meetSailor() {
+    const btn = $('#meetSeal');
+    const pass = btn.classList.contains('seaPass');
+    const note = $('#sealTip');
+    let start, moved, timer, cue=0;
+    const tips = ['先找谓语动词！','谁做了这件事？','再看修饰语。','试着翻译整句！'];
+    function greet() {
+      note.textContent = tips[cue++ % tips.length];
+      note.hidden = false;
+      twinkle(btn.querySelector('.sealHead'));
+      btn.classList.add('glad');
+      clearTimeout(timer);
+      timer = setTimeout(()=>{ note.hidden=true; btn.classList.remove('glad'); },2400);
+    }
+    btn.onclick = e => { if (!moved || !e.detail) greet(); };
+    btn.onpointermove = e => {
+      if (document.body.classList.contains('stillSea')) return;
+      const rect = btn.getBoundingClientRect();
+      btn.style.setProperty('--look',`translate(${Math.sign(e.clientX-rect.left-rect.width/2)*3}px,${Math.sign(e.clientY-rect.top-rect.height/2)*2}px)`);
+      if (!start || start.id !== e.pointerId) return;
+      const limit = Math.min(100,innerWidth*.18);
+      const dx = Math.max(-limit,Math.min(limit,e.clientX-start.x));
+      const dy = Math.max(-45,Math.min(58,e.clientY-start.y));
+      moved ||= Math.hypot(dx,dy)>5;
+      btn.style.transform = `translate(${dx}px,${dy}px) rotate(${-5-dx/7}deg)`;
+    };
+    btn.onpointerleave = () => btn.style.removeProperty('--look');
+    if (!pass) return;
+    btn.onpointerdown = e => {
+      if (e.button || !e.isPrimary) return;
+      moved = false;
+      if (document.body.classList.contains('stillSea')) return;
+      start = {id:e.pointerId,x:e.clientX,y:e.clientY};
+      btn.setPointerCapture(e.pointerId);
+      btn.classList.add('held');
+    };
+    btn.onlostpointercapture = e => {
+      if (start?.id!==e.pointerId) return;
+      start = null;
+      btn.classList.remove('held');
+      btn.style.transform = '';
+      if (moved) greet();
+    };
+  }
+
   function coast() {
-    return `<svg aria-hidden="true" class="coast" viewBox="0 0 560 236" fill="none" xmlns="http://www.w3.org/2000/svg">
+    return `<svg aria-hidden="true" class="coast" preserveAspectRatio="none" viewBox="0 0 560 236" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="mist"><stop stop-color="#e0f1ed"/><stop offset="1" stop-color="#e0f1ed" stop-opacity="0"/></linearGradient>
+        <linearGradient id="mist"><stop stop-color="#daf6fa"/><stop offset="1" stop-color="#e0f1ed" stop-opacity="0"/></linearGradient>
         <linearGradient id="surf" x2="0" y2="1"><stop stop-color="#a0d7ce"/><stop offset="1" stop-color="#5bb4ad"/></linearGradient>
       </defs>
-      <circle cx="383" cy="83" r="52" fill="#ffca7f"/>
+      <circle cx="383" cy="83" r="52" fill="#ffbd52"/>
       <path stroke="#fff" stroke-width="2" opacity=".72" d="M346 63h67m-20 5h57m-132 9h50m-210 12h52m-29-7h88m204-32h66m-52 6h30"/>
       <path fill="#b6dfd8" d="M61 154l69-36 28 4 38-16 41 13 53-22 32 12 43-13 36 18 55-26 34 14 70-38v90z"/>
       <path fill="#80beb8" d="M50 158l91-27 29 2 32-10 48 17 20-5 30 9 42-20 49 10 22-9 20 3 30-20 26 3 71-28v75z"/>
@@ -6974,9 +7258,9 @@ window.LS_DATA = {
       <path fill="#378f90" d="M57 200q96-30 209-9l113 15q53 6 181-32v62H57z"/>
       <path fill="#1e7073" d="M134 236q109-44 203-20t223-17v37z"/>
       <g stroke="#fff" stroke-linecap="round" opacity=".7"><path d="M168 159h82m-61 5h28m216 1h81m-47 7h20m-236 12h79m-55 4h22m105 3h37m-59 8h49m-199-4h39m210 11l43-8m-29 9l22-4m-216 24l38 2"/></g>
-      <g fill="#174c52"><path d="M229 169q48 6 107-1l-17 11h-73z"/><path d="M285 65h2v106h-2z"/><path d="M284 66l-20 5 20 4z" fill="#e07848"/></g>
+      <g class="littleBoat"><g fill="#174c52"><path d="M229 169q48 6 107-1l-17 11h-73z"/><path d="M285 65h2v106h-2z"/><path d="M284 66l-20 5 20 4z" fill="#fc7241"/></g>
       <path fill="#fffef7" d="M281 80q-10 42-54 81 31-5 54 4zM292 90l40 70-40 5z"/>
-      <path fill="#daeae5" d="M292 90q8 39 28 68l-28 7zM281 80v85l-12-5z"/>
+      <path fill="#daeae5" d="M292 90q8 39 28 68l-28 7zM281 80v85l-12-5z"/></g>
       <path stroke="#174c52" stroke-linecap="round" stroke-width="2" d="M174 60q7-2 13 4 2-7 12-9m8 18q6-2 10 4 3-6 9-6m18-29q5-2 10 4 3-7 11-8m180 54q6-2 10 4 5-6 11-7"/>
       <path fill="url(#mist)" d="M0 0h210v236H0z"/>
     </svg>`;
@@ -7015,6 +7299,8 @@ window.LS_DATA = {
       </header>
       <section class="coastBanner">
         ${coast()}
+        <button id="meetSeal" class="seaReader" aria-label="点小帆，听精读提示">${sailor()}</button>
+        <span class="sealTip" id="sealTip" role="status" hidden></span>
         <div>
           <h3>长难句精讲</h3>
           <p>先找主干，再把修饰语一层层放回去。</p>
@@ -7098,6 +7384,7 @@ window.LS_DATA = {
         </div>
       </div>`;
 
+    meetSailor();
     $$('[data-go]', v).forEach(b => b.onclick = () => {
       const [view, year] = b.dataset.go.split('/');
       go(view, year);
@@ -8094,6 +8381,7 @@ window.LS_DATA = {
     }
     function grade(rating) {
       if (!reviewing || !current) return;
+      if (rating === 'ok') twinkle($('[data-grade="ok"]',v));
       const notice = gradeSentence(current,rating);
       const i = queue.indexOf(current);
       queue.splice(i,1);
@@ -8194,9 +8482,14 @@ window.LS_DATA = {
     };
     category.onchange = level.onchange = query.oninput = filter;
     $('#lsMore').onclick = () => { limit += 20; list(); };
+    function lessonAction(action,it) {
+      const sel = '[data-'+action+'="'+it.id+'"]';
+      return document.activeElement.matches(sel+',#nextStep') ? document.activeElement : $(sel,v);
+    }
     function toggleStar(it) {
       stars[it.id] = !stars[it.id];
       store.set('e2.lsStars',stars);
+      if (stars[it.id]) twinkle(lessonAction('star',it));
       if (onlyStars && !daily) return rebuild(current,queue.indexOf(current));
       $$('[data-star="'+it.id+'"]',v).forEach(b => {
         b.setAttribute('aria-pressed',stars[it.id]);
@@ -8207,6 +8500,7 @@ window.LS_DATA = {
     function moveSentence(it) {
       if (running) return;
       const done = !lsMap[it.id], index = queue.indexOf(current);
+      if (done) twinkle(lessonAction('done',it));
       // A falsy value also lets the existing three-way sync propagate an undo.
       lsMap[it.id] = done ? Date.now() : 0;
       store.set(K.ls,lsMap);
@@ -8265,7 +8559,7 @@ window.LS_DATA = {
           k218: '冒号后面的 he 指谁？后半句怎样解释 indirectly？',
           k219: 'Despite 引出的部分和主句有什么关系？到底是什么很简单？'
         })[it.id] || lsPrompts[it.cat];
-        return `<div class="question">${askIcon}<div><b>课堂提问</b><div>${esc(prompt)}</div></div></div>`;
+        return `<div class="question">${presenting || daily ? askIcon : sailor()}<div><b>课堂提问</b><div>${esc(prompt)}</div></div></div>`;
       }
       if (step === 1) return `<div class="coreLine" lang="en">${lsWordHTML(it.trunk)}</div>
         <div class="coach">${it.id === 'ls01' ? '主语是 Consumers，谓语是 find。先跳过 who 引导的部分，再读一遍主干。' : '试着只读主干。哪些修饰成分还没有放回去？'}</div>`;
@@ -9550,17 +9844,37 @@ create policy "own row" on state
     }
 
 
-    v.innerHTML = `<div class="lgcover">
-      <button class="lgback" id="lgBack">← 返回学习台</button>
-
-      <div class="lgbrand">
-        <h1>帅记</h1>
-        <p class="lgline">考研英语二 · 精读与练习</p>
-        ${coast()}
-        <button class="sjBtn primary" id="lsGuest">${boardIcon} 进入长难句课堂</button>
+    v.innerHTML = `<div class="skyGate">
+      <span class="puff puffOne"></span><span class="puff puffTwo"></span><span class="puff puffThree"></span>
+      ${sea()}
+      <header class="portTop">
+        <h1><svg aria-hidden="true" viewBox="0 0 44 44"><circle cx="34" cy="10" r="7" fill="#ff9a37"/><path fill="currentColor" d="M2 30h40L31 38H12zM17 10v17H5zm3-7 15 24H20z"/></svg>帅记</h1>
+        <button class="seaToggle" data-motion></button>
+        <button class="seaToggle" id="lgBack">返回学习台 →</button>
+      </header>
+      <div class="lgcover portLayout">
+        <div class="passDock">
+          <button class="seaPass" id="meetSeal" aria-label="小帆的领读证，拖动试试，点按获取提示">
+            <span class="strap"></span>
+            <span class="cardTop">帅记 <i>·</i> 精读课堂 <b>CREW　01</b></span>
+            <span class="portPic"><i></i>${sailor()}</span>
+            <span class="crewName"><strong>小帆</strong> 英语领读员 <i></i></span>
+          </button>
+          <span class="dragCue">拖拖看
+            <svg width="58" height="40" viewBox="0 0 58 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true"><path d="M3 7q1 30 29 21t1-13q-16 3 17 19m-12 2 14-1-5-11"/></svg>
+          </span>
+          <span class="sealTip" role="status" id="sealTip" hidden></span>
+          <button class="sjBtn primary" id="lsGuest">${boardIcon} 进入长难句课堂 ${nextIcon}</button>
+        </div>
+        <section class="lgpanel">
+          <h2>考研英语<span>二</span></h2>
+          <p class="welcome">和小帆一起，每天读懂三个长难句。</p>
+          ${body}
+        </section>
       </div>
-      <div class="lgpanel">${body}</div>
     </div>`;
+    setMotion();
+    meetSailor();
 
     const msg = (id, t, bad) => { const el = $('#' + id); if (el) { el.textContent = t; el.className = 'lgmsg' + (bad ? ' bad' : ''); } };
 
