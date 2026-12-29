@@ -3235,10 +3235,6 @@ body .wpop .cn.trs{font-size:16px;line-height:1.6}
 body .wpop .cn.trs .tr{font-size:16px;line-height:1.6} .projecting .wpop .cn.trs .tr{font-size:19px} .projecting .cueDialog .cueDetail{animation:none} .cueDialog button:focus-visible,.cueZoom:focus-visible,.lineWords button:focus-visible{outline:3px solid #11736f;outline-offset:3px}
 
 /* 先看懂，再细讲。Keep the sentence and ink layer fixed while uncovering answers. */
-#board .lessonSwitch{display:inline-flex;align-items:center;gap:2px;background:#ebf1f2;border-radius:11px;padding:3px}
-.lessonSwitch button{border:1px solid transparent;font-size:14px;font-weight:600;color:#466169;background:none;padding:6px 12px;border-radius:8px;cursor:pointer;min-height:33px}
-.lessonSwitch [aria-pressed=true]{background:#fff;color:#00685e;border-color:#d1e5e1;box-shadow:0 1px 3px #18454a14}
-.lessonSwitch button:hover{color:#005849}
 .quickAsk{display:flex;align-items:center;gap:13px;margin:23px var(--inset) 0}
 .quickAsk h3{font-size:clamp(21px,1.7vw,27px);line-height:1.45;margin:0;letter-spacing:0;color:#103c50;text-wrap:pretty}
 .studio .quickAsk svg.sailor{width:49px;height:46px}
@@ -3270,7 +3266,7 @@ body .wpop .cn.trs .tr{font-size:16px;line-height:1.6} .projecting .wpop .cn.trs
 .quickBoard #prevStep{background:transparent;color:#365861}
 .quickBoard .lineWords summary{font-size:14px}
 .quickCard:hover{border-color:var(--shade)}
-.quickCard:focus-visible,.lessonSwitch button:focus-visible{outline:3px solid #19698b;outline-offset:3px}
+.quickCard:focus-visible,#svoToggle:focus-visible{outline:3px solid #19698b;outline-offset:3px}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   body:not(.projecting) .quickCard:hover .cueDetail{animation:picturePop .42s ease-out}
 }
@@ -3300,8 +3296,6 @@ body .wpop .cn.trs .tr{font-size:16px;line-height:1.6} .projecting .wpop .cn.trs
   .boardTop{flex-wrap:wrap}
 }
 @media(max-width:760px){
-  .studio .boardTop .lessonSwitch{margin-left:auto}
-  .lessonSwitch button{padding:4px 8px;font-size:13px}
   .quickAsk,.projecting .quickAsk{gap:8px;margin-top:14px}
   .studio .quickAsk .sailor{width:36px;height:34px}
   .quickAsk h3,.projecting .quickAsk h3{font-size:19px}
@@ -3327,8 +3321,26 @@ body .wpop .cn.trs .tr{font-size:16px;line-height:1.6} .projecting .wpop .cn.trs
 @media(max-width:385px){
   .quickBoard .boardControl .sjBtn{font-size:13px;padding-inline:7px}
   .quickBoard .boardControl #nextStep svg{display:none}
-  .boardTop:has(.lessonSwitch) .rankTag{display:none}
-  .lessonSwitch button{font-size:12px;padding-inline:6px}
+}
+#svoToggle{min-height:37px;gap:8px;padding:0 12px;font-size:14px;border-color:#9abeb9;color:#075f58}
+#svoToggle b{font:750 14px/1.2 var(--sans,system-ui);letter-spacing:1px;border-bottom:2px solid}
+#svoToggle[aria-pressed=true]{background:#105d59;border-color:#105d59;color:white}
+#board .sourceLine.hasSvo{line-height:2.26;padding-block:.25em .7em;text-wrap:wrap;color:#53676e}
+.hasSvo .svoSpan{--ink:#6843a0;--stripe:#9264ce;color:#132e39;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-bottom:.095em solid var(--stripe);padding-bottom:.035em}
+.hasSvo [data-svo=S]{--stripe:#2280c3;--ink:#105ea0}
+.hasSvo [data-svo=V]{--stripe:#df5747;--ink:#b13428}
+.hasSvo [data-svo=O]{--stripe:#109275;--ink:#006754}
+.hasSvo [data-svo=PP]{--stripe:#be791b;--ink:#935512}
+.hasSvo .svoAnchor{display:inline-block;position:relative;min-width:var(--label-width);max-width:100%;text-align:center;line-height:1.22}
+.hasSvo .svoAnchor:after{content:attr(data-label);position:absolute;top:calc(100% + .36em);left:50%;transform:translateX(-50%);color:var(--ink);white-space:nowrap;font:700 clamp(12px,.49em,21px)/1.2 system-ui,sans-serif;letter-spacing:.025em;pointer-events:none}
+.hasSvo .lsw.mine{text-decoration:none}
+@media(max-width:760px){
+  #svoToggle{margin-left:auto;min-height:36px;padding-inline:9px;gap:6px;font-size:13px}
+  #svoToggle b{font-size:13px}
+  #board .sourceLine.hasSvo{line-height:2.47;padding-block:.15em .8em}
+}
+@media(max-width:370px){
+  .boardTop:has(#svoToggle) .rankTag{display:none}
 }
 </style>
 </head>
@@ -9174,29 +9186,9 @@ window.LS_DATA = {
 
   /* ---------------- 考点地图 ---------------- */
   /* ---------------- 英语长难句 ---------------- */
-  const lsPrompts = {
-    '定语从句': '先找主句的谓语。哪些部分只是在补充说明名词？',
-    '状语从句': '哪一部分讲主要事件？其余部分交代了什么条件或背景？',
-    '名词性从句': '把从句换成一个名词试试。它占了句中哪个位置？',
-    '非谓语': '哪些动词带有时态？哪个动词是主句的谓语？',
-    '插入语与同位语': '先跳过补充说明，剩下的部分能连成一句话吗？',
-    '倒装与强调': '试着还原成普通陈述句。作者特别突出了什么？',
-    '并列与比较': '连接词两边，哪两个成分在并列或比较？',
-    '分隔结构': '读完主语后，隔了多少词才读到它的谓语？',
-    '长复杂句': '先找连接词和谓语。哪个分句说出了主要意思？',
-    '修饰语多': '先遮住修饰语。句子最核心的意思是什么？',
-    '插入语·分隔': '跳过插入的部分，前后哪些成分可以接起来？',
-    '成分省略': '对照前后结构，哪里可以补出省略的词？',
-    '多枝共干': '找出并列的部分。它们共用了什么成分？',
-    '改变语序': '按常规语序重读一次，主语和谓语分别在哪里？',
-    '否定结构': '找出否定词。它否定的是整句话，还是某个成分？',
-    '比较结构': '比较的双方是谁？比较的是哪一点？'
-  };
-  const lessonSteps = ['读原句', '抓主干', '拆意群', '看译文', '记考点'];
   const boardIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M7 12l4-4 3 3 3-3"/></svg>';
   const prevIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   const nextIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
-  const askIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H10l-5 4v-4H4zM9 9a3 3 0 1 1 5 2l-2 1m0 2v.1"/></svg>';
   // Two visual cues and one exact recall target per sentence, keyed by stable source ID.
   const storyPairs = {
     "ls01":[[["1f4fa","1f4e2","广告反复播"],["1f6d2","1f4e6","买回闲置品"]],"find themselves","想象回过神来，购物车已经满了。find oneself doing 表示不知不觉做了某事。"],
@@ -9988,39 +9980,6 @@ window.LS_DATA = {
     }).join('')}</div>
     ${open===3?`<div class="quickSummary"><b>连起来读</b><span>${esc(it.cn)}</span></div>`:''}`;
   }
-  function pictureLesson(it,prompt) {
-    const [frames,key,tip]=storyPairs[it.id];
-    return `<div class="cueBox">
-      <button type="button" class="cueZoom" data-recall aria-label="放大插图，进入看图填词">${pairArt(it)}<span>${picGlyph} 放大</span></button>
-      <div class="cueText">
-        <div class="cueHead">${sailor()}<b>看图读句</b><span>课堂提问</span></div>
-        <div class="cueQuestion">${esc(prompt)}</div>
-        <div class="cueActions">
-          <button class="sjBtn" data-hint aria-expanded="false" aria-controls="cueTip">揭晓图意</button>
-          <button class="sjBtn" data-recall>看图填词 ${nextIcon}</button>
-        </div>
-        <div class="cueTip" id="cueTip" hidden><strong lang="en">${esc(key)}</strong>${esc(tip)}</div>
-      </div>
-    </div>`;
-  }
-  function flipPicture(b,it) {
-    const open = b.getAttribute('aria-expanded')!=='true';
-    const box=b.closest('.cueBox');
-    b.setAttribute('aria-expanded',String(open));
-    b.textContent=open?'收起图意':'揭晓图意';
-    $('.cueTip',box).hidden=!open;
-    box.classList.toggle('cueOpen',open);
-    $$('figcaption',box).forEach((cap,i)=>cap.textContent=open?storyPairs[it.id][0][i][2]:i?'图二':'图一');
-    const tokens = lsTokens(it.en);
-    const [start,end]=phraseRanges(tokens,storyPairs[it.id][1])[0] || [];
-    $$('.sourceLine .lsw').forEach(el=>el.classList.remove('cueFocus'));
-    if (open) {
-      const slice=tokens.filter(t=>/[a-z]/i.test(t.raw));
-      $$('.sourceLine .lsw').forEach((el,i)=>{
-        if (slice[i]?.pos>=tokens[start]?.pos && slice[i].pos<=tokens[end-1].pos) el.classList.add('cueFocus');
-      });
-    }
-  }
   function openRecall(it) {
     closePop();
     const [frames,key,tip]=storyPairs[it.id], pos=it.en.indexOf(key);
@@ -10092,75 +10051,264 @@ window.LS_DATA = {
     }
     return ranges;
   }
-  // Some outlines omit modifiers without printing an ellipsis. Only accept a complete
-  // ordered match, and skip ambiguous tokens unless both directions agree.
-  function outlineRanges(tokens, text) {
-    const exact = phraseRanges(tokens, text);
-    if (exact.length) return exact;
-    const target = lsTokens(text);
-    const positions = [];
-    let left = 0, right = tokens.length - 1;
-    for (const {key} of target) {
-      while (left < tokens.length && tokens[left].key !== key) left++;
-      if (left === tokens.length) return [];
-      positions.push(left++);
-    }
-    for (let i = target.length-1; i >= 0; i--) {
-      while (right >= 0 && tokens[right].key !== target[i].key) right--;
-      if (right-- !== positions[i]) positions[i] = -1;
-    }
-    const spans = [];
-    for (const pos of positions) {
-      if (pos < 0) continue;
-      const last = spans[spans.length-1];
-      if (last && pos === last[1]) last[1]++;
-      else spans.push([pos,pos+1]);
-    }
-    return spans;
-  }
-  function cutRanges(tokens, cuts) {
-    let cursor = 0;
-    return cuts.map(([text]) => {
-      let ranges = phraseRanges(tokens, text, cursor);
-      if (!ranges.length) ranges = outlineRanges(tokens, text);
-      if (ranges.length) cursor = ranges[ranges.length-1][1];
-      return ranges;
+  // Core chunks in reading order. Ranges use inclusive, one-based lsTokens
+  // positions to distinguish repeated words, inversions and coordinated clauses.
+  const sentenceParts = {
+    ls01:'S1 V15 O16 C17-18',
+    ls02:'S1-2 V3-4 O5-6',
+    ls03:'S1-2 L10 P11 S13-14 V15-16 O17-21',
+    ls04:'S1-6 V15 O16-31',
+    ls05:'S1 L8 P9-13',
+    ls06:'S10 V11 O12-32',
+    ls07:'S9-13 L22 P23-25',
+    ls08:'S7 L8 P9-11',
+    ls09:'S10 L11 P12-14',
+    ls10:'S2-3 V4 O5-6 S7 V8 O9-22',
+    ls11:'S1-7 L8 P9-16 P18-22',
+    ls12:'S1-2 V9-11',
+    ls13:'S1-2 V3 B4 C5 T6-25',
+    ls14:'S1-3 L4 P5-10 P12-18',
+    ls15:'S1 V2-5 O6-29',
+    ls16:'S1-2 V11 O12-33',
+    ls17:'S9-10 V11-12 O13-14',
+    ls18:'S9-10 V11-12',
+    ls19:'S1-5 V6-8',
+    ls20:'S1-3 V4-5',
+    ls21:'S1-6 V17 O18-19',
+    ls22:'S1 L5 P6-8 S10-11 L20 P21-24',
+    ls23:'S1-3 V14 O16-17',
+    ls24:'S1-2 L6 P7-13 P15-22',
+    ls25:'S1-2 V8 O9-21',
+    ls26:'P1-2 L3-4 S5-9',
+    ls27:'D7 S8-9 V10 O11-16',
+    ls28:'D7 E8 L9 P10 R11-20',
+    ls29:'S3-12 V14 O15-25',
+    ls30:'S7-8 V9-12',
+    ls31:'S1-2 L3 P4-11 P13-26',
+    ls32:'S4 V5 O6-7 P8-10 S11-12 L24',
+    ls33:'P1-3 L10 S11-12',
+    ls34:'S1 L7 P8-12',
+    ls35:'S2-3 V4-5 O6-7 S9 V10-11 O12-18 V20 S21-23',
+    ls36:'S1-2 L21-25 P26',
+    ls37:'S1-2 V14-16 O17',
+    ls38:'S1-5 V23 O24',
+    ls39:'E1 L2 P3 R4-23',
+    ls40:'S1-5 V6 A8-10 A12-25',
+    k201:'S9 V10-12 O13-15',
+    k202:'S14-17 L18 P19',
+    k203:'S1-3 V6-7 O8-14 V16-18 O19-29',
+    k204:'S20-22 V24-25 O26-30',
+    k205:'V2 S4-5',
+    k206:'S1 V2-4 H5-8',
+    k207:'E1 L2-3 P4 R5-14 S15-19 V20-21 A22-24',
+    k208:'S11-12 V13 O14-17',
+    k209:'S1-4 L5 P6-9 S10-11 L12 P13',
+    k210:'V2 S3-6 S16-17 L18 P19-20',
+    k211:'S1-3 L8 P9-11 S12 L13 P14-17',
+    k212:'S5 V6-8 H9-11 S12-14 V20-21 H22',
+    k213:'S7 V8-9 S11-13 V14 S27-28 V30 O31-35',
+    k214:'S10-12 L13 P14-18',
+    k215:'S1-3 L4 P5-7 S9-14 L15 P16-19 S20-22 V23',
+    k216:'S8-11 L12 P13-18',
+    k217:'S6-7 V13-14 S23 V24-25',
+    k218:'S1 V2 O3-6 S8 V9 O10-11',
+    k219:'S9-11 L12 P13-14',
+    k220:'S1-2 V3-4 O5-7 V19-21 S22',
+    k221:'S15 V16-18 O19',
+    k222:'V5 S6-7',
+    k223:'S1-4 V5-7 S15-16 L29-30 P31-32',
+    k224:'S3-8 V9-11 S13 L14 P15-16',
+    k225:'S1-3 L4 P5 S9 V10 O11-13',
+    k226:'S1-2 V3 S10-12 V21',
+    k227:'S1 V2',
+    k228:'S17-21 L23 P24',
+    k229:'S15-17 V24-27',
+    k230:'S15-20 V22-25',
+    k231:'S14-19 V20 O21-23 C24',
+    k232:'S16-19 L20 P21-27',
+    k233:'S1-2 V3-4 O5-9',
+    k234:'S6 L7-8 P9-10 S16-20 V21',
+    k235:'S7-9 L10 P11-12 S14-15 L16 P17-18',
+    k236:'S2 V3 O7-10 S20 V21 O22-34',
+    k237:'S12 L13 P14-20',
+    k238:'S7 D8 V12 O13-14',
+    k239:'S3-4 V5-6 S23-24 V25-26 O27-34',
+    k240:'S15-17 L18 P19-20',
+    k241:'S1-2 V5-6 A7-10',
+    k242:'S1-2 L7 P8-16',
+    k243:'S1-2 L10 P11 S23-24 V25-28',
+    k244:'S10-15 V16-19',
+    k245:'S12-13 V14-17',
+    k246:'S17-21 V22 O23-24',
+    k247:'S1 V10-12 O13-14 V16 O17-19',
+    k248:'S13-15 V22 O23-24 O25-32',
+    k249:'S1 V2-3 O4-5',
+    k250:'S13-14 V15 O16 A17-18',
+    k251:'S1-2 V8-9 S22 V25 O26-29',
+    k252:'S1 L2 P3-4',
+    k253:'S1 V2 O3 S5 V6-8 O9-16 S17-18 V19 O20-23 V25-27 O28-29',
+    k254:'S5-6 V8 V10 O11 S12-21 V22-23 H24-29',
+    k255:'S6-7 V14 A15-18',
+    k256:'S1-3 L4 P6-7 S8 L17 P19-21 S23 L28-29 P30-32',
+    k257:'S1-3 L8 P9 V11-14 S16 V17-19 O20-31',
+    k258:'S1-4 V5-6 O7-10',
+    k259:'S18-23 V24-26 O27-29',
+    k260:'S1-4 V5 O6-8 E18 L19-20 P21',
+    k261:'S13-15 L16 P17-22',
+    k262:'S1-6 V7 A8-11 S18 V19 O20-24',
+    k263:'E15 L16-17 P18',
+    k264:'S14-15 V16-17',
+    k265:'S1-3 V4-6 H7-12',
+    k266:'S7-8 V9-11 H12-15 H17-22',
+    k267:'S10-11 V12 O13-19',
+    k268:'S11-12 V13-14 O15-18',
+    k269:'S11-13 L14 P15 S20 V21-22 O23-24',
+    k270:'S11 V12-15 O16-22',
+    k271:'E23 L24 P25 R26-40',
+    k272:'S1-2 L3 P4-9 P16-22',
+    k273:'S1-3 V4-5 O6-12',
+    k274:'S7 L9 P10',
+    k275:'S16 V17-20 O21-27',
+    k276:'S1-7 V8-10 O11-32',
+    k277:'E1 L2 P3-5 R6-14',
+    k278:'S6-8 V9-12',
+    k279:'S1-5 L13 P14',
+    k280:'S1 V2 O3-6',
+    k281:'S8-10 L11 P12',
+    k282:'S17 V21 O22 C23-25',
+    k283:'S9 V10-12 O13-14',
+    k284:'E4 L5 P6-9 R10-20',
+    k285:'S1-2 V3 O4-35',
+    k286:'V14-15 S18-19',
+    k287:'S1-7 L10 P11-12',
+    k288:'S1 V2 O3-16',
+    k289:'S7 L8 P9-16',
+    k290:'S1-2 L3 P4-7',
+    k291:'S1-5 V25-26 O27-34',
+    k292:'S16-21 L33 P34',
+    k293:'S1-4 V5-7 H8-12 H18-20',
+    k294:'S10-11 V12-14 O15',
+    k295:'S1-5 L6 P7-16 S18 V19 O20-21 A22-23',
+    k296:'S1-5 V7-9 O10-15',
+    k297:'V12-13 S14-16',
+    k298:'S1-17 V18 O19-32',
+    k299:'S9-12 L13 P14-16',
+    k300:'S10 L11 P12-16',
+    k301:'S1-2 L4 P5-6 S31 L32-33 P34-35',
+    k302:'S1-3 V21-22 O23-30',
+    k303:'S1 V2 O3-4',
+    k304:'S1-6 V7 A8-9 O10-13',
+    k305:'S1-2 V8-11',
+    k306:'S7-11 V16-18',
+    k307:'S1-10 L11-12 P13-15',
+    k308:'S7-8 V9 V11-13 H14-18 S20-21 V22 O23 C24-35',
+    k309:'S6 V8 O9-23 O25-35',
+    k310:'S1 L2 P3-9',
+    k311:'S1 V9-13 O14-15',
+    k312:'S1-6 V7 O10-12',
+    k313:'S1-2 V14-15 O16-18',
+    k314:'S1-3 V4-5 O6',
+    k315:'S7 V8 O9-10 O11-16',
+    k316:'S1-3 V4 O5-16',
+    k317:'S20-23 V30 O31-35',
+    k318:'S15-17 L33 P34',
+    k319:'E1 V2-3 R4-32',
+    k320:'S1-2 V3 O4 C5-8 S13-17 V21 O22-26',
+    k321:'S1-3 V18-19 O20-22',
+    k322:'S11-15 L20-21 P22-27',
+    k323:'S1-5 V6 O7-12',
+    k324:'E11 L12 P13-14 R23-28',
+    k325:'S8-9 V10 O11-12 V15 O16-17',
+    k326:'S1-2 L11 P12-16',
+    k327:'S1-5 V6-7 O8-11 S14-18 V24-26 O27-31',
+    k328:'P1 L8 S9-14 S15 V18 O19-25',
+    k329:'S1-2 V3 O4-5',
+    k330:'S1-2 V12-13',
+    k331:'S4-8 V9 O10-11 C12-22 S23-26 V28-29 O30-31',
+    k332:'S10 V11-13 O16-20',
+    k333:'S1-7 V8-9 O10-33',
+    k334:'S1-2 L13 P14-20',
+    k335:'V20 S21',
+    k336:'S1-2 L14 P15-17 S19-20 L21 P22-24',
+    k337:'S1-4 L5 P6-10 S14 L15 P17-19',
+    k338:'S5-8 V9-11 O12-13 S27 V28-31',
+    k339:'S1-2 L3 P4-6',
+    k340:'S1-3 V8 O9-13 S15-19 V26 A29-34',
+    k341:'S1-3 V4 O5-27',
+    k342:'S1-4 V5-7',
+    k343:'S12 V13-14 O15-34',
+    k344:'S1-6 V7-9 S19 V21 O26-27',
+    k345:'S1-6 V10-11 O12-16',
+    k346:'S1-7 V8 A10-16',
+    k347:'S1-4 L5 P7-8 P10-11 P13-16 P19-20',
+    k348:'S1 V11-14 O17-19 S21 V33-36 O37-39',
+    k349:'S1-2 V19-21 H22-23',
+    k350:'E1 L2 P3-4 R5-13 S19 V21 O22-28',
+    k351:'E1 L2 P5 R6-12',
+    k352:'S1-4 V5 O6 C7-10 V14 O15-25',
+    k353:'S1-5 V6-7 O8-10 S11 V12 O13-26',
+    k354:'S1-6 L7-10 P11-13 L15 P17-19',
+    k355:'S7-13 V14-16 V26 O27-32',
+    k356:'S14 V16 O17-18 V20-21 O22-23',
+    k357:'S1-5 L9 P11-12 L22 E23 P24 R25-33',
+    k358:'S13-17 L18 P19',
+    k359:'S9-11 V12-13 Z14-15 V28 S29-30',
+    k360:'S1 L2 P4-10',
+    k361:'S1-3 V4 O5-12 O14-27',
+    k362:'S1-5 V9-11 A13-20 A22-26',
+    k363:'E1 L2 P3-4 R5-11 S13 V14-15 H16-20',
+    k365:'S1 V2-3',
+    k366:'S1-7 L8 P10-11 S17-20 V21-22 A23-25',
+    k367:'V2 S3-4 S33 V34-35',
+    k368:'S5-6 V7 O8-9 O10-28',
+    k369:'S2 V9 O10 S15-16 L19 P20-25',
+    k370:'S1-2 L3 P4-9 S19 V20-21',
+    k371:'S1-2 V3-6 O7-10 S17-23 L24 P25-30',
+    k372:'V2-3 S4-5',
+    k373:'S1 L2 P3-9',
+    k374:'S1-5 L6 P7-8 S18-19 V20',
+    k375:'S4-5 L6 P7-11 S19-22 L23 P24-28',
+    k376:'S16 V17 O18-31',
+    k377:'S1-16 V17 O18 C19-35',
+    k378:'S1 L3 P4-15'
+  };
+  const clauseStarts = {ls03:[12], ls10:[7], ls22:[9], ls32:[8], ls35:[8,19], k207:[15], k209:[10], k210:[16], k211:[12], k212:[12], k213:[15], k215:[8,20], k217:[23], k218:[8], k220:[17], k223:[14], k224:[12], k225:[6], k226:[5], k234:[11], k235:[13], k236:[20], k239:[23], k243:[22], k251:[22], k253:[4,17], k254:[12], k256:[8,22], k257:[15], k260:[17], k262:[16], k269:[20], k295:[17], k301:[21], k308:[19], k320:[13], k327:[12], k328:[15], k331:[23], k336:[18], k337:[14], k338:[17], k340:[14], k344:[19], k348:[20], k350:[14], k353:[11], k357:[13], k359:[21], k363:[12], k366:[17], k367:[32], k369:[14], k370:[10], k371:[16], k374:[18], k375:[16]};
+  const roleNames = {
+    S:['S','主语'], V:['V','谓语'], O:['O','宾语'], L:['V','系动词'],
+    P:['P','表语'], C:['C','宾补'], H:['C','主补'], A:['PP','介词短语'], Z:['A','状语'],
+    D:['V','助动词'], E:['S','形式主语'], R:['S','真正主语'],
+    B:['O','形式宾语'], T:['O','真正宾语']
+  };
+  function roleRanges(id) {
+    return sentenceParts[id].split(' ').map(chunk=>{
+      const [first,last=first]=chunk.slice(1).split('-').map(Number);
+      return [first-1,last,chunk[0]];
     });
   }
-  // Some notes paraphrase a clause or restore normal word order. Mark the source
-  // wording separately so that the original and the paraphrase stay distinct.
-  const originalCores = {
-    ls26:'So rapid has been the growth of online shopping that',
-    ls27:'Not until the results were published did the public learn',
-    ls28:'Only when the data were re-examined did it become clear',
-    ls29:'It is not the technology itself but the way it is used that determines',
-    ls30:'Had the warnings been taken seriously, the crisis might have been avoided',
-    ls33:'No less important than the money … is the freedom',
-    ls40:'Whether the measures will work depends less on their design than on whether',
-    k252:'It was a war the queen and her more prudent counselors wished to avoid … and were determined … to postpone',
-    k272:'Postmodern architecture is not concerned with the easy goal … but with the more subtle and difficult aim',
-    k302:'The … finding … has necessitated a complete overhaul',
-    k304:'critics … mistook for simplemindedness the surface',
-    k308:'the city came … to be viewed as an unimpressed theater town',
-    k312:'Having sufficient income … constituted … a material independence',
-    k328:'Observable … is a withdrawal of belief',
-    k334:'The discovery … is so simple … that there is a tendency to underrate its significance',
-    k335:'there is evidence … to suggest that … mechanization has served to reinforce some of the traditional roles',
-    k341:'A recent survey shows that … women are participating in only seventy-four percent',
-    k357:'The simplicity … is also its undoing',
-    k362:'The current demand … seems to ask not for the development … but for disciplined and productive workers'
-  };
-  function lsWordHTML(text, ranges = [], simple = false) {
+  function lsWordHTML(text, ranges = [], breaks = []) {
     const tokens = lsTokens(text);
-    let html = '', last = 0;
+    let html = '', last = 0, labelEnd = -1, end = -1;
     tokens.forEach(({raw, pos, key},i) => {
       html += esc(text.slice(last,pos));
+      if (breaks.includes(i+1)) html+='<br>';
       const cue = ranges.findIndex(([start])=>start===i);
-      if (cue>=0) html += simple ? '<span class="readCue'+(cue?' altCue':'')+'">' : '<mark>';
+      if (cue>=0) {
+        const [,stop,role]=ranges[cue];
+        end=stop;
+        if (role) {
+          const [letter,name]=roleNames[role], label=letter+' '+name;
+          // Keep the label under its phrase, allowing long clauses to wrap.
+          labelEnd=i+1;
+          while(labelEnd<end && tokens[labelEnd].pos+tokens[labelEnd].raw.length-pos<=25) labelEnd++;
+          const width=(name.length+1.5);
+          html+=`<span class="svoSpan" role="group" aria-label="${label}" data-svo="${letter}"><span class="svoAnchor" data-label="${label}" style="--label-width:max(${width*12}px,${width*.49}em)">`;
+        } else html += '<span class="readCue'+(cue?' altCue':'')+'">';
+      }
       const w = esc(raw);
       const tag = vocab[key] ? ' mine' : lvOf(key) === 'adv' ? ' adv' : '';
       html += /[a-z]/i.test(raw) ? `<button class="lsw${tag}" data-lw="${w}">${w}</button>` : w;
-      if (ranges.some(([,b]) => b === i+1)) html += simple ? '</span>' : '</mark>';
+      if (labelEnd===i+1) html+='</span>';
+      if (end===i+1) html+='</span>';
       last = pos + raw.length;
     });
     return html + esc(text.slice(last));
@@ -10537,8 +10685,7 @@ window.LS_DATA = {
     let learned = linked ? !!lsMap[linked.id] : lsLearnCount() === LS_ITEMS.length;
     let onlyStars = false, stars = store.get('e2.lsStars',{}) || {};
     let queue = [], current = null, daily = false, limit = 20;
-    let step = 0, cut = 0, presenting = false, revealed = false;
-    let simple = true, opens = 2;
+    let presenting = false, showParts = false, opens = 2;
     const startSimple = () => presenting || reviewing || daily ? 0 : 2;
     const today = () => dailyGet().ls.length;
     const options = cats => cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
@@ -10709,7 +10856,7 @@ window.LS_DATA = {
       });
       queue = lsSorted(items, order.value);
       const next = queue.includes(preferred) ? preferred : queue[Math.min(fallback,queue.length-1)];
-      if (next !== current) { step = cut = 0; revealed = false; closePop(); }
+      if (next !== current) { showParts = false; opens = startSimple(); closePop(); }
       current = next;
       draw();
       list();
@@ -10773,28 +10920,6 @@ window.LS_DATA = {
       }
       rebuild(current,index);
     }
-    function questionForCut(it) {
-      if (it.id === 'ls01') return [
-        '整句话在说谁？这个词充当什么成分？',
-        'who 指谁？这一部分交代了消费者的什么经历？',
-        'they do not need 修饰哪个名词？前面省略了什么关系词？',
-        'find 的宾语是什么？buying things 又说明了谁的动作？',
-        '最后的 that 指向什么？这些东西有什么特点？'
-      ][cut];
-      const role = it.cuts[cut][1];
-      if (/定语从句|关系从句/.test(role)) return '这部分在说明哪个名词或哪件事？能找出连接它们的词吗？';
-      if (/同位语/.test(role)) return '这一部分在解释前面的哪个概念？试着把两者分开读。';
-      if (/插入|分隔/.test(role)) return '暂时跳过这部分，前后能连起来吗？加回后多了什么信息？';
-      if (/并列|比较/.test(role)) return '这里有哪两部分彼此对应？它们的结构有什么共同点？';
-      if (/状语/.test(role)) return '这部分补充了什么背景？它与主句之间是什么逻辑关系？';
-      if (/主语/.test(role)) return '这部分的中心词是什么？它和句中哪个谓语相呼应？';
-      if (/谓语/.test(role)) return '这个动作或状态属于谁？动词用了什么时态和语态？';
-      if (/主句|主干/.test(role)) return '先只读这一段。谁在做什么，或谁处于什么状态？';
-      if (/宾语/.test(role)) return '这部分接在哪个词后面？能用一个代词替换它吗？';
-      if (/修饰|定语/.test(role)) return '这部分限定或补充了哪个词？去掉它，意思有什么变化？';
-      return cut === 0 ? '这部分能独立成句吗？它在整句中起什么作用？' :
-        '这一部分和前面的哪些词有关？它在句中起什么作用？';
-    }
     function overview(it) {
       return `<details class="lessonNotes"><summary>备课速览</summary>
         <p><b>先问大家　</b>${esc(quickRead[it.id][0])}</p>
@@ -10807,28 +10932,6 @@ window.LS_DATA = {
         <ul class="takeaways">${it.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
         ${lsWordsChips(it.words)}
       </details>`;
-    }
-    function explain(it) {
-      if (step === 0) {
-        const prompt = ({
-          ls01: 'Consumers 做了什么？are、need、find 和 serve 中，哪个是主句的谓语？',
-          k225: 'but 前后，哪一半说的是表象，哪一半说的是真相？it 指什么？',
-          k218: '冒号后面的 he 指谁？后半句怎样解释 indirectly？',
-          k219: 'Despite 引出的部分和主句有什么关系？到底是什么很简单？'
-        })[it.id] || lsPrompts[it.cat];
-        return pictureLesson(it,prompt);
-      }
-      if (step === 1) return `<div class="coreLine" lang="en">${lsWordHTML(it.trunk)}</div>
-        <div class="coach">${it.id === 'ls01' ? '主语是 Consumers，谓语是 find。先跳过 who 引导的部分，再读一遍主干。' : '试着只读主干。哪些修饰成分还没有放回去？'}</div>`;
-      if (step === 2) return `<div class="cutNav"><b>意群</b>${it.cuts.map((_,j) => `<button data-cut="${j}" aria-label="第 ${j+1} 个意群" aria-pressed="${j === cut}">${j+1}</button>`).join('')}</div>
-        <div class="cutText" lang="en">${lsWordHTML(it.cuts[cut][0])}</div>
-        ${presenting && !revealed ? `<div class="cutQuestion">${askIcon}${questionForCut(it)}</div>` :
-          `<div class="cutRole">${esc(it.cuts[cut][1])}</div>
-          <div class="coach">${cut+1 === it.cuts.length ? '把各部分连起来，先用自己的话翻译整句。' : '接下来的一组词，和前面哪一部分有关？'}</div>`}`;
-      if (step === 3) return `<div class="translation">${esc(it.cn)}</div>
-        <div class="coach">对照原句，译文中哪些地方调整了语序？</div>`;
-      return `<ul class="takeaways">${it.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-        ${lsWordsChips(it.words)}<button class="sjBtn" data-recall>${picGlyph} 看图填词</button><div class="coach">回到原句，试着不看提示讲一遍。</div>`;
     }
     function draw() {
       if (stopInk) { stopInk(); stopInk = null; }
@@ -10848,39 +10951,35 @@ window.LS_DATA = {
         return;
       }
       const it = current, i = queue.indexOf(it), tokens = lsTokens(it.en);
-      const ranges = simple ? [1,3].map(k=>phraseRanges(tokens,quickRead[it.id][k])[0]) : step === 1 ? outlineRanges(tokens,originalCores[it.id] || it.trunk) :
-        step === 2 ? cutRanges(tokens,it.cuts)[cut] : [];
+      const ranges = showParts ? roleRanges(it.id) : [1,3].map(k=>phraseRanges(tokens,quickRead[it.id][k])[0]);
       const last = i === queue.length-1;
-      const next = simple && opens < 3 ? ['看第一处','看第二处','连起来读'][opens] : ['显示主干','拆第一个意群',presenting && !revealed ? '揭晓作用' : cut+1 < it.cuts.length ? '下一个意群' : '对照译文','总结考点',
+      const next = opens < 3 ? ['看第一处','看第二处','连起来读'][opens] :
         reviewing ? '评价记忆' : presenting ? (last ? '结束讲解' : '讲下一句') : lsMap[it.id] ? (last ? '结束复习' : '复习下一句') :
-          (last ? '完成学习' : '学完，下一句')][simple ? 4 : step];
+          (last ? '完成学习' : '学完，下一句');
       $('#project').innerHTML = boardIcon + (presenting ? '退出投屏' : '投屏讲解');
-      board.classList.toggle('quickBoard',simple);
+      board.classList.add('quickBoard');
       board.innerHTML = `<div class="boardTop">
           <strong title="原句库编号">编号 ${number(it)}</strong>
-          ${simple ? '' : '<span class="catName">'+esc(it.cat)+'</span>'}
           ${badge(it)}
           ${presenting || reviewing ? '' : star(it)}
-          <div class="lessonSwitch" role="group" aria-label="讲解方式">
-            <button data-mode-read="simple" aria-pressed="${simple}">看懂句子</button>
-            <button data-mode-read="detail" aria-pressed="${!simple}">语法拆解</button>
-          </div>
+          <button type="button" class="sjBtn" id="svoToggle" aria-controls="sentenceText" aria-pressed="${showParts}">
+            <b lang="en">SVO</b>${showParts?'隐藏主干':'显示主干'}
+          </button>
           <button id="inkToggle" class="sjBtn" aria-pressed="false" aria-controls="inkTools">${penIcon}<span>板书模式</span></button>
           <div class="pager"><button class="sjBtn" data-move="-1" aria-label="上一句" ${i===0?'disabled':''}>${prevIcon}</button>
           <span>${i+1} / ${queue.length}</span>
           <button class="sjBtn" data-move="1" aria-label="下一句" ${last?'disabled':''}>${nextIcon}</button></div>
         </div>
-        ${simple?quickQuestion(it):''}
+        ${quickQuestion(it)}
         <div id="inkTools" hidden></div>
         <div id="inkZone">
-        <div class="sourceLine ${step===2?'piece':''} ${tokens.length>48?'dense':''}" lang="en">${lsWordHTML(it.en,ranges,simple)}</div>
+        <div id="sentenceText" class="sourceLine ${showParts?'hasSvo':''} ${tokens.length>48?'dense':''}" lang="en">${lsWordHTML(it.en,ranges,showParts ? clauseStarts[it.id] : undefined)}</div>
         <canvas aria-hidden="true"></canvas></div>
-        ${simple?'':`<div class="stepRail" aria-label="讲解步骤">${lessonSteps.map((s,j) => `<button data-step="${j}" ${step===j?'aria-current="step"':''}><i>${j+1}</i>${s}</button>`).join('')}</div>`}
-        <div class="boardAnswer" aria-live="polite">${simple ? quickBody(it,opens) : explain(it)}</div>
+        <div class="boardAnswer" aria-live="polite">${quickBody(it,opens)}</div>
         <div class="boardControl">
-          ${simple ? `<div class="quickTool"><button class="sjBtn" data-recall>${picGlyph}看图填词</button>
-            <span>${presenting?'← → 逐步讲解':'点英文查词，点图收起或查看解释'}</span></div>` : `<span class="keyHelp">${presenting ? '← → 切换步骤　Esc 退出投屏' : '点词查义　·　方向键切换步骤'}</span>`}
-          ${(simple?opens:step) ? '<button class="sjBtn" id="prevStep">上一步</button>' : ''}
+          <div class="quickTool"><button class="sjBtn" data-recall>${picGlyph}看图填词</button>
+            <span>${presenting?'← → 逐步讲解':'点英文查词，点图收起或查看解释'}</span></div>
+          ${opens ? '<button class="sjBtn" id="prevStep">上一步</button>' : ''}
           <button class="sjBtn primary" id="nextStep">${next}${nextIcon}</button>
         </div><details class="lineWords"><summary>全句词义<span>按原句顺序 · 点词查看详情</span></summary><div></div></details>${reviewing ? gradeBar(it) : presenting ? '' : `<div class="boardFoot">${daily?'':overview(it)}${mark(it)}</div>`}`;
       ink.attach(it.id);
@@ -10901,8 +11000,7 @@ window.LS_DATA = {
     function select(it) {
       closePop();
       current = it;
-      revealed = false;
-      step = cut = 0;
+      showParts = false;
       opens = startSimple();
       draw();
       if (!daily && !presenting) {
@@ -10925,38 +11023,25 @@ window.LS_DATA = {
       window.scrollTo(0,0);
     }
     function advance(dir) {
-      const i = queue.indexOf(current), count = current.cuts.length;
-      if (simple && (dir < 0 || opens < 3)) {
+      const i = queue.indexOf(current);
+      if (dir < 0 || opens < 3) {
         opens = Math.max(0,opens+dir);
         draw();
         return;
       }
-      if (reviewing && dir > 0 && (simple || step === 4)) {
+      if (reviewing) {
         $('.gradeBar button',board).focus();
         return;
       }
-      if (dir > 0 && (simple || step === 4)) {
-        if (!presenting && !lsMap[current.id]) {
-          moveSentence(current);
-          window.scrollTo(0,0);
-          return;
-        }
-        if (i+1 < queue.length) return select(queue[i+1]);
-        if (presenting) return project(false);
-        select(current);
-        return toast('本组复习已完成');
+      if (!presenting && !lsMap[current.id]) {
+        moveSentence(current);
+        window.scrollTo(0,0);
+        return;
       }
-      if (presenting && step === 2 && revealed === (dir < 0)) {
-        revealed = !revealed;
-        return draw();
-      }
-      revealed = dir < 0;
-      if (step === 2 && cut+dir >= 0 && cut+dir < count) cut += dir;
-      else {
-        step = Math.max(0,step+dir);
-        if (step === 2) cut = dir > 0 ? 0 : count-1;
-      }
-      draw();
+      if (i+1 < queue.length) return select(queue[i+1]);
+      if (presenting) return project(false);
+      select(current);
+      return toast('本组复习已完成');
     }
     $('#lsStart').onclick = () => {
       if (daily) return finishDaily();
@@ -10979,23 +11064,17 @@ window.LS_DATA = {
         showPop(d.lw,e.clientX || r.left,e.clientY || r.bottom,current);
         return;
       }
-      if (d.modeRead || d.quick !== undefined) {
-        if (d.modeRead) {
-          const useSimple=d.modeRead==='simple';
-          if (simple===useSimple) return;
-          simple=useSimple;
-          revealed=false;
-          step=cut=0;
-        } else {
+      if (b.id==='svoToggle' || d.quick !== undefined) {
+        const toggle=b.id==='svoToggle';
+        if (toggle) showParts=!showParts;
+        else {
           const n=Number(d.quick);
           opens=opens>n?n:n+1;
         }
         draw();
-        const nextFocus=d.modeRead ? '[data-mode-read="'+d.modeRead+'"]' : '[data-quick="'+d.quick+'"]';
-        $(nextFocus,board)?.focus({preventScroll:true});
+        $(toggle?'#svoToggle':'[data-quick="'+d.quick+'"]',board)?.focus({preventScroll:true});
         return;
       }
-      if ('hint' in d) return flipPicture(b,current);
       if ('recall' in d) return openRecall(current);
       if (d.grade) return grade(d.grade);
       if (d.star) return toggleStar(queue.find(it => it.id === d.star));
@@ -11004,11 +11083,9 @@ window.LS_DATA = {
       if ('switch' in d) return switchShelf(!learned);
       if (d.choose) select(queue.find(it => it.id === d.choose));
       else if (d.move) select(queue[queue.indexOf(current)+Number(d.move)]);
-      else if (d.step) { step = Number(d.step); cut = 0; revealed = false; draw(); }
-      else if (d.cut) { cut = Number(d.cut); revealed = false; draw(); }
       else if (b.id === 'nextStep' || b.id === 'prevStep') advance(b.id === 'nextStep' ? 1 : -1);
       else return;
-      if (!e.detail) ($('#'+(b.id === 'prevStep' && (simple ? opens : step) ? 'prevStep' : 'nextStep')))?.focus({preventScroll:true});
+      if (!e.detail) ($('#'+(b.id === 'prevStep' && opens ? 'prevStep' : 'nextStep')))?.focus({preventScroll:true});
     };
     lsKeysOff = e => {
       if (!current || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.repeat ||
@@ -11019,7 +11096,7 @@ window.LS_DATA = {
         if (reviewing) return showHub();
         if (presenting) project(false);
         else if (daily) finishDaily();
-        else if (step) select(current);
+        else if (showParts) $('#svoToggle').click();
         return;
       }
       if ([' ', 'Enter'].includes(e.key) && e.target.closest('button,summary')) return;
