@@ -3342,6 +3342,52 @@ body .wpop .cn.trs .tr{font-size:16px;line-height:1.6} .projecting .wpop .cn.trs
 @media(max-width:370px){
   .boardTop:has(#svoToggle) .rankTag{display:none}
 }
+#board .readPath{display:grid;grid-template-columns:repeat(5,1fr);margin:18px var(--inset) 0;background:#edf4f2;border-radius:13px;padding:4px;gap:3px}
+.readPath button{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 0;font:600 15px system-ui;cursor:pointer;background:none;color:#405965;border:0;border-radius:10px}
+.readPath button:hover{background:white}
+.readPath button[aria-current]{background:#00695f;color:white;box-shadow:0 2px 3px #16403420}
+.readPath i{font:700 13px system-ui;display:grid;place-items:center;width:21px;height:21px;border:1px solid;border-radius:50%}
+.deep{font:16px/1.55 system-ui;color:#203d48;overflow-wrap:anywhere}
+.deep h3{display:flex;align-items:center;gap:12px;font-size:19px;margin:4px 0 12px;color:#154c50}
+.deep small{font-size:14px;color:#49616b;font-weight:400;white-space:nowrap}
+.deep h3 small{margin-left:auto}
+.deep strong,.deep [lang=en],.deep .model{font:600 20px/1.4 var(--serif);color:#163f50}
+.deep .model,.twoCores>div{background:#e9f7f3;padding:14px 18px;border-radius:12px}
+.deep .model span{display:block;font:16px/1.5 system-ui;margin-top:5px}
+.pairGrid,.wordDeck,.twoCores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px}
+.twoCores>div+div{background:#fff4dc}
+.twoCores strong,.pairGrid span,.wordDeck span{display:block}
+.twoCores strong{margin:5px 0}
+.deep details{border-top:1px solid #cddfdf;margin-top:10px}
+.deep summary{cursor:pointer;color:#07645f;font-weight:650;padding:11px 0}
+.pairGrid>div,.wordDeck button{padding:9px 4px;border-bottom:1px solid #dae6e7}
+.wordDeck button{font:inherit;color:inherit;background:none;text-align:left;cursor:pointer;border:0;border-bottom:1px solid #dae6e7}
+.wordDeck button:hover{background:#eff9f7}
+.twoCores .pairGrid{grid-template-columns:1fr}
+.deep textarea{display:block;resize:vertical;border:1px solid #a9c6c5;border-radius:10px;margin:10px 0;padding:12px;width:100%;font:17px/1.45 system-ui;color:#132f38;background:white}
+.deep textarea:focus{outline:2px solid teal}
+#board.testing #inkZone,#board.testing #inkToggle,#board.testing #svoToggle,#board.testing .quickTool,#board.testing .lineWords,#board.testing .lessonNotes{display:none}
+#board.testing .boardAnswer{margin-top:20px}
+#board.testing+.library{display:none}
+#board .sourceLine:not(.hasSvo){text-wrap:balance}
+.dailyOne{display:block;background:transparent;border:none;cursor:pointer;color:#05685f;font-weight:650;font-size:14px;padding:8px}
+@media(min-width:761px) and (max-height:780px){
+ .projecting #board .readPath{margin-top:8px}
+ .projecting .deep summary{padding:6px 0}
+ .projecting .deep details{margin-top:5px}
+ .projecting .twoCores>div{padding:9px 13px}
+ .projecting .deep .wordDeck button{padding:6px 3px}
+}
+@media(max-width:760px){
+ #board .readPath{margin:12px 10px 0;padding:3px;gap:0}
+ .readPath button{flex-direction:column;font-size:12px;gap:3px;padding:6px 0}
+ .readPath i{font-size:11px;width:17px;height:17px}
+ .deep h3{font-size:17px}
+ .deep{font-size:15px}
+ .deep strong,.deep .model{font-size:18px}
+ .pairGrid,.wordDeck,.twoCores{grid-template-columns:1fr;gap:5px}
+ .twoCores>div{padding:12px}
+}
 </style>
 </head>
 <body>
@@ -10275,7 +10321,7 @@ window.LS_DATA = {
   const clauseStarts = {ls03:[12], ls10:[7], ls22:[9], ls32:[8], ls35:[8,19], k207:[15], k209:[10], k210:[16], k211:[12], k212:[12], k213:[15], k215:[8,20], k217:[23], k218:[8], k220:[17], k223:[14], k224:[12], k225:[6], k226:[5], k234:[11], k235:[13], k236:[20], k239:[23], k243:[22], k251:[22], k253:[4,17], k254:[12], k256:[8,22], k257:[15], k260:[17], k262:[16], k269:[20], k295:[17], k301:[21], k308:[19], k320:[13], k327:[12], k328:[15], k331:[23], k336:[18], k337:[14], k338:[17], k340:[14], k344:[19], k348:[20], k350:[14], k353:[11], k357:[13], k359:[21], k363:[12], k366:[17], k367:[32], k369:[14], k370:[10], k371:[16], k374:[18], k375:[16]};
   const roleNames = {
     S:['S','主语'], V:['V','谓语'], O:['O','宾语'], L:['V','系动词'],
-    P:['P','表语'], C:['C','宾补'], H:['C','主补'], A:['PP','介词短语'], Z:['A','状语'],
+    P:['C','表语'], C:['C','宾补'], H:['C','主补'], A:['PP','介词短语'], Z:['A','状语'],
     D:['V','助动词'], E:['S','形式主语'], R:['S','真正主语'],
     B:['O','形式宾语'], T:['O','真正宾语']
   };
@@ -10856,7 +10902,7 @@ window.LS_DATA = {
       });
       queue = lsSorted(items, order.value);
       const next = queue.includes(preferred) ? preferred : queue[Math.min(fallback,queue.length-1)];
-      if (next !== current) { showParts = false; opens = startSimple(); closePop(); }
+      if (next !== current) { phase=0; showParts = false; opens = startSimple(); closePop(); }
       current = next;
       draw();
       list();
@@ -10937,6 +10983,7 @@ window.LS_DATA = {
       if (stopInk) { stopInk(); stopInk = null; }
       const remaining = LS_ITEMS.length - lsLearnCount();
       $('#lsStart').disabled = !remaining;
+      board.classList.remove('testing');
       $('#lsStart').textContent = daily ? '退出今日练习' : !remaining ? '全部学完' :
         today() >= LS_DAILY ? `再练 ${Math.min(remaining,LS_DAILY)} 句` : `今日练习 ${today()} / ${LS_DAILY}`;
       $('#project').disabled = !current;
@@ -10953,11 +11000,12 @@ window.LS_DATA = {
       const it = current, i = queue.indexOf(it), tokens = lsTokens(it.en);
       const ranges = showParts ? roleRanges(it.id) : [1,3].map(k=>phraseRanges(tokens,quickRead[it.id][k])[0]);
       const last = i === queue.length-1;
-      const next = opens < 3 ? ['看第一处','看第二处','连起来读'][opens] :
+      const next = phase===0 && opens < 3 ? ['看第一处','看第二处','查看译文'][opens] : phase<5 ? (phase===4?'回译自测':steps[phase+1]) :
         reviewing ? '评价记忆' : presenting ? (last ? '结束讲解' : '讲下一句') : lsMap[it.id] ? (last ? '结束复习' : '复习下一句') :
-          (last ? '完成学习' : '学完，下一句');
+          (daily&&last?'完成精读':last ? '完成学习' : '学完，下一句');
       $('#project').innerHTML = boardIcon + (presenting ? '退出投屏' : '投屏讲解');
       board.classList.add('quickBoard');
+      board.classList.toggle('testing',phase===5);
       board.innerHTML = `<div class="boardTop">
           <strong title="原句库编号">编号 ${number(it)}</strong>
           ${badge(it)}
@@ -10970,19 +11018,19 @@ window.LS_DATA = {
           <span>${i+1} / ${queue.length}</span>
           <button class="sjBtn" data-move="1" aria-label="下一句" ${last?'disabled':''}>${nextIcon}</button></div>
         </div>
-        ${quickQuestion(it)}
+        ${guide()}${phase?'':quickQuestion(it)}
         <div id="inkTools" hidden></div>
         <div id="inkZone">
         <div id="sentenceText" class="sourceLine ${showParts?'hasSvo':''} ${tokens.length>48?'dense':''}" lang="en">${lsWordHTML(it.en,ranges,showParts ? clauseStarts[it.id] : undefined)}</div>
         <canvas aria-hidden="true"></canvas></div>
-        <div class="boardAnswer" aria-live="polite">${quickBody(it,opens)}</div>
+        <div class="boardAnswer" aria-live="polite">${deepLesson(it,tokens)}</div>
         <div class="boardControl">
           <div class="quickTool"><button class="sjBtn" data-recall>${picGlyph}看图填词</button>
-            <span>${presenting?'← → 逐步讲解':'点英文查词，点图收起或查看解释'}</span></div>
-          ${opens ? '<button class="sjBtn" id="prevStep">上一步</button>' : ''}
+            ${!phase&&!presenting&&!daily&&!reviewing&&!lsMap[it.id]?'<button class="dailyOne" data-one>精读这一句 · 15 分钟</button>':'<span>← → 逐步讲解</span>'}</div>
+          ${phase || opens ? '<button class="sjBtn" id="prevStep">上一步</button>' : ''}
           <button class="sjBtn primary" id="nextStep">${next}${nextIcon}</button>
         </div><details class="lineWords"><summary>全句词义<span>按原句顺序 · 点词查看详情</span></summary><div></div></details>${reviewing ? gradeBar(it) : presenting ? '' : `<div class="boardFoot">${daily?'':overview(it)}${mark(it)}</div>`}`;
-      ink.attach(it.id);
+      if(phase!==5) ink.attach(it.id);
       const sheet = $('.lineWords',board);
       sheet.ontoggle=()=>{
         const list=$('div',sheet);
@@ -10997,10 +11045,85 @@ window.LS_DATA = {
         }).join('');
       };
     }
+    let phase=0;
+    const steps=['读句翻译','拆分结构','核心词汇','积累搭配','仿写句子','回译自测'];
+    const lessonDrafts=new Map();
+    const sampleWords=[
+      ['mutual','ˈmjuːtʃuəl','adj. 相互的，共同的'],['tease','tiːz','v. 取笑，打趣'],['teasing','ˈtiːzɪŋ','n. 打趣，戏弄'],['seem','siːm','v. 似乎，看起来'],['friendly','ˈfrendli','adj. 友好的'],['mask','mɑːsk','v. 掩盖，掩饰'],['long-standing','ˌlɒŋ ˈstændɪŋ','adj. 由来已久的'],['hostility','hɒˈstɪləti','n. 敌意，敌对态度']
+    ];
+    const samplePairs=[['mutual respect','相互尊重'],['mutual trust','相互信任'],['mutual understanding','相互理解'],['seem + adj.','看起来……'],['in fact','实际上'],["mask one's feelings",'掩饰自己的感情'],['a long-standing problem','长期存在的问题'],['a long-standing friendship','多年的友谊'],['a long-standing hostility','由来已久的敌意']];
+    const examples=[['He seems happy, but in fact he is lonely.','他看起来很开心，但实际上他很孤独。'],['The question seemed simple, but in fact it was difficult.','这个问题看似简单，但实际上很难。'],['Her smile seemed natural, but in fact it masked her anxiety.','她的微笑看似自然，但实际上却掩饰了她的焦虑。']];
+    const drills=[['They respect each other.','他们相互尊重。'],['She seems happy, but in fact she is tired.','她看起来很开心，但实际上她很累。'],['He smiled to mask his sadness.','他用微笑掩饰自己的悲伤。'],['This is a long-standing problem.','这是一个长期存在的问题。']];
+    function guide(){
+      return `<nav class="readPath" aria-label="十五分钟精读">${steps.slice(0,5).map((s,j)=>`<button data-phase="${j}" ${phase===j||j===4&&phase===5?'aria-current="step"':''}><i>${j+1}</i>${s}</button>`).join('')}</nav>`;
+    }
+    function deepLesson(it,tokens){
+      if(!phase)return quickBody(it,opens);
+      const sample=it.id==='k225', q=quickRead[it.id];
+      const heading=(title,body)=>`<section class="deep"><h3>${title}<small>${[2,3,3,2,3,2][phase]} 分钟</small></h3>${body}</section>`;
+      const pairs=(list)=>`<div class="pairGrid">${list.map(([en,cn])=>`<div><strong lang="en">${esc(en)}</strong><span>${esc(cn)}</span></div>`).join('')}</div>`;
+      const fold=(title,body)=>`<details><summary>${esc(title)}</summary>${body}</details>`;
+      const field=(key,tip)=>`<textarea data-write="${key}" rows="2" lang="en" aria-label="${esc(tip)}" placeholder="${esc(tip)}">${esc(lessonDrafts.get(it.id+':'+key)||'')}</textarea>`;
+      if(phase===1){
+        if(sample)return heading('两个主干 · but 连接两个意思相反的分句',`<div class="twoCores">
+          <div><b>① 主系表 · S + V + C</b><strong>Teasing seemed friendly.</strong>打趣看起来很友好。${fold('逐词看成分',pairs([['Their','定语 · 他们的'],['mutual','定语 · 相互的'],['teasing','主语中心词 · 打趣（名词）'],['seemed','系动词 · 看起来'],['friendly','表语 · 友好的']]))}</div>
+          <div><b>② 主谓宾 · S + V + O</b><strong>It masked hostility.</strong>它掩盖了敌意。${fold('逐词看成分',pairs([['but','连词 · 但是'],['in fact','状语 · 实际上'],['it','主语 · 这种打趣'],['masked','谓语 · 掩盖了'],['a','冠词 · 一种'],['long-standing','定语 · 长期存在的'],['hostility','宾语中心词 · 敌意']]))}</div></div>
+          ${fold('it 指什么？','<p>it → Their mutual teasing，指两人互相打趣这件事。</p>')}
+          ${fold('friendly 为什么不是副词？','<p>这里的 friendly 虽然以 -ly 结尾，却是形容词。它接在系动词 seemed 后面，说明打趣给人的感觉。</p>')}`);
+        return heading('先读主干，再看每一部分',`<div class="model">${lsWordHTML(it.trunk)}</div>${pairs(it.cuts)}${fold('考研阅读提示',it.tips.map(t=>'<p>'+esc(t)+'</p>').join(''))}`);
+      }
+      const keys=[...new Set(tokens.map(t=>t.key).filter(k=>/[a-z]/.test(k)&&!GLOSS_SKIP.has(k)))];
+      const terms=keys.map(k=>[k,lookup(k,it)]);
+      if(phase===2){
+        const words=sample?sampleWords:terms.map(([k,d])=>[k,d.p||d.pu||'',d.t.split('\n')[0].split('；').slice(0,2).join('；')]);
+        return heading('读一读，点单词查发音和释义',`<div class="wordDeck">${words.map(([w,p,t])=>`<button data-lw="${esc(w)}"><strong>${esc(w)}</strong> <small>${p?'/'+esc(p)+'/':''}</small><span>${esc(t)}</span></button>`).join('')}</div>`+
+        (sample?fold('熟词生义 · mask 是面具，还是掩盖？',pairs([['She wore a mask.','名词 · 她戴着口罩。'],['She smiled to mask her sadness.','动词 · 她用微笑来掩饰自己的悲伤。']]))+fold('词族 · 把相关的词一起记',pairs([['hostility (n.) → hostile (adj.)','敌意 → 敌对的'],['friend / friendship (n.) → friendly (adj.)','朋友 / 友谊 → 友好的'],['mutual (adj.) → mutually (adv.)','相互的 → 相互地'],['mask (n. / v.) → masked (adj.)','面具 / 遮掩 → 戴面具的']])):lsWordsChips(it.words)));
+      }
+      if(phase===3){
+        const extra=new Map();
+        for(const [k,d] of terms){
+          const cols=window.COL?.[k]||window.COL?.[d.base]||d.col||[];
+          for(const row of cols.slice(0,2))if(Array.isArray(row)&&typeof row[1]==='string')extra.set(row[0],row[1]);
+        }
+        return heading('选两个搭配，换个场景说一说',pairs(sample?samplePairs:[[q[1],q[2]],[q[3],q[4]],...[...extra].slice(0,6)]));
+      }
+      if(phase===4){
+        const patterns=[
+          [/\balthough\b/i,'Although …, …','Although it was raining, we kept walking.','虽然下着雨，我们还是继续走。'],
+          [/\bbut\b/i,'… , but …','The task looked easy, but it took hours.','任务看起来简单，却花了好几个小时。'],
+          [/\bbecause\b/i,'… because …','I left early because I felt ill.','我因为不舒服提前离开了。'],
+          [/\bif\b/i,'If …, …','If you need help, call me.','如果需要帮助，就给我打电话。'],
+          [/\bwho\b/i,'… who …','People who read often learn new words.','经常阅读的人会学到新词。'],
+          [/\bthat\b/i,'… that …','I believe that practice helps.','我相信练习有帮助。']
+        ];
+        const pat=patterns.find(r=>r[0].test(it.en)&& (r[1]!=='… that …'||/\b(argue|believe|shows|found|knew|assumed|insists|suggests|knows|think|warns|argues|requires|demanded)\s+that\b/i.test(it.en)));
+        return heading('换个主语，自己写两句',`<div class="model">${sample?'S + seem(s) / seemed + adj., but in fact + S + V + …':esc(pat?pat[1]:it.trunk)}<span>${sample?'看似……，但实际上……':'第一句模仿原句，第二句试着用上前面学的搭配。'}</span></div>
+        ${fold('看参考例句',pairs(sample?examples:pat?[pat.slice(2)]:[[it.en,it.cn]]))}
+        ${field('one','① 换一个人或事物') }${field('two','② 用上一个新搭配')}
+        <small>下一步会遮住原句。切换步骤时保留草稿，刷新后清空。</small>`);
+      }
+      const blanks=sample?[1,6,9,12]:[...new Set([1,3].map(k=>phraseRanges(tokens,q[k])[0][0]).concat(tokens.map((t,i)=>keys.includes(t.key)?i:-1).filter(i=>i>=0)).slice(0,4))].sort((a,b)=>a-b);
+      let n=-1;
+      const gap=it.en.replace(/[A-Za-z0-9]+(?:[’'-][A-Za-z0-9]+)*/g,w=>blanks.includes(++n)?'______':w);
+      return heading('回译自测 · 先写再对照',`<div class="model">${esc(it.cn)}</div>${field('back','不看原句，试着用英文写出来')}
+      ${fold('对照原句',pairs([[it.en,it.cn]]))}
+      ${fold('填词练习',`<p lang="en">${esc(gap)}</p>${field('gap','按顺序写出缺少的词')}${fold('核对答案',esc(blanks.map(i=>tokens[i].raw).join(' · ')))}`)}
+      ${fold('短句回译', (sample?drills:[[q[1],q[2]],[q[3],q[4]]]).map(([en,cn],j)=>fold(cn,field('drill'+j,'试着用英文表达')+fold('参考表达',esc(en)))).join(''))}`);
+    }
+    function goPhase(n){
+      phase=n;
+      showParts=n===1;
+      if(!phase && opens!==3)opens=startSimple();
+      draw();
+      if(board.getBoundingClientRect().top<0)board.scrollIntoView({block:'start'});
+    }
+    board.oninput=e=>{
+      if(e.target.dataset.write)lessonDrafts.set(current.id+':'+e.target.dataset.write,e.target.value);
+    };
     function select(it) {
       closePop();
       current = it;
-      showParts = false;
+      phase=0; showParts = false;
       opens = startSimple();
       draw();
       if (!daily && !presenting) {
@@ -11024,7 +11147,8 @@ window.LS_DATA = {
     }
     function advance(dir) {
       const i = queue.indexOf(current);
-      if (dir < 0 || opens < 3) {
+      if ((dir<0 && phase>0)||(dir>0 && phase<5 && (phase>0||opens===3))) return goPhase(phase+dir);
+      if (!phase && (dir < 0 || opens < 3)) {
         opens = Math.max(0,opens+dir);
         draw();
         return;
@@ -11064,6 +11188,14 @@ window.LS_DATA = {
         showPop(d.lw,e.clientX || r.left,e.clientY || r.bottom,current);
         return;
       }
+      if ('one' in d) {
+        daily=true;
+        document.body.classList.add('studying');
+        queue=[current];
+        select(current);
+        return;
+      }
+      if (d.phase!==undefined) return goPhase(Number(d.phase));
       if (b.id==='svoToggle' || d.quick !== undefined) {
         const toggle=b.id==='svoToggle';
         if (toggle) showParts=!showParts;
@@ -11085,18 +11217,18 @@ window.LS_DATA = {
       else if (d.move) select(queue[queue.indexOf(current)+Number(d.move)]);
       else if (b.id === 'nextStep' || b.id === 'prevStep') advance(b.id === 'nextStep' ? 1 : -1);
       else return;
-      if (!e.detail) ($('#'+(b.id === 'prevStep' && opens ? 'prevStep' : 'nextStep')))?.focus({preventScroll:true});
+      if (!e.detail) ($('#'+(b.id === 'prevStep' && (phase||opens) ? 'prevStep' : 'nextStep')))?.focus({preventScroll:true});
     };
     lsKeysOff = e => {
       if (!current || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.repeat ||
         /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable ||
-        $('.cueDialog[open],.pop,.syncmask,.agsheet.on,.side.open,.acctmenu.on')) return;
+        (phase===5 && e.target.closest('details')) || $('.cueDialog[open],.pop,.syncmask,.agsheet.on,.side.open,.acctmenu.on')) return;
       if (e.key === 'Escape') {
         if ($('#inkToggle[aria-pressed="true"]')) { $('#inkToggle').click(); return; }
         if (reviewing) return showHub();
         if (presenting) project(false);
         else if (daily) finishDaily();
-        else if (showParts) $('#svoToggle').click();
+        else if (phase) goPhase(0); else if (showParts) $('#svoToggle').click();
         return;
       }
       if ([' ', 'Enter'].includes(e.key) && e.target.closest('button,summary')) return;
