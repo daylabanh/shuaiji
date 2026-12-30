@@ -3476,6 +3476,40 @@ body:has(#side.open) #acctChip{visibility:hidden}
 .drills details:not([open]) summary span+span,.drills details[open] summary span:first-child{display:none}
 .drills strong[lang=zh]{font:650 18px/1.5 system-ui}
 @media(max-width:760px){.branches{grid-template-columns:1fr}.branches article{padding:12px}.phraseList>div{gap:8px}.deep .phraseList strong{font-size:16px}}
+</style><style>
+
+.nested-lesson{margin-top:18px!important}
+.nest-heading{margin-bottom:12px}
+.nest-kicker{font:700 11px/1.5 system-ui;letter-spacing:.095em;color:#367d79}
+.nest-heading h3{margin:4px 0 5px!important;color:#164b50}
+.nest-heading p{font:400 13px/1.65 system-ui;color:#52696f;margin:0}
+.nest-card{border:1px solid #c9e0dc;border-left:4px solid #3d9286;background:#f9fdfc;border-radius:12px;margin:10px 0;padding:10px 12px;min-width:0;overflow-wrap:anywhere}
+.nest-card.depth-3,.nest-card.depth-4{border-color:#cbd9e9;border-left-color:#6a8dbf;background:#fff;margin:8px 0 4px 12px;padding:8px 10px}
+.nest-card > summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;color:#194b50;font:650 15px/1.4 system-ui;margin:0;padding:0}
+.nest-card > summary::-webkit-details-marker{display:none}
+.nest-card > summary:after{content:'＋';margin-left:auto;color:#527e79}
+.nest-card[open] > summary:after{content:'−'}
+.nest-level{font:700 11px/1.3 system-ui;white-space:nowrap;background:#dcefeb;border-radius:5px;color:#226158;padding:4px 6px}
+.nest-title{min-width:0;overflow-wrap:anywhere}
+.nest-source{font:600 clamp(15px,1.6vw,20px)/1.5 Georgia,serif;color:#20343d;margin:8px 0 2px;overflow-wrap:anywhere}
+.nest-why{font:400 13px/1.5 system-ui;color:#52696f;margin:4px 0 10px!important}
+.nest-parts{display:grid;gap:5px}
+.nest-part{min-width:0;border-top:1px solid #e4eeee;padding-top:5px}
+.nest-line{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.nest-line>span:last-child{font:500 15px/1.6 Georgia,serif;color:#20343d;flex:1;min-width:0}
+.nest-badge{flex:0 0 126px;font:650 11px/1.4 system-ui;padding:5px 7px;border-radius:6px;overflow-wrap:anywhere;box-sizing:border-box}
+.nest-badge.s{color:#235e9d;background:#e2effb}.nest-badge.v{color:#b64735;background:#fbe8e4}.nest-badge.o{color:#1c7462;background:#dbf2e9}.nest-badge.c{color:#7d4b9a;background:#f2e8fb}.nest-badge.a{color:#9b5f16;background:#fff0d9}.nest-badge.attr{color:#4d6786;background:#e9eef6}.nest-badge.link{color:#687580;background:#edf1f5}
+@media(max-width:550px){.nest-card{padding:8px;border-radius:9px}.nest-card.depth-3,.nest-card.depth-4{margin-left:6px;padding:7px}.nest-line{gap:7px;flex-wrap:wrap}.nest-badge{flex:0 1 auto;max-width:100%;font-size:10px}.nest-line>span:last-child{flex:1 1 120px;font-size:14px}.nest-source{font-size:16px}.nest-why{font-size:12px}.nest-heading p{font-size:12px}}
+
+.nest-macro{background:#e9f3f1;border:1px solid #cbe0dd;padding:10px 12px;border-radius:10px;display:flex;flex-wrap:wrap;gap:7px;align-items:stretch}
+.nest-macro h4,.nest-subheading{font:700 14px/1.4 system-ui;color:#284d51;margin:0 0 3px!important;width:100%}
+.nest-subheading{margin-top:14px!important}
+.nest-macro-cell{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0;border-radius:8px;background:white;border:1px solid #d6e4e3;padding:6px 8px;line-height:1.5}
+.nest-macro-cell .nest-badge{flex:0 1 auto;max-width:100%;white-space:normal}
+.nest-macro-cell span[lang=en]{font:600 15px/1.5 Georgia,serif;color:#20343d;overflow-wrap:anywhere;min-width:0}
+.nest-open{font:650 11px/1.4 system-ui;background:#e0f3ec;border:1px solid #b5ded0;color:#236b55;border-radius:6px;padding:4px 7px;cursor:pointer;flex:none;align-self:center}
+.nest-open:hover,.nest-open:focus-visible{background:#c9eadf}
+
 </style></head>
 <body>
 <div class="app">
@@ -14094,6 +14128,47 @@ SOFTWARE.
     function guide(){
       return `<nav class="readPath" aria-label="精读步骤">${steps.map((s,j)=>`<button data-phase="${j}" ${phase===j?'aria-current="step"':''}><i>${j+1}</i>${s}</button>`).join('')}</nav>`;
     }
+
+    const nestedData = {"ls03":[[17,21,"demanded 的宾语从句","回答 demanded what? that 引导从句。","Link17 S18 V19-20 C21"],[3,9,"criteria 的定语从句","on which 指 on the criteria。","A3-4 S5-6 V7 O8-9"]],"ls04":[[16,31,"found 的宾语从句","整个从句说明调查发现的内容。","Link16 S17-22 V23 O24-25 A26-31"],[17,22,"主语内部","those 指被调查的人；过去分词短语修饰 those。","S17 Attr18-22"]],"ls06":[[1,9,"让步状语从句","Although 说明让步关系。","Link1 S2-3 V4 O5-9"],[5,9,"acknowledges 的宾语从句","回答承认了什么。","Link5 S6 V7-9"],[12,32,"argues 的宾语从句","回答 argues what?","Link12 A13-21 S22-28 V29-32"],[13,21,"条件状语内部","without 引出条件；how 从句作 in 的宾语。","Link13 O14-16 Attr17-21"],[18,21,"in 的宾语从句","how 作方式状语。","A18 S19 V20-21"]],"ls10":[[9,22,"argue 的宾语从句","回答其他研究者主张什么。","Link9 S10 Ins11-14 V15 O16-19 A20-22"]],"ls13":[[6,25,"真正宾语（不定式短语）","it 是形式宾语，hard 是宾补，真正的宾语是 to accept…","Link6 V7 O8-25"],[8,25,"accept 的宾语从句","回答接受什么。","Link8 S9-11 V12-16 A17-18 A19-25"],[23,25,"pressure 的定语从句","省略关系代词 that/which；impose 的宾语是 pressure。","S23-24 V25"]],"ls15":[[6,29,"establish 的宾语从句","whether 引出尚未确定的两个可能。","Link6 S7-12 V13 O14-18 Link19 A20 O21-29"],[21,29,"第二个宾语内部","change 为中心词；in…说明变化的对象。","O21-22 Attr23-29"],[26,29,"medium 的定语从句","through which = through the medium。","A26-27 S28 V29"]],"ls16":[[12,33,"warns 的宾语从句","整个 that 从句是报告警告的内容。","Link12 S13-16 Ins17-21 V22-24 A25-33"],[29,33,"those 的内部结构","those 指人；who 从句作定语。","S29 Attr30-33"],[30,33,"定语从句","who 作从句主语。","S30 V31 O32-33"]],"ls25":[[9,21,"argue 的宾语从句","whatever… 作插入的让步说明，主干是 slowdown reflects a problem。","Link9 S10-12 A13-16 V17 O18-21"],[13,16,"让步状语（省略）","相当于 whatever its immediate causes may be。","P13 S14-16"]],"ls27":[[11,16,"learn 的宾语从句","how much 表示花费金额；从句用陈述语序。","O11-12 S13-14 V15-16"]],"ls29":[[15,25,"determines 的宾语从句","whether 表示两种可能。","Link15 S16 V17-19 O20-25"],[20,25,"宾语名词短语","gap 是中心词，between…作后置定语。","O20-21 Attr22-25"]],"ls35":[[12,18,"accept 的宾语从句","回答必须接受什么事实。","Link12 S13-14 V15-18"]],"k203":[[19,29,"explain 的宾语从句","why 引导间接疑问，说明旧理论预测为何成功。","A19 S20-21 V22 A23-29"]],"k236":[[22,34,"believe 的宾语从句","主干是 purpose is to disrupt。","Link22 S23-25 L26 P27-28 A29-34"],[29,34,"方式状语内部","by + -ing 表方式。","Link29 V30 O31-32 C33-34"]],"k248":[[25,32,"convinced 的宾语从句","convince the panel that…：the panel 是受事，that 从句补充说服的内容。","Link25 S26-28 L29 A30-31 P32"]],"k253":[[9,16,"mean 的宾语从句","否定的不是艺术本身，而是 that 后面的推论。","Link9 S10-11 Aux12 A13 L14 P15-16"]],"k257":[[20,31,"mean 的宾语从句（省略 that）","mean 后可省略 that；universities 是从句主语。","S20 V21-22 O23-31"],[23,31,"宾语内部","aspects 是中心词，extracurricular 和 important 修饰它。","Attr23-27 O28 Attr29-31"]],"k267":[[13,19,"knew 的宾语从句（省略 that）","knew what? 即 they had to arrive at a consensus。","S13 V14-16 A17-19"],[20,26,"目的状语从句","so that 引导目的。","Link20-21 S22-23 V24-26"]],"k276":[[11,32,"understood 的宾语从句","why 引导原因疑问，回答不了解什么。","A11 S12-16 V17-21 O22-32"],[22,32,"宾语内部","danger signals 是中心名词短语，that 从句修饰它。","O22-26 Attr27-32"],[27,32,"定语从句","that 作主语，指 danger signals。","S27 A28-29 L30 A31 P32"]],"k285":[[4,35,"argue 的宾语从句","主干 carbon compounds play a role，because of 后交代原因。","Link4 S5-6 V7 O8-11 A12-15 A16-35"],[16,35,"原因状语内部","because of + 名词短语，resulting…修饰 variety。","Link16-17 O18-21 Attr22-35"],[22,35,"现在分词短语","resulting from…说明 variety 的来源。","V22-23 O24-27 Attr28-35"],[28,35,"不定式作后置定语","to form…修饰 ability。","V28-29 O30-35"]],"k288":[[3,16,"believe 的宾语从句","believe what? that 后面完整句子就是 O。","Link3 S4-8 V9-10 A11-16"],[4,8,"主语内部","people 为中心词；who…修饰 people。","S4 Attr5-8"],[5,8,"定语从句","who 指 people，在从句里作主语。","S5 V6-7 O8"],[11,16,"目的状语内部","in order to 表目的，be praised 是被动，twice 修饰 praised。","Link11-13 V14-15 A16"],[9,10,"谓语 do so 内部","do 是动词，so 是替代成分，代指 shrug off compliments。","V9 Sub10"]],"k298":[[1,17,"主语从句","that 引导主语，整个从句作 suggests 的主语。","Link1 S2-8 V9-10 A11-17"],[13,17,"experiments 的后置定语","designed 是过去分词，修饰 experiments。","V13 Attr14-17"],[19,32,"suggests 的宾语从句","回答这件事说明了什么。","Link19 S20-21 L22 P23-32"]],"k309":[[9,23,"questioned 的第一个宾语从句","whether 表第一个待确认问题。","Link9 S10-18 A19 V20 O21-23"],[10,18,"主语内部","produced…是过去分词短语，修饰 literature。","S10-13 Attr14-18"],[25,35,"questioned 的第二个宾语从句","or whether 给出另一种可能。","Link25 S26-27 L28 A29 P30-35"]],"k316":[[5,16,"requires 的宾语从句","that 后说明具体要求。","Link5 S6-10 V11-13 A14-16"]],"k328":[[19,25,"feel 的宾语从句","feel 的内容即 that 后的完整判断。","Link19 S20 V21-22 O23-25"]],"k333":[[10,33,"介词 on 的宾语从句","focus on how…；how 表方式。","A10 S11-14 Attr15-26 A27 V28 O29-33"],[15,26,"主语后的补充定语","generally overlooked…修饰 design features。","A15 V16 A17-26"]],"k341":[[5,27,"shows 的宾语从句","that 从句中先说让步情况，再说核心发现。","Link5 A6-17 S18 V19-20 A21-27"],[6,17,"让步状语从句","while ≈ 虽然。","Link6 S7-13 V14 O15 A16-17"],[11,13,"companies 的后置定语","conducting…修饰 companies。","V11 O12-13"]],"k343":[[15,34,"recognize 的宾语从句","that 管辖两个并列分句，and therefore 表结果关系。","Link15 S16-20 V21-22 Link23 A24 S25-30 V31-32 O33-34"]],"k352":[[15,25,"insists 的宾语从句","that 从句内 since 表原因。","Link15 A16-19 S20 L21-22 P23 A24-25"],[16,19,"原因状语从句","since 引出推论依据。","Link16 S17 L18 P19"]],"k353":[[13,26,"believes 的宾语从句","cannot 和 should not 共用 be understood，by others 表施事。","Link13 S14-17 V18-24 A25-26"]],"k361":[[5,12,"knows 的第一个宾语从句","that 后第一个判断。","Link5 S6-8 V9-12"],[14,27,"knows 的第二个宾语从句","therefore 表推论。","Link14 A15 S16-18 Aux19 A20 L21 P22-27"]],"k368":[[10,28,"assured 的宾语从句","assure someone that…；since 原因从句嵌入其中。","Link10 A11-22 S23-26 L27 P28"],[11,22,"原因状语从句","since 说明发言者给出的理由。","Link11 S12-13 L14 P15-19 A20-22"]],"k376":[[18,31,"think 的宾语从句","主干 making an effort is useful；than 比较两个做法。","Link18 S19-22 L23 P24-26 A27-31"],[19,22,"动名词短语作主语","making + 名词宾语构成动名词短语。","V19 O20-22"],[28,31,"比较对象（动名词短语）","maintaining a steady one 与 making… 比较。","V28 O29-31"]],"k377":[[3,16,"believe 的宾语从句","嵌在主语不定式 To believe… 中。","Link3 S4-6 V7-9 A10-16"],[21,35,"accept 的宾语从句","嵌在宾补 to accept… 中。","Link21 S22-26 L27 P28-29 A30-35"]],"k222":[[13,36,"原因状语从句","because 后说明差异的由来。","Link13 S14-25 V26 O27-36"],[27,36,"believe 的宾语从句","调查人群的观点。","Link27 S28-29 V30 O31-32 A33-36"]],"k233":[[10,30,"目的状语（不定式）","to see… 表给材料的目的。","V10-11 O12-30"],[12,30,"see 的宾语从句","whether 表能否做到。","Link12 S13 Aux14 A15 V16-18 O19-30"],[19,30,"宾语名词短语","rules 为中心词，for composing…说明用途。","Attr19-22 O23 Attr24-30"]],"k271":[[26,40,"真正主语（不定式）","it 是形式主语；to maintain… 是真正主语。","V26-27 O28-40"],[28,40,"maintain 的宾语从句","回答主张什么。","Link28 S29-33 V34 O35-40"]],"k308":[[24,35,"宾补（不定式）","led entrepreneurs to believe：to believe…是宾补。","V24-25 O26-35"],[26,35,"believe 的宾语从句","it 作形式主语；to build…是真正主语。","Link26 S27 L28-29 P30 S31-35"]],"k313":[[19,33,"方式状语","only by failing…表示用什么方式。","A19 Link20 V21-23 O24-33"],[24,33,"recognize 的宾语从句","that 引出认识的内容。","Link24 S25-26 A27-29 V30 O31-33"]],"k317":[[1,19,"让步状语从句","while 表对比。","Link1 S2 V3 O4-19"],[4,19,"argue 的宾语从句","主语是动名词短语 imposing tolls…","Link4 S5-9 V10 O11-19"]],"k318":[[18,32,"attempt 的后置定语","to convince…修饰 attempt。","V18-19 O20-21 O22-32"],[22,32,"convince 的宾语从句","she is not interested…为说服的内容。","Link22 S23 L24 A25 P26-32"]],"k326":[[24,35,"定语从句","who 指 historians 和 literary critics。","S24 V25 O26-35"],[26,35,"agree 的宾语从句","说明达成一致的内容。","Link26 S27-29 V30-31 O32-35"]],"k329":[[16,31,"现在分词短语","charging 表提出指责的内容。","V16 O17-31"],[17,31,"charging 的宾语从句","as a result 是结果状语。","Link17 A18-20 S21-25 V26-28 A29-31"]],"k335":[[25,40,"suggest 的宾语从句","on the contrary 是转折插入语。","Link25 A26-28 S29 V30-33 O34-40"]],"ls09":[[16,28,"原因状语从句","since 表原因，主干 price is one of many factors。","Link16 S17 L18 P19-23 Attr24-28"],[24,28,"factors 的定语从句","that 作主语。","S24 V25 O26-28"],[26,28,"shape 的宾语从句","what 作 eat 的宾语，在整句中作 shape 的宾语。","O26 S27 V28"]],"ls37":[[5,13,"explain 的宾语从句","why 引导原因疑问；while 表对比。","A5 S6-7 L8 P9 Link10 S11 L12 P13"],[24,26,"shape 的宾语从句","how 表方式。","A24 S25 V26"]],"ls40":[[13,25,"介词 on 的宾语从句","whether 引出第二个依赖条件。","Link13 S14-19 V20 O21-25"],[21,25,"believe 的宾语从句（省略 that）","they 指 those expected to carry them out。","S21 L22 P23-25"]],"k270":[[5,10,"discovered 的宾语（疑问词＋不定式）","how to render…表示如何表现体积与深度。","A5 V6-7 O8-10"]],"k277":[[9,14,"proved 的宾语（what 从句）","what 作 denying 的宾语；整个从句作 proved 的宾语。","O9 S10 V11-14"],[15,28,"what 从句内容的同位语说明","that 从句解释被证明的具体事实。","Link15 S16 A17-21 V22 A23-28"]],"ls14":[[12,18,"第二个表语从句","whether 从句在系动词 is 后作表语，不是主句的宾语。","Link12 S13 V14-15 O16-18"],[16,18,"do 的宾语（what 从句）","what 同时表示 teachers do 的对象。","O16 S17 V18"]],"ls21":[[18,32,"宾语名词短语","obscures 的宾语是 the fact 加上同位语从句；that 并非直接宾语。","O18-19 App20-32"],[20,32,"fact 的同位语从句","解释 fact 的具体内容。","Link20 S21-26 V27 O28-30 A31-32"],[25,26,"jobs 的定语从句","省略关系代词 that；jobs 是 celebrates 的宾语。","S25 V26"]],"ls38":[[6,14,"tendency 的后置定语","to separate…修饰 tendency。","V6-7 O8-10 Link11 O12-14"],[8,10,"separate 的宾语从句","where 指居住地点，在从句作地点状语。","A8 S9 V10"],[12,14,"from 的宾语从句","where 指工作地点。","A12 S13 V14"]],"ls39":[[5,23,"asking 的宾语从句","why 表原因，主干 public debate seems less informed。","A5 A6-15 S16-17 V18-21 P22-23"],[9,15,"time 的定语从句","when 作时间状语。","A9 S10 V11-13 P14-15"]],"k220":[[24,29,"about 的宾语从句","what 在从句作主语；整个从句是 about 的宾语。","S24 V25 O26-29"]],"k303":[[3,33,"宾语名词短语","accepted 的宾语为 the theory；that 同位语从句解释 theory。","O3-4 App5-33"],[5,33,"theory 的同位语从句","as 引导时间/变化背景，so…that 引出结果。","Link5 A6-13 S14 V15-17 P18-21 A22-33"],[6,13,"时间状语从句","as 表随着。","Link6 S7 L8 P9-13"],[22,33,"结果状语从句","与前面的 so isolated and lonely 呼应。","Link22 S23 L24 P25-33"],[28,33,"condition 的定语从句","that 作 escape 的宾语，most 是主语。","O28 S29 V30-33"]],"k319":[[4,32,"真正主语（that 从句）","it 为形式主语，被假定的内容是整个 that 从句。","Link4 S5 V6-7 O8-16 A17-32"],[21,32,"likelihood 的同位语从句","说明可能性是什么。","Link21 S22 V23-25 A26-32"],[26,32,"时间状语从句","when 引出被揭露的时机。","Link26 S27-28 V29-30 O31-32"]],"k373":[[4,29,"convinced 后的内容从句","说明人类学家确信什么；不是主句的独立 O。","Link4 S5-6 V7 A8-29"],[12,18,"learning 的定语从句","that 作主语；is dictated 被动。","S12 V13-14 A15-18"]]};
+    const nestedRole={
+      Link:['引导词 / 连接成分','link'], S:['主语','s'], V:['谓语','v'], L:['系动词','v'], Aux:['助动词 / 情态动词','v'],
+      O:['宾语','o'], P:['表语','c'], C:['补语','c'], A:['状语','a'], Attr:['定语 / 后置修饰','attr'], App:['同位语从句','attr'], Ins:['插入语','attr'], Sub:['替代成分','link']
+    };
+    function nestedLesson(it){
+      const rows=nestedData[it.id];
+      if(!rows)return '';
+      const words=[...it.en.matchAll(/[A-Za-z0-9]+(?:[’'-][A-Za-z0-9]+)*/g)];
+      const phrase=(s,e)=>it.en.slice(words[s-1].index,words[e-1].index+words[e-1][0].length);
+      const contains=(outer,inner)=>outer[0]<=inner[0]&&outer[1]>=inner[1]&&(outer[0]!==inner[0]||outer[1]!==inner[1]);
+      const nodes=rows.map((r,i)=>({r,i,parts:r[4].split(' ').map(p=>{const m=p.match(/^([A-Za-z]+)(\d+)(?:-(\d+))?$/);return {k:m[1],s:+m[2],e:+(m[3]||m[2])};}),children:[]}));
+      const roots=[];
+      for(const n of nodes){
+        const parent=nodes.filter(p=>p!==n&&contains(p.r,n.r)).sort((a,b)=>(a.r[1]-a.r[0])-(b.r[1]-b.r[0]))[0];
+        if(parent)parent.children.push(n);else roots.push(n);
+      }
+      function block(n,depth){
+        const [s,e,title,why]=n.r, placed=new Set();
+        let body=n.parts.map(part=>{
+          const role=nestedRole[part.k]||[part.k,'link'];
+          const child=n.children.filter(q=>q.r[0]>=part.s&&q.r[1]<=part.e);
+          child.forEach(q=>placed.add(q.i));
+          return '<div class="nest-part"><div class="nest-line"><span class="nest-badge '+role[1]+'">'+esc(part.k)+' · '+esc(role[0])+'</span><span lang="en">'+lsWordHTML(phrase(part.s,part.e))+'</span>'+(child.length?'<button class="nest-open" data-nest-jump="'+child[0].i+'">展开 ↘</button>':'')+'</div>'+child.map(q=>block(q,depth+1)).join('')+'</div>';
+        }).join('');
+        body+=n.children.filter(q=>!placed.has(q.i)).map(q=>block(q,depth+1)).join('');
+        return '<details id="nest-node-'+n.i+'" class="nest-card depth-'+Math.min(depth,4)+'" '+(depth===2?'open':'')+'><summary><span class="nest-level">第'+depth+'层</span><span class="nest-title">'+esc(title)+'</span></summary><div class="nest-source" lang="en">'+lsWordHTML(phrase(s,e))+'</div><p class="nest-why">'+esc(why)+'</p><div class="nest-parts">'+body+'</div></details>';
+      }
+      const macro=sentenceParts[it.id].split(' ').map(t=>{
+        const m=t.match(/^([A-Za-z]+)(\d+)(?:-(\d+))?$/);if(!m)return '';
+        const k=m[1],s=+m[2],e=+(m[3]||m[2]);
+        const short={S:'主语',V:'谓语',L:'系动词',O:'宾语',P:'表语',C:'补语',a:'状语',A:'状语',r:'定语从句',d:'后置定语',g:'让步状语',c:'原因状语',u:'目的状语',t:'时间状语',j:'连接语',m:'同位语',k:'条件状语',B:'形式宾语',T:'真正宾语',R:'真正主语',E:'形式主语',D:'助动词',i:'插入语',x:'引导词'};
+        const pretty=short[k]||'补充成分';
+        const hit=roots.find(n=>n.r[0]>=s&&n.r[0]<=e);
+        const role=nestedRole[k]||nestedRole[k==='r'||k==='d'||k==='m'?'Attr':'A'];
+        return '<span class="nest-macro-cell"><span class="nest-badge '+role[1]+'">'+esc(k)+' · '+esc(pretty)+'</span><span lang="en">'+esc(phrase(s,e))+'</span>'+(hit?'<button class="nest-open" data-nest-jump="'+hit.i+'">展开 ↘</button>':'')+'</span>';
+      }).join('');
+      return '<section class="deep nested-lesson"><header class="nest-heading"><span class="nest-kicker">分层精读 · CLAUSE MAP</span><h3>先看主干，再拆从句</h3><p>点击「展开」继续拆解长成分，点击各层标题可收起。</p></header><div class="nest-macro"><h4>第1层 · 整句结构</h4>'+macro+'</div><h4 class="nest-subheading">第2层 · 展开从句</h4>'+roots.map(n=>block(n,2)).join('')+'</section>';
+    }
+
     function deepLesson(it,tokens){
       if(!phase)return quickBody(it,opens);
       const head=(title,body)=>`<section class="deep"><h3>${title}</h3>${body}</section>`;
@@ -14106,7 +14181,7 @@ SOFTWARE.
           ['Their mutual teasing seemed friendly','主系表','Their 和 mutual → teasing，说明谁在互相打趣。','friendly 是形容词，说明这种打趣给人的感觉。'],
           ['but in fact it masked a long-standing hostility','主谓宾','but 表转折，in fact 修饰后面的判断。','it → Their mutual teasing。','long-standing → hostility，说明敌意存在了很久。']
         ]:it.cuts.map(([text,role])=>{const [name,...rest]=role.split(/[，（]/);return [text,name,rest.join('，').replace(/）$/,'')]});
-        return head('看每一部分在说明什么',`<div class="branches">${branches.map(([text,name,...notes])=>`<article><b>${esc(name)}</b><strong lang="en">${lsWordHTML(text)}</strong>${notes.filter(Boolean).map(n=>`<p>${esc(n)}</p>`).join('')}</article>`).join('')}</div>`+fold('再看考点',it.tips.map(t=>'<p>'+esc(t)+'</p>').join('')));
+        return nestedLesson(it)+head('看每一部分在说明什么',`<div class="branches">${branches.map(([text,name,...notes])=>`<article><b>${esc(name)}</b><strong lang="en">${lsWordHTML(text)}</strong>${notes.filter(Boolean).map(n=>`<p>${esc(n)}</p>`).join('')}</article>`).join('')}</div>`+fold('再看考点',it.tips.map(t=>'<p>'+esc(t)+'</p>').join('')));
       }
       const [formula,pairs,model,zh,en]=practice[lessonPattern[it.id]];
       if(phase===2){
@@ -14127,6 +14202,7 @@ SOFTWARE.
       draw();
       if(board.getBoundingClientRect().top<0)board.scrollIntoView({block:'start'});
     }
+    board.addEventListener('click',e=>{const b=e.target.closest('[data-nest-jump]');if(!b)return;e.preventDefault();const el=board.querySelector('#nest-node-'+b.dataset.nestJump);if(!el)return;el.open=true;el.scrollIntoView({behavior:'smooth',block:'nearest'});});
     board.onchange=e=>{
       const key=e.target.dataset.voice;
       if(key!=='accent'&&key!=='rate')return;
