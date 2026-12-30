@@ -3510,25 +3510,6 @@ body:has(#side.open) #acctChip{visibility:hidden}
 .nest-open{font:650 11px/1.4 system-ui;background:#e0f3ec;border:1px solid #b5ded0;color:#236b55;border-radius:6px;padding:4px 7px;cursor:pointer;flex:none;align-self:center}
 .nest-open:hover,.nest-open:focus-visible{background:#c9eadf}
 
-</style><style>
-
-/* Inline grammar marks: parent role below, subordinate layers above the original text. */
-#board .sourceLine.inline-layered{--clause-step:22px;--clause-label-size:12px;position:relative;isolation:isolate;padding-block:8px 8px;line-height:1.18;text-wrap:wrap;}
-#board .sourceLine.inline-layered .clause-flow{line-height:1.18;white-space:normal;overflow-wrap:normal;}
-.clause-token{display:inline-block;vertical-align:baseline;line-height:1.18;max-width:100%;padding-top:calc((var(--clause-above) + 0)*var(--clause-step) + 6px);padding-bottom:calc(var(--clause-step) + 7px);}
-.clause-ink{display:inline-block;line-height:1.18;max-width:100%;vertical-align:baseline;}
-.clause-ink .lsw{white-space:normal}
-.clause-overlay{position:absolute;inset:0;pointer-events:none;z-index:2}
-.clause-mark{display:block;position:absolute;box-sizing:border-box;color:var(--mark-color);text-align:center;overflow:hidden;}
-.clause-mark b{font:700 var(--clause-label-size)/1.15 system-ui,sans-serif;white-space:nowrap;display:block;overflow:hidden;letter-spacing:0}
-.clause-top{border-bottom:2px solid var(--mark-color);display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px}
-.clause-bottom{border-top:3px solid var(--mark-color);padding-top:4px}
-.clause-caption{display:flex;flex-wrap:wrap;gap:5px 12px;font:600 11px/1.4 system-ui;color:#52696f;margin:0 var(--inset) 8px;align-items:center}
-.clause-caption span:first-child{color:#226158}
-.clause-optional{margin:10px var(--inset);font:600 13px/1.5 system-ui;color:#315f63;}
-.clause-optional>summary{cursor:pointer}
-@media(max-width:550px){#board .sourceLine.inline-layered{--clause-step:20px;--clause-label-size:10px;padding-block:4px 4px}.clause-caption{font-size:10px;margin:0 10px 5px}.clause-top{border-bottom-width:1.5px}.clause-bottom{border-top-width:2px}}
-
 </style></head>
 <body>
 <div class="app">
@@ -14117,7 +14098,7 @@ SOFTWARE.
         ${phase===3?'':sentenceTools()}
         <div id="inkTools" hidden></div>
         <div id="inkZone">
-        ${showParts&&nestedData[it.id]?'<div class="clause-caption"><span>下方：第1层 主干</span><span>上方：² 第2层 · ³ 第3层 · ⁴ 第4层（引＝引导词，定＝定语，代＝替代）</span></div>':''}<div id="sentenceText" class="sourceLine ${showParts&&nestedData[it.id]?'inline-layered':showParts?'hasSvo':''} ${tokens.length>48?'dense':''}" lang="en">${showParts&&nestedData[it.id]?inlineClauseHTML(it):lsWordHTML(it.en,ranges,showParts ? clauseStarts[it.id] : undefined)}</div>
+        <div id="sentenceText" class="sourceLine ${showParts?'hasSvo':''} ${tokens.length>48?'dense':''}" lang="en">${lsWordHTML(it.en,ranges,showParts ? clauseStarts[it.id] : undefined)}</div>
         <canvas aria-hidden="true"></canvas></div>
         <div class="boardAnswer" aria-live="polite">${deepLesson(it,tokens)}</div>
         <div class="boardControl">
@@ -14126,7 +14107,6 @@ SOFTWARE.
           ${phase || opens ? '<button class="sjBtn" id="prevStep">上一步</button>' : ''}
           <button class="sjBtn primary" id="nextStep">${next}${nextIcon}</button>
         </div><details class="lineWords"><summary>全句词义<span>按原句顺序 · 点词查看详情</span></summary><div></div></details>${reviewing ? gradeBar(it) : presenting ? '' : `<div class="boardFoot">${daily?'':overview(it)}${mark(it)}</div>`}`;
-      installInlineMarks(it);
       if(phase!==3) ink.attach(it.id);
       const sheet = $('.lineWords',board);
       sheet.ontoggle=()=>{
@@ -14154,88 +14134,6 @@ SOFTWARE.
       Link:['引导词 / 连接成分','link'], S:['主语','s'], V:['谓语','v'], L:['系动词','v'], Aux:['助动词 / 情态动词','v'],
       O:['宾语','o'], P:['表语','c'], C:['补语','c'], A:['状语','a'], Attr:['定语 / 后置修饰','attr'], App:['同位语从句','attr'], Ins:['插入语','attr'], Sub:['替代成分','link']
     };
-
-    function inlineClauseSpec(it){
-      const rows=nestedData[it.id];
-      if(!rows)return null;
-      const ns=rows.map((r,i)=>({r,i,depth:2}));
-      const inside=(a,b)=>a.r[0]<=b.r[0]&&a.r[1]>=b.r[1]&&(a.r[0]!==b.r[0]||a.r[1]!==b.r[1]);
-      for(const n of ns)n.depth=2+ns.filter(p=>p!==n&&inside(p,n)).length;
-      const max=Math.max(...ns.map(n=>n.depth));
-      const colors={S:'#2866a5',V:'#bf4833',L:'#bf4833',Aux:'#bf4833',O:'#168269',P:'#8053a1',C:'#8053a1',A:'#a76b15',Attr:'#247c86',App:'#247c86',Link:'#687585',Sub:'#687585',Ins:'#687585'};
-      const upper={S:['S','主语'],V:['V','谓语'],L:['V','系动词'],Aux:['Aux','助动词'],O:['O','宾语'],P:['C','表语'],C:['C','补语'],A:['A','状语'],Attr:['Attr','定语'],App:['App','同位语'],Link:['Link','引导词'],Sub:['Sub','替代成分'],Ins:['Ins','插入语']};
-      const supers=['','','²','³','⁴','⁵','⁶'];
-      const marks=roleRanges(it.id).map(([s,e,k])=>{
-        const [letter,name]=roleNames[k]||[k,'成分'];
-        const whole=ns.find(n=>n.r[0]===s+1&&n.r[1]===e&&/宾语从句/.test(n.r[2]));const display=whole&&letter==='O'?'宾语从句':name;
-        return {s:s+1,e,depth:1,letter,label:letter+' '+display,short:letter,color:colors[letter]||colors[k]||'#56717d'};
-      });
-      for(const n of ns){
-        const title=n.r[2];
-        for(const part of n.r[4].split(' ')){
-          const m=part.match(/^([A-Za-z]+)(\d+)(?:-(\d+))?$/);
-          const k=m[1],s=+m[2],e=+(m[3]||m[2]),[letter,name]=upper[k]||[k,'成分'];
-          const type=ns.find(q=>q!==n&&q.r[0]===s&&q.r[1]===e);
-          const precise=k==='A'&&type?type.r[2].match(/(目的|时间|原因|让步|结果|条件|方式|比较)状语/):null;
-          const sup=supers[n.depth]||'·'+n.depth, short=({Link:'引',Attr:'定',Sub:'代',App:'同',Aux:'助',Ins:'插'})[k]||letter;
-          marks.push({s,e,depth:n.depth,letter:letter+sup,short:short+sup,label:letter+sup+' '+(precise?precise[0]:name),color:colors[k]||'#56717d',title});
-        }
-      }
-      return {max,marks};
-    }
-    function inlineClauseHTML(it){
-      const spec=inlineClauseSpec(it),tokens=[...it.en.matchAll(/[A-Za-z0-9]+(?:[’'-][A-Za-z0-9]+)*/g)];
-      let content='',last=0;
-      tokens.forEach((m,i)=>{
-        content+=esc(it.en.slice(last,m.index));
-        content+='<span class="clause-token"><span class="clause-ink" data-clause-word="'+(i+1)+'">'+lsWordHTML(m[0])+'</span></span>';
-        last=m.index+m[0].length;
-      });
-      content+=esc(it.en.slice(last));
-      return '<div class="clause-flow" style="--clause-above:'+(spec.max-1)+'">'+content+'</div><div class="clause-overlay" aria-hidden="true"></div>';
-    }
-    let inlineRO=null, inlineRAF=0;
-    function installInlineMarks(it){
-      if(inlineRO){inlineRO.disconnect();inlineRO=null;}
-      if(inlineRAF){cancelAnimationFrame(inlineRAF);inlineRAF=0;}
-      const host=board.querySelector('.sourceLine.inline-layered');
-      const spec=inlineClauseSpec(it);
-      if(!host||!spec)return;
-      const overlay=host.querySelector('.clause-overlay');
-      const tokens=[...host.querySelectorAll('.clause-ink')];
-      const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
-      function paint(){
-        if(!host.isConnected)return;
-        const h=host.getBoundingClientRect(), rects=tokens.map(t=>t.getBoundingClientRect());
-        const st=getComputedStyle(host);
-        const step=parseFloat(st.getPropertyValue('--clause-step'))||22;
-        const labelSize=parseFloat(st.getPropertyValue('--clause-label-size'))||12;
-        if(!h.width||!rects.length)return;
-        ctx.font='700 '+labelSize+'px system-ui';
-        const pieces=[];
-        for(const mark of spec.marks){
-          const seq=rects.slice(mark.s-1,mark.e);
-          let lines=[];
-          for(const r of seq){
-            const current=lines.at(-1);
-            if(!current||Math.abs(current.top-r.top)>5)lines.push({left:r.left,right:r.right,top:r.top,bottom:r.bottom});
-            else {current.right=Math.max(current.right,r.right);current.bottom=Math.max(current.bottom,r.bottom);}
-          }
-          for(const line of lines){
-            const x=line.left-h.left,w=Math.max(5,line.right-line.left),isTop=mark.depth>1;
-            const y=isTop?line.top-h.top-4-(spec.max-mark.depth+1)*step:line.bottom-h.top+2;
-            const label=ctx.measureText(mark.label).width<=w-3?mark.label:ctx.measureText(mark.letter).width<=w-2?mark.letter:mark.short;
-            pieces.push('<span class="clause-mark '+(isTop?'clause-top':'clause-bottom')+'" data-depth="'+mark.depth+'" aria-label="'+esc(mark.label)+'" style="--mark-color:'+mark.color+';left:'+x.toFixed(2)+'px;top:'+y.toFixed(2)+'px;width:'+w.toFixed(2)+'px;height:'+step+'px"><b>'+esc(label)+'</b></span>');
-          }
-        }
-        overlay.innerHTML=pieces.join('');
-      }
-      function schedule(){if(inlineRAF)cancelAnimationFrame(inlineRAF);inlineRAF=requestAnimationFrame(paint);}
-      inlineRO=new ResizeObserver(schedule);inlineRO.observe(host);
-      schedule();
-      if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(host.isConnected)schedule()});
-    }
-
     function nestedLesson(it){
       const rows=nestedData[it.id];
       if(!rows)return '';
@@ -14283,7 +14181,7 @@ SOFTWARE.
           ['Their mutual teasing seemed friendly','主系表','Their 和 mutual → teasing，说明谁在互相打趣。','friendly 是形容词，说明这种打趣给人的感觉。'],
           ['but in fact it masked a long-standing hostility','主谓宾','but 表转折，in fact 修饰后面的判断。','it → Their mutual teasing。','long-standing → hostility，说明敌意存在了很久。']
         ]:it.cuts.map(([text,role])=>{const [name,...rest]=role.split(/[，（]/);return [text,name,rest.join('，').replace(/）$/,'')]});
-        return (nestedData[it.id]?'<details class="clause-optional"><summary>详细分层解析（可选）</summary>'+nestedLesson(it)+'</details>':'')+head('看每一部分在说明什么',`<div class="branches">${branches.map(([text,name,...notes])=>`<article><b>${esc(name)}</b><strong lang="en">${lsWordHTML(text)}</strong>${notes.filter(Boolean).map(n=>`<p>${esc(n)}</p>`).join('')}</article>`).join('')}</div>`+fold('再看考点',it.tips.map(t=>'<p>'+esc(t)+'</p>').join('')));
+        return nestedLesson(it)+head('看每一部分在说明什么',`<div class="branches">${branches.map(([text,name,...notes])=>`<article><b>${esc(name)}</b><strong lang="en">${lsWordHTML(text)}</strong>${notes.filter(Boolean).map(n=>`<p>${esc(n)}</p>`).join('')}</article>`).join('')}</div>`+fold('再看考点',it.tips.map(t=>'<p>'+esc(t)+'</p>').join('')));
       }
       const [formula,pairs,model,zh,en]=practice[lessonPattern[it.id]];
       if(phase===2){
