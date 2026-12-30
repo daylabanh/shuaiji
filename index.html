@@ -3342,7 +3342,7 @@ body .wpop .cn.trs .tr{font-size:16px;line-height:1.6} .projecting .wpop .cn.trs
 @media(max-width:370px){
   .boardTop:has(#svoToggle) .rankTag{display:none}
 }
-#board .readPath{display:grid;grid-template-columns:repeat(5,1fr);margin:18px var(--inset) 0;background:#edf4f2;border-radius:13px;padding:4px;gap:3px}
+#board .readPath{display:grid;grid-template-columns:repeat(4,1fr);margin:18px var(--inset) 0;background:#edf4f2;border-radius:13px;padding:4px;gap:3px}
 .readPath button{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 0;font:600 15px system-ui;cursor:pointer;background:none;color:#405965;border:0;border-radius:10px}
 .readPath button:hover{background:white}
 .readPath button[aria-current]{background:#00695f;color:white;box-shadow:0 2px 3px #16403420}
@@ -3457,6 +3457,25 @@ body:has(#side.open) #acctChip{visibility:hidden}
 @media(max-height:695px){#side.compact .railPet{display:none}#side.compact .sidefoot{margin-top:auto}#side.compact .nav{gap:5px}}
 @media(max-width:980px){#side .sidefoot{background:#dcf5ee!important}}
 
+</style><style>
+#board .readPath{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hasSvo [data-svo=A],.hasSvo [data-svo=Adv]{--ink:#99520c;--stripe:#d58a16}
+.hasSvo [data-svo=Attr]{--ink:#10696c;--stripe:#2f9da3}
+.hasSvo [data-svo=Link],.hasSvo [data-svo=Ins]{--ink:#555888;--stripe:#8686b8}
+.branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.branches article,.frameModel{border:1px solid #b6dfeb;border-radius:15px;background:#eef9ff;padding:15px 18px}
+.branches article:nth-child(odd){background:#fff7e8;border-color:#f4cf95}
+.branches article:last-child:nth-child(odd){grid-column:1/-1}
+.branches article b,.frameModel b{color:#116082;font-size:15px}
+.branches article:nth-child(odd) b{color:#944912}
+.branches article>strong{display:block;margin:5px 0}
+.branches p,.frameModel p{margin:6px 0}
+.phraseList>div{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center;padding:11px 4px;border-bottom:1px solid #dce6e4}
+.frameModel{background:#ecfaf5;border-color:#b8e6d5;margin:16px 0}
+.frameModel b{margin-right:12px}
+.drills details:not([open]) summary span+span,.drills details[open] summary span:first-child{display:none}
+.drills strong[lang=zh]{font:650 18px/1.5 system-ui}
+@media(max-width:760px){.branches{grid-template-columns:1fr}.branches article{padding:12px}.phraseList>div{gap:8px}.deep .phraseList strong{font-size:16px}}
 </style></head>
 <body>
 <div class="app">
@@ -12259,46 +12278,73 @@ SOFTWARE.
     dialog.showModal();
   }
   let lsKeysOff = null;
+  const tracks={"k201": [0, 49946], "k202": [49946, 57156], "k203": [107102, 57469], "k204": [164571, 66247], "k205": [230818, 60186], "k206": [291004, 40856], "k207": [331860, 64157], "k208": [396017, 63843], "k209": [459860, 49006], "k210": [508866, 41587], "k211": [550453, 46498], "k212": [596951, 49110], "k213": [646061, 87562], "k214": [733623, 39288], "k215": [772911, 72098], "k216": [845009, 42841], "k217": [887850, 73247], "k218": [961097, 44722], "k219": [1005819, 37512], "k220": [1043331, 73352], "k221": [1116683, 44513], "k222": [1161196, 72411], "k223": [1233607, 63739], "k224": [1297346, 65306], "k225": [1362652, 34795], "k226": [1397447, 52245], "k227": [1449692, 52872], "k228": [1502564, 55380], "k229": [1557944, 55066], "k230": [1613010, 71576], "k231": [1684586, 59455], "k232": [1744041, 73247], "k233": [1817288, 63216], "k234": [1880504, 52245], "k235": [1932749, 53812], "k236": [1986561, 68650], "k237": [2055211, 50155], "k238": [2105366, 54126], "k239": [2159492, 87458], "k240": [2246950, 43572], "k241": [2290522, 69277], "k242": [2359799, 64157], "k243": [2423956, 57887], "k244": [2481843, 50469], "k245": [2532312, 66038], "k246": [2598350, 49842], "k247": [2648192, 62903], "k248": [2711095, 72829], "k249": [2783924, 63425], "k250": [2847349, 40542], "k251": [2887891, 61440], "k252": [2949331, 47334], "k253": [2996665, 64784], "k254": [3061449, 75024], "k255": [3136473, 41273], "k256": [3177746, 63007], "k257": [3240753, 75024], "k258": [3315777, 59141], "k259": [3374918, 72411], "k260": [3447329, 77009], "k261": [3524338, 64470], "k262": [3588808, 64888], "k263": [3653696, 65933], "k264": [3719629, 48379], "k265": [3768008, 56424], "k266": [3824432, 60709], "k267": [3885141, 45767], "k268": [3930908, 43990], "k269": [3974898, 74815], "k270": [4049713, 70322], "k271": [4120035, 76069], "k272": [4196104, 62171], "k273": [4258275, 50782], "k274": [4309057, 41587], "k275": [4350644, 57051], "k276": [4407695, 64157], "k277": [4471852, 55484], "k278": [4527336, 47856], "k279": [4575192, 70113], "k280": [4645305, 47438], "k281": [4692743, 84637], "k282": [4777380, 54544], "k283": [4831924, 54021], "k284": [4885945, 43154], "k285": [4929099, 71784], "k286": [5000883, 87353], "k287": [5088236, 43990], "k288": [5132226, 31974], "k289": [5164200, 56738], "k290": [5220938, 48901], "k291": [5269839, 66978], "k292": [5336817, 88921], "k293": [5425738, 78681], "k294": [5504419, 48901], "k295": [5553320, 65515], "k296": [5618835, 73143], "k297": [5691978, 49737], "k298": [5741715, 71471], "k299": [5813186, 61544], "k300": [5874730, 70844], "k301": [5945574, 77322], "k302": [6022896, 61649], "k303": [6084545, 62276], "k304": [6146821, 48483], "k305": [6195304, 51827], "k306": [6247131, 76800], "k307": [6323931, 68232], "k308": [6392163, 69381], "k309": [6461544, 82651], "k310": [6544195, 59246], "k311": [6603441, 44304], "k312": [6647745, 50469], "k313": [6698214, 61440], "k314": [6759654, 49006], "k315": [6808660, 52872], "k316": [6861532, 64261], "k317": [6925793, 77218], "k318": [7003011, 64157], "k319": [7067168, 65097], "k320": [7132265, 58828], "k321": [7191093, 68023], "k322": [7259116, 53499], "k323": [7312615, 58305], "k324": [7370920, 69486], "k325": [7440406, 55693], "k326": [7496099, 76069], "k327": [7572168, 70426], "k328": [7642594, 51513], "k329": [7694107, 69695], "k330": [7763802, 90175], "k331": [7853977, 84114], "k332": [7938091, 58932], "k333": [7997023, 86413], "k334": [8083436, 55275], "k335": [8138711, 78367], "k336": [8217078, 47647], "k337": [8264725, 50678], "k338": [8315403, 83801], "k339": [8399204, 53812], "k340": [8453016, 77949], "k341": [8530965, 73665], "k342": [8604630, 72307], "k343": [8676937, 69172], "k344": [8746109, 53081], "k345": [8799190, 57887], "k346": [8857077, 73143], "k347": [8930220, 47334], "k348": [8977554, 85577], "k349": [9063131, 90906], "k350": [9154037, 75964], "k351": [9230001, 58201], "k352": [9288202, 54230], "k353": [9342432, 57051], "k354": [9399483, 40438], "k355": [9439921, 59559], "k356": [9499480, 48379], "k357": [9547859, 62485], "k358": [9610344, 58828], "k359": [9669172, 64470], "k360": [9733642, 52140], "k361": [9785782, 58514], "k362": [9844296, 75860], "k363": [9920156, 46498], "k365": [9966654, 62589], "k366": [10029243, 80353], "k367": [10109596, 74606], "k368": [10184202, 63112], "k369": [10247314, 50260], "k370": [10297574, 47125], "k371": [10344699, 63739], "k372": [10408438, 59037], "k373": [10467475, 70844], "k374": [10538319, 56111], "k375": [10594430, 80875], "k376": [10675305, 62485], "k377": [10737790, 60918], "k378": [10798708, 44931], "ls01": [10843639, 50887], "ls02": [10894526, 53499], "ls03": [10948025, 40856], "ls04": [10988881, 56633], "ls05": [11045514, 45244], "ls06": [11090758, 64261], "ls07": [11155019, 62067], "ls08": [11217086, 50469], "ls09": [11267555, 59559], "ls10": [11327114, 62798], "ls11": [11389912, 45140], "ls12": [11435052, 41691], "ls13": [11476743, 44617], "ls14": [11521360, 55902], "ls15": [11577262, 54335], "ls16": [11631597, 65620], "ls17": [11697217, 47543], "ls18": [11744760, 50364], "ls19": [11795124, 40333], "ls20": [11835457, 48483], "ls21": [11883940, 63321], "ls22": [11947261, 55589], "ls23": [12002850, 40333], "ls24": [12043183, 40438], "ls25": [12083621, 50469], "ls26": [12134090, 50887], "ls27": [12184977, 31242], "ls28": [12216219, 42005], "ls29": [12258224, 42841], "ls30": [12301065, 26958], "ls31": [12328023, 53917], "ls32": [12381940, 54126], "ls33": [12436066, 54962], "ls34": [12491028, 58096], "ls35": [12549124, 49528], "ls36": [12598652, 57365], "ls37": [12656017, 55066], "ls38": [12711083, 62067], "ls39": [12773150, 49319], "ls40": [12822469, 43677]};
+  const player=new Audio();
+  const recordedText=new Map(LS_ITEMS.map(it=>[it.en,it.id]));
   let sentenceVoice=null;
-  const readerSettings={accent:'en-GB',rate:'1'};
+  const readerSettings={accent:'recorded',rate:'1'};
   function stopSentence(){
     if(!sentenceVoice)return;
-    const {button}=sentenceVoice;
+    const {button,url,request,voice}=sentenceVoice;
     sentenceVoice=null;
-    speechSynthesis.cancel();
+    request?.abort();
+    if(voice)window.speechSynthesis?.cancel();
+    player.onended=player.onerror=null;
+    player.pause();
+    if(url)URL.revokeObjectURL(url);
     button.setAttribute('aria-pressed','false');
     button.querySelector('span').textContent='朗读原句';
   }
-  function readSentence(button,text){
+  async function readSentence(button,text){
     if(sentenceVoice){stopSentence();return;}
-    if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return toast('当前浏览器不支持朗读，请使用新版浏览器');
     sayTok++;
     clearTimeout(sayTimer);
     sayAudio?.pause();
-    const synth=window.speechSynthesis;
-    synth.cancel();
-    const voice=new SpeechSynthesisUtterance(text);
-    voice.lang=readerSettings.accent;
-    voice.rate=Number(readerSettings.rate);
-    const voices=synth.getVoices().filter(v=>v.lang.replace('_','-').toLowerCase()===voice.lang.toLowerCase());
-    const pick=voices.find(v=>/natural|neural|premium|enhanced/i.test(v.name))||voices[0];
-    if(pick)voice.voice=pick;
-    sentenceVoice={button,voice};
+    const state=sentenceVoice={button,request:new AbortController()};
+    const caption=button.querySelector('span');
     button.setAttribute('aria-pressed','true');
-    button.querySelector('span').textContent='停止朗读';
-    voice.onend=()=>{if(sentenceVoice?.voice===voice)stopSentence()};
-    voice.onerror=()=>{
-      if(sentenceVoice?.voice!==voice)return;
-      stopSentence();
-      toast('朗读失败，请切换英音或美音，或检查设备的英语语音包');
+    caption.textContent='停止朗读';
+    const done=()=>{if(state===sentenceVoice)stopSentence()};
+    const fail=()=>{if(state===sentenceVoice){stopSentence();toast('未能播放，请检查媒体音量或切换朗读方式')}};
+    const system=()=>{
+      if(state!==sentenceVoice)return;
+      if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return fail();
+      const synth=window.speechSynthesis;
+      synth.cancel();
+      const v=state.voice=new SpeechSynthesisUtterance(text);
+      v.lang=readerSettings.accent==='recorded'?'en-US':readerSettings.accent;
+      v.rate=Number(readerSettings.rate);
+      const voices=synth.getVoices().filter(x=>x.lang.toLowerCase()===v.lang.toLowerCase());
+      const pick=voices.find(x=>/natural|neural|premium/i.test(x.name))||voices[0];
+      if(pick)v.voice=pick;
+      v.onend=done;v.onerror=fail;
+      caption.textContent='停止朗读';
+      synth.speak(v);
     };
-    try{synth.speak(voice)}catch{voice.onerror()}
+    if(readerSettings.accent!=='recorded')return system();
+    try{
+      caption.textContent='加载中…';
+      const [start,len]=tracks[recordedText.get(text)];
+      const res=await fetch('readings.mp3',{headers:{Range:'bytes='+start+'-'+(start+len-1)},signal:state.request.signal});
+      if(!res.ok)throw Error('audio');
+      const all=await res.blob();
+      if(state!==sentenceVoice)return;
+      const offset=res.status===206?0:start;
+      const file=all.slice(offset,offset+len,'audio/mpeg');
+      if(file.size!==len)throw Error('length');
+      player.src=state.url=URL.createObjectURL(file);
+      player.playbackRate=Number(readerSettings.rate);
+      player.onended=done;
+      player.onerror=fail;
+      await player.play();
+      if(state===sentenceVoice)caption.textContent='停止朗读';
+    }catch(e){if(state===sentenceVoice)system()}
   }
   function sentenceTools(){
     const options=(list,value)=>list.map(([v,t])=>`<option value="${v}" ${value===v?'selected':''}>${t}</option>`).join('');
     return `<div class="sentenceTools">
       <button class="sjBtn" id="readSentence" aria-pressed="false">${ICON.sound}<span>朗读原句</span></button>
-      <select aria-label="朗读口音" data-voice="accent">${options([['en-GB','英音'],['en-US','美音']],readerSettings.accent)}</select>
+      <select aria-label="朗读口音" data-voice="accent">${options([['recorded','美音示范'],['en-GB','系统英音'],['en-US','系统美音']],readerSettings.accent)}</select>
       <select aria-label="朗读速度" data-voice="rate">${options([['0.75','慢速 0.75×'],['1','常速 1×'],['1.2','快速 1.2×']],readerSettings.rate)}</select>
     </div>`;
   }
@@ -12329,230 +12375,995 @@ SOFTWARE.
   // Core chunks in reading order. Ranges use inclusive, one-based lsTokens
   // positions to distinguish repeated words, inversions and coordinated clauses.
   const sentenceParts = {
-    ls01:'S1 V15 O16 C17-18',
-    ls02:'S1-2 V3-4 O5-6',
-    ls03:'S1-2 L10 P11 S13-14 V15-16 O17-21',
-    ls04:'S1-6 V15 O16-31',
-    ls05:'S1 L8 P9-13',
-    ls06:'S10 V11 O12-32',
-    ls07:'S9-13 L22 P23-25',
-    ls08:'S7 L8 P9-11',
-    ls09:'S10 L11 P12-14',
-    ls10:'S2-3 V4 O5-6 S7 V8 O9-22',
-    ls11:'S1-7 L8 P9-16 P18-22',
-    ls12:'S1-2 V9-11',
-    ls13:'S1-2 V3 B4 C5 T6-25',
-    ls14:'S1-3 L4 P5-10 P12-18',
-    ls15:'S1 V2-5 O6-29',
-    ls16:'S1-2 V11 O12-33',
-    ls17:'S9-10 V11-12 O13-14',
-    ls18:'S9-10 V11-12',
-    ls19:'S1-5 V6-8',
-    ls20:'S1-3 V4-5',
-    ls21:'S1-6 V17 O18-19',
-    ls22:'S1 L5 P6-8 S10-11 L20 P21-24',
-    ls23:'S1-3 V14 O16-17',
-    ls24:'S1-2 L6 P7-13 P15-22',
-    ls25:'S1-2 V8 O9-21',
-    ls26:'P1-2 L3-4 S5-9',
-    ls27:'D7 S8-9 V10 O11-16',
-    ls28:'D7 E8 L9 P10 R11-20',
-    ls29:'S3-12 V14 O15-25',
-    ls30:'S7-8 V9-12',
-    ls31:'S1-2 L3 P4-11 P13-26',
-    ls32:'S4 V5 O6-7 P8-10 S11-12 L24',
-    ls33:'P1-3 L10 S11-12',
-    ls34:'S1 L7 P8-12',
-    ls35:'S2-3 V4-5 O6-7 S9 V10-11 O12-18 V20 S21-23',
-    ls36:'S1-2 L21-25 P26',
-    ls37:'S1-2 V14-16 O17',
-    ls38:'S1-5 V23 O24',
-    ls39:'E1 L2 P3 R4-23',
-    ls40:'S1-5 V6 A8-10 A12-25',
-    k201:'S9 V10-12 O13-15',
-    k202:'S14-17 L18 P19',
-    k203:'S1-3 V6-7 O8-14 V16-18 O19-29',
-    k204:'S20-22 V24-25 O26-30',
-    k205:'V2 S4-5',
-    k206:'S1 V2-4 H5-8',
-    k207:'E1 L2-3 P4 R5-14 S15-19 V20-21 A22-24',
-    k208:'S11-12 V13 O14-17',
-    k209:'S1-4 L5 P6-9 S10-11 L12 P13',
-    k210:'V2 S3-6 S16-17 L18 P19-20',
-    k211:'S1-3 L8 P9-11 S12 L13 P14-17',
-    k212:'S5 V6-8 H9-11 S12-14 V20-21 H22',
-    k213:'S7 V8-9 S11-13 V14 S27-28 V30 O31-35',
-    k214:'S10-12 L13 P14-18',
-    k215:'S1-3 L4 P5-7 S9-14 L15 P16-19 S20-22 V23',
-    k216:'S8-11 L12 P13-18',
-    k217:'S6-7 V13-14 S23 V24-25',
-    k218:'S1 V2 O3-6 S8 V9 O10-11',
-    k219:'S9-11 L12 P13-14',
-    k220:'S1-2 V3-4 O5-7 V19-21 S22',
-    k221:'S15 V16-18 O19',
-    k222:'V5 S6-7',
-    k223:'S1-4 V5-7 S15-16 L29-30 P31-32',
-    k224:'S3-8 V9-11 S13 L14 P15-16',
-    k225:'S1-3 L4 P5 S9 V10 O11-13',
-    k226:'S1-2 V3 S10-12 V21',
-    k227:'S1 V2',
-    k228:'S17-21 L23 P24',
-    k229:'S15-17 V24-27',
-    k230:'S15-20 V22-25',
-    k231:'S14-19 V20 O21-23 C24',
-    k232:'S16-19 L20 P21-27',
-    k233:'S1-2 V3-4 O5-9',
-    k234:'S6 L7-8 P9-10 S16-20 V21',
-    k235:'S7-9 L10 P11-12 S14-15 L16 P17-18',
-    k236:'S2 V3 O7-10 S20 V21 O22-34',
-    k237:'S12 L13 P14-20',
-    k238:'S7 D8 V12 O13-14',
-    k239:'S3-4 V5-6 S23-24 V25-26 O27-34',
-    k240:'S15-17 L18 P19-20',
-    k241:'S1-2 V5-6 A7-10',
-    k242:'S1-2 L7 P8-16',
-    k243:'S1-2 L10 P11 S23-24 V25-28',
-    k244:'S10-15 V16-19',
-    k245:'S12-13 V14-17',
-    k246:'S17-21 V22 O23-24',
-    k247:'S1 V10-12 O13-14 V16 O17-19',
-    k248:'S13-15 V22 O23-24 O25-32',
-    k249:'S1 V2-3 O4-5',
-    k250:'S13-14 V15 O16 A17-18',
-    k251:'S1-2 V8-9 S22 V25 O26-29',
-    k252:'S1 L2 P3-4',
-    k253:'S1 V2 O3 S5 V6-8 O9-16 S17-18 V19 O20-23 V25-27 O28-29',
-    k254:'S5-6 V8 V10 O11 S12-21 V22-23 H24-29',
-    k255:'S6-7 V14 A15-18',
-    k256:'S1-3 L4 P6-7 S8 L17 P19-21 S23 L28-29 P30-32',
-    k257:'S1-3 L8 P9 V11-14 S16 V17-19 O20-31',
-    k258:'S1-4 V5-6 O7-10',
-    k259:'S18-23 V24-26 O27-29',
-    k260:'S1-4 V5 O6-8 E18 L19-20 P21',
-    k261:'S13-15 L16 P17-22',
-    k262:'S1-6 V7 A8-11 S18 V19 O20-24',
-    k263:'E15 L16-17 P18',
-    k264:'S14-15 V16-17',
-    k265:'S1-3 V4-6 H7-12',
-    k266:'S7-8 V9-11 H12-15 H17-22',
-    k267:'S10-11 V12 O13-19',
-    k268:'S11-12 V13-14 O15-18',
-    k269:'S11-13 L14 P15 S20 V21-22 O23-24',
-    k270:'S11 V12-15 O16-22',
-    k271:'E23 L24 P25 R26-40',
-    k272:'S1-2 L3 P4-9 P16-22',
-    k273:'S1-3 V4-5 O6-12',
-    k274:'S7 L9 P10',
-    k275:'S16 V17-20 O21-27',
-    k276:'S1-7 V8-10 O11-32',
-    k277:'E1 L2 P3-5 R6-14',
-    k278:'S6-8 V9-12',
-    k279:'S1-5 L13 P14',
-    k280:'S1 V2 O3-6',
-    k281:'S8-10 L11 P12',
-    k282:'S17 V21 O22 C23-25',
-    k283:'S9 V10-12 O13-14',
-    k284:'E4 L5 P6-9 R10-20',
-    k285:'S1-2 V3 O4-35',
-    k286:'V14-15 S18-19',
-    k287:'S1-7 L10 P11-12',
-    k288:'S1 V2 O3-16',
-    k289:'S7 L8 P9-16',
-    k290:'S1-2 L3 P4-7',
-    k291:'S1-5 V25-26 O27-34',
-    k292:'S16-21 L33 P34',
-    k293:'S1-4 V5-7 H8-12 H18-20',
-    k294:'S10-11 V12-14 O15',
-    k295:'S1-5 L6 P7-16 S18 V19 O20-21 A22-23',
-    k296:'S1-5 V7-9 O10-15',
-    k297:'V12-13 S14-16',
-    k298:'S1-17 V18 O19-32',
-    k299:'S9-12 L13 P14-16',
-    k300:'S10 L11 P12-16',
-    k301:'S1-2 L4 P5-6 S31 L32-33 P34-35',
-    k302:'S1-3 V21-22 O23-30',
-    k303:'S1 V2 O3-4',
-    k304:'S1-6 V7 A8-9 O10-13',
-    k305:'S1-2 V8-11',
-    k306:'S7-11 V16-18',
-    k307:'S1-10 L11-12 P13-15',
-    k308:'S7-8 V9 V11-13 H14-18 S20-21 V22 O23 C24-35',
-    k309:'S6 V8 O9-23 O25-35',
-    k310:'S1 L2 P3-9',
-    k311:'S1 V9-13 O14-15',
-    k312:'S1-6 V7 O10-12',
-    k313:'S1-2 V14-15 O16-18',
-    k314:'S1-3 V4-5 O6',
-    k315:'S7 V8 O9-10 O11-16',
-    k316:'S1-3 V4 O5-16',
-    k317:'S20-23 V30 O31-35',
-    k318:'S15-17 L33 P34',
-    k319:'E1 V2-3 R4-32',
-    k320:'S1-2 V3 O4 C5-8 S13-17 V21 O22-26',
-    k321:'S1-3 V18-19 O20-22',
-    k322:'S11-15 L20-21 P22-27',
-    k323:'S1-5 V6 O7-12',
-    k324:'E11 L12 P13-14 R23-28',
-    k325:'S8-9 V10 O11-12 V15 O16-17',
-    k326:'S1-2 L11 P12-16',
-    k327:'S1-5 V6-7 O8-11 S14-18 V24-26 O27-31',
-    k328:'P1 L8 S9-14 S15 V18 O19-25',
-    k329:'S1-2 V3 O4-5',
-    k330:'S1-2 V12-13',
-    k331:'S4-8 V9 O10-11 C12-22 S23-26 V28-29 O30-31',
-    k332:'S10 V11-13 O16-20',
-    k333:'S1-7 V8-9 O10-33',
-    k334:'S1-2 L13 P14-20',
-    k335:'V20 S21',
-    k336:'S1-2 L14 P15-17 S19-20 L21 P22-24',
-    k337:'S1-4 L5 P6-10 S14 L15 P17-19',
-    k338:'S5-8 V9-11 O12-13 S27 V28-31',
-    k339:'S1-2 L3 P4-6',
-    k340:'S1-3 V8 O9-13 S15-19 V26 A29-34',
-    k341:'S1-3 V4 O5-27',
-    k342:'S1-4 V5-7',
-    k343:'S12 V13-14 O15-34',
-    k344:'S1-6 V7-9 S19 V21 O26-27',
-    k345:'S1-6 V10-11 O12-16',
-    k346:'S1-7 V8 A10-16',
-    k347:'S1-4 L5 P7-8 P10-11 P13-16 P19-20',
-    k348:'S1 V11-14 O17-19 S21 V33-36 O37-39',
-    k349:'S1-2 V19-21 H22-23',
-    k350:'E1 L2 P3-4 R5-13 S19 V21 O22-28',
-    k351:'E1 L2 P5 R6-12',
-    k352:'S1-4 V5 O6 C7-10 V14 O15-25',
-    k353:'S1-5 V6-7 O8-10 S11 V12 O13-26',
-    k354:'S1-6 L7-10 P11-13 L15 P17-19',
-    k355:'S7-13 V14-16 V26 O27-32',
-    k356:'S14 V16 O17-18 V20-21 O22-23',
-    k357:'S1-5 L9 P11-12 L22 E23 P24 R25-33',
-    k358:'S13-17 L18 P19',
-    k359:'S9-11 V12-13 Z14-15 V28 S29-30',
-    k360:'S1 L2 P4-10',
-    k361:'S1-3 V4 O5-12 O14-27',
-    k362:'S1-5 V9-11 A13-20 A22-26',
-    k363:'E1 L2 P3-4 R5-11 S13 V14-15 H16-20',
-    k365:'S1 V2-3',
-    k366:'S1-7 L8 P10-11 S17-20 V21-22 A23-25',
-    k367:'V2 S3-4 S33 V34-35',
-    k368:'S5-6 V7 O8-9 O10-28',
-    k369:'S2 V9 O10 S15-16 L19 P20-25',
-    k370:'S1-2 L3 P4-9 S19 V20-21',
-    k371:'S1-2 V3-6 O7-10 S17-23 L24 P25-30',
-    k372:'V2-3 S4-5',
-    k373:'S1 L2 P3-9',
-    k374:'S1-5 L6 P7-8 S18-19 V20',
-    k375:'S4-5 L6 P7-11 S19-22 L23 P24-28',
-    k376:'S16 V17 O18-31',
-    k377:'S1-16 V17 O18 C19-35',
-    k378:'S1 L3 P4-15'
-  };
+  "ls01": "S1 r2-7 d8-9 r10-13 a14 V15 O16 C17-18 r19-23",
+  "ls02": "S1-2 V3-4 O5-6 a7-9 r10-26",
+  "ls03": "S1-2 r3-9 L10 P11 j12-12 S13-14 V15-16 O17-21",
+  "ls04": "S1-6 r7-14 V15 O16-31",
+  "ls05": "S1 r2-7 L8 P9-13 A14-15 r16-21",
+  "ls06": "g1-9 S10 V11 O12-32",
+  "ls07": "k1-8 S9-13 r14-21 L22 P23-25 t26-29",
+  "ls08": "t1-6 S7 L8 P9-11 c12-23",
+  "ls09": "g1-9 S10 L11 P12-14 a15 c16-28",
+  "ls10": "j1-1 S2-3 V4 O5-6 S7 V8 O9-22",
+  "ls11": "S1-7 L8 P9-16 j17-17 P18-22",
+  "ls12": "S1-2 m3-8 V9-11 a12-13 u14-18",
+  "ls13": "S1-2 V3 B4 C5 T6-25",
+  "ls14": "S1-3 L4 P5-10 j11-11 P12-18 i19-27",
+  "ls15": "S1 V2-5 O6-29",
+  "ls16": "S1-2 d3-10 V11 O12-33",
+  "ls17": "a1-8 S9-10 V11-12 O13-14 r15-20",
+  "ls18": "a1-8 S9-10 V11-12 a13-24",
+  "ls19": "S1-5 V6-8 a9-19",
+  "ls20": "S1-3 V4-5 a6-8 b9-22",
+  "ls21": "S1-6 i7-16 V17 O18-19 m20-32",
+  "ls22": "S1 i2-4 L5 P6-8 j9-9 S10-11 r12-19 L20 P21-24",
+  "ls23": "S1-3 m4-13 V14 a15-15 O16-17",
+  "ls24": "S1-2 t3-5 L6 P7-13 j14-14 P15-22",
+  "ls25": "S1-2 g3-7 V8 O9-21",
+  "ls26": "P1-2 L3-4 S5-9 y10-26",
+  "ls27": "t1-6 D7 S8-9 V10 O11-16",
+  "ls28": "k1-6 D7 E8 L9 P10 R11-20",
+  "ls29": "e1-2 S3-12 e13-13 V14 O15-25",
+  "ls30": "k1-6 S7-8 V9-12",
+  "ls31": "S1-2 L3 P4-11 j12-12 P13-26",
+  "ls32": "a1-3 S4 V5 O6-7 P8-10 S11-12 m13-23 L24",
+  "ls33": "P1-3 b4-9 L10 S11-12 d13-28",
+  "ls34": "S1 r2-6 L7 P8-12 b13-29",
+  "ls35": "j1-1 S2-3 V4-5 O6-7 j8-8 S9 V10-11 O12-18 x19-19 V20 S21-23",
+  "ls36": "S1-2 d3-13 m14-20 L21-25 P26",
+  "ls37": "S1-2 d3-13 V14-16 O17 i18-26",
+  "ls38": "S1-5 d6-22 V23 O24 r25-28",
+  "ls39": "E1 L2 P3 R4-23",
+  "ls40": "S1-5 V6 a7-7 A8-10 j11-11 A12-25",
+  "k201": "t1-8 S9 V10-12 O13-15 r16-24",
+  "k202": "g1-13 S14-17 L18 P19 m20-25",
+  "k203": "S1-3 j4-5 V6-7 O8-14 j15-15 V16-18 O19-29",
+  "k204": "a1-2 c3-16 e17-19 S20-22 e23 V24-25 O26-30",
+  "k205": "x1 V2 a3 S4-5 d6-11 c12-26",
+  "k206": "S1 V2-4 H5-8 c9-20",
+  "k207": "E1 L2-3 P4 R5-14 S15-19 V20-21 A22-24 d25-29",
+  "k208": "c1-10 S11-12 V13 O14-17 c18-27",
+  "k209": "S1-4 L5 P6-9 S10-11 L12 P13 a14-24",
+  "k210": "x1-1 V2 S3-6 d7-15 S16-17 L18 P19-20",
+  "k211": "S1-3 d4-7 L8 P9-11 S12 L13 P14-17 d18-20",
+  "k212": "t1-4 S5 V6-8 H9-11 S12-14 m15-19 V20-21 H22",
+  "k213": "k1-6 S7 V8-9 j10-10 S11-13 V14 g15-26 S27-28 a29-29 V30 O31-35",
+  "k214": "g1-9 S10-12 L13 P14-18",
+  "k215": "S1-3 L4 P5-7 j8-8 S9-14 L15 P16-19 S20-22 V23 a24-33",
+  "k216": "c1-7 S8-11 L12 P13-18",
+  "k217": "p1-5 S6-7 d8-12 V13-14 a15-22 S23 V24-25 a26-35",
+  "k218": "S1 V2 O3-6 a7-7 S8 V9 O10-11 a12-14",
+  "k219": "g1-8 S9-11 L12 a13 P14",
+  "k220": "S1-2 V3-4 O5-7 r8-16 j17 x18 V19-21 S22 d23-29",
+  "k221": "k1-14 S15 V16-18 O19",
+  "k222": "p1-3 x4 V5 S6-7 d8-12 c13-36",
+  "k223": "S1-4 V5-7 a8-14 S15-16 d17-28 L29-30 P31-32 a33-34",
+  "k224": "p1-2 S3-8 V9-11 j12-12 S13 L14 P15-16 p17-29",
+  "k225": "S1-3 L4 P5 j6 a7-8 S9 V10 O11-13",
+  "k226": "S1-2 V3 a4 t5-9 S10-12 m13-20 V21",
+  "k227": "S1 V2 a3-24",
+  "k228": "c1-16 S17-21 a22-22 L23 P24",
+  "k229": "c1-14 S15-17 d18-23 V24-27",
+  "k230": "g1-14 S15-20 a21-21 V22-25 k26-33",
+  "k231": "g1-13 S14-19 V20 O21-23 C24",
+  "k232": "g1-15 S16-19 L20 P21-27 p28-34",
+  "k233": "S1-2 V3-4 O5-9 u10-30",
+  "k234": "t1-5 S6 L7-8 P9-10 k11-15 S16-20 V21",
+  "k235": "b1-6 S7-9 L10 P11-12 j13-13 S14-15 L16 P17-18",
+  "k236": "j1-1 S2 V3 a4-6 O7-10 d11-19 S20 V21 O22-34",
+  "k237": "g1-11 S12 L13 P14-20 a21-23",
+  "k238": "g1-6 S7 D8 t9-11 V12 O13-14 m15-24",
+  "k239": "t1-2 S3-4 V5-6 a7-22 S23-24 V25-26 O27-34",
+  "k240": "g1-14 S15-17 L18 P19-20",
+  "k241": "S1-2 a3-4 V5-6 A7-10 r11-33",
+  "k242": "S1-2 d3-6 L7 P8-16 c17-34",
+  "k243": "S1-2 d3-9 L10 P11 a12-22 S23-24 V25-28",
+  "k244": "p1-9 S10-15 V16-19 g20-26",
+  "k245": "a1-11 S12-13 V14-17 u18-27",
+  "k246": "g1-16 S17-21 V22 O23-24",
+  "k247": "S1 r2-9 V10-12 O13-14 j15-15 V16 O17-19 c20-29",
+  "k248": "g1-12 S13-15 d16-21 V22 O23-24 O25-32",
+  "k249": "S1 V2-3 O4-5 a6-26",
+  "k250": "g1-12 S13-14 V15 O16 A17-18",
+  "k251": "S1-2 m3-7 V8-9 k10-21 S22 a23-24 V25 O26-29",
+  "k252": "S1 L2 P3-4 r5-29",
+  "k253": "S1 V2 O3 j4-4 S5 V6-8 O9-16 S17-18 V19 O20-23 j24-24 V25-27 O28-29 r30-33",
+  "k254": "p1-4 S5-6 a7-7 V8 j9-9 V10 O11 S12-21 V22-23 H24-29 d30-33",
+  "k255": "a1-5 S6-7 d8-13 V14 A15-18",
+  "k256": "S1-3 L4 a5-5 P6-7 S8 r9-16 L17 a18-18 P19-21 j22-22 S23 r24-27 L28-29 P30-32",
+  "k257": "S1-3 d4-7 L8 P9 j10-10 V11-14 j15-15 S16 V17-19 O20-31",
+  "k258": "S1-4 V5-6 O7-10 i11-27",
+  "k259": "k1-17 S18-23 V24-26 O27-29 d30-34",
+  "k260": "S1-4 V5 O6-8 a9-16 j17 E18 L19-20 P21 k22-35",
+  "k261": "c1-12 S13-15 L16 P17-22 d23-27",
+  "k262": "S1-6 V7 A8-11 r12-15 i16-17 S18 V19 O20-24 d25-31",
+  "k263": "c1-14 E15 L16-17 P18 k19-34",
+  "k264": "c1-13 S14-15 V16-17 c18-21",
+  "k265": "S1-3 V4-6 H7-12 g13-27",
+  "k266": "t1-6 S7-8 V9-11 H12-15 j16-16 H17-22 a23-30",
+  "k267": "g1-9 S10-11 V12 O13-19 u20-26",
+  "k268": "a1-10 S11-12 V13-14 O15-18 a19-20",
+  "k269": "g1-10 S11-13 L14 P15 p16-19 S20 V21-22 O23-24 a25-35",
+  "k270": "t1-10 S11 V12-15 O16-22 a23-30",
+  "k271": "c1-22 E23 L24 P25 R26-40",
+  "k272": "S1-2 L3 P4-9 d10-15 P16-22 d23-32",
+  "k273": "S1-3 V4-5 O6-12 a13-19",
+  "k274": "i1-6 S7 j8-8 L9 P10 t11-17",
+  "k275": "u1-15 S16 V17-20 O21-27",
+  "k276": "S1-7 V8-10 O11-32",
+  "k277": "E1 L2 P3-5 R6-14 m15-28",
+  "k278": "g1-5 S6-8 V9-12 a13-14 t15-22",
+  "k279": "S1-5 d6-12 L13 P14 c15-32",
+  "k280": "S1 V2 O3-6 c7-17",
+  "k281": "p1-7 S8-10 L11 P12 c13-37",
+  "k282": "k1-16 S17 r18-20 V21 O22 C23-25 g26-31",
+  "k283": "a1-8 S9 V10-12 O13-14 u15-27",
+  "k284": "p1-3 E4 L5 P6-9 R10-20",
+  "k285": "S1-2 V3 O4-35",
+  "k286": "t1-13 V14-15 p16-17 S18-19 d20-33",
+  "k287": "S1-7 g8-9 L10 P11-12 a13-17",
+  "k288": "S1 V2 O3-16",
+  "k289": "a1-6 S7 L8 P9-16 t17-29",
+  "k290": "S1-2 L3 P4-7 c8-25",
+  "k291": "S1-5 d6-24 V25-26 O27-34",
+  "k292": "c1-15 S16-21 d22-32 L33 P34 a35-37",
+  "k293": "S1-4 V5-7 H8-12 a13-17 H18-20 g21-32",
+  "k294": "t1-9 S10-11 V12-14 O15 a16-23",
+  "k295": "S1-5 L6 P7-16 a17 S18 V19 O20-21 A22-23 t24-35",
+  "k296": "S1-5 a6-6 V7-9 O10-15 d16-40",
+  "k297": "u1-11 V12-13 S14-16 d17-21",
+  "k298": "S1-17 V18 O19-32",
+  "k299": "a1-8 S9-12 L13 P14-16 d17-28",
+  "k300": "t1-9 S10 L11 P12-16 r17-36",
+  "k301": "S1-2 a3-3 L4 P5-6 t7-30 S31 L32-33 P34-35",
+  "k302": "S1-3 m4-20 V21-22 O23-30",
+  "k303": "S1 V2 O3-4 m5-33",
+  "k304": "S1-6 V7 A8-9 O10-13 r14-21",
+  "k305": "S1-2 m3-7 V8-11 a12-26",
+  "k306": "p1-6 S7-11 d12-15 V16-18 a19-37",
+  "k307": "S1-10 L11-12 P13-15 d16-30",
+  "k308": "c1-6 S7-8 V9 i10-10 V11-13 H14-18 j19-19 S20-21 V22 O23 C24-35",
+  "k309": "t1-5 S6 a7-7 V8 O9-23 j24-24 O25-35",
+  "k310": "S1 L2 P3-9 r10-26",
+  "k311": "S1 r2-8 V9-13 O14-15 d16-22",
+  "k312": "S1-6 V7 a8-9 O10-12 r13-25",
+  "k313": "S1-2 r3-13 V14-15 O16-18 a19-33",
+  "k314": "S1-3 V4-5 O6 a7-22",
+  "k315": "t1-6 S7 V8 O9-10 O11-16 r17-22",
+  "k316": "S1-3 V4 O5-16 t17-29",
+  "k317": "g1-19 S20-23 d24-29 V30 O31-35",
+  "k318": "k1-14 S15-17 d18-32 L33 P34",
+  "k319": "E1 V2-3 R4-32",
+  "k320": "S1-2 V3 O4 C5-8 r9-12 S13-17 d18-20 V21 O22-26",
+  "k321": "S1-3 i4-17 V18-19 O20-22 a23-30",
+  "k322": "c1-10 S11-15 d16-19 L20-21 P22-27",
+  "k323": "S1-5 V6 O7-12 i13-27",
+  "k324": "g1-10 E11 L12 P13-14 a15-22 R23-28",
+  "k325": "b1-7 S8-9 V10 O11-12 j13-14 V15 O16-17 a18-27",
+  "k326": "S1-2 d3-10 L11 P12-16 a17-35",
+  "k327": "S1-5 V6-7 O8-11 a12-13 S14-18 i19-23 V24-26 O27-31",
+  "k328": "P1 a2-7 L8 S9-14 S15 a16-17 V18 O19-25",
+  "k329": "S1-2 V3 O4-5 c6-31",
+  "k330": "S1-2 m3-11 V12-13 a14-33",
+  "k331": "t1-3 S4-8 V9 O10-11 C12-22 S23-26 i27-27 V28-29 O30-31 d32-37",
+  "k332": "c1-9 S10 V11-13 i14-15 O16-20 d21-25",
+  "k333": "S1-7 V8-9 O10-33",
+  "k334": "S1-2 m3-12 L13 P14-20 y21-29",
+  "k335": "g1-19 V20 S21 d22-40",
+  "k336": "S1-2 m3-13 L14 P15-17 j18-18 S19-20 L21 P22-24",
+  "k337": "S1-4 L5 P6-10 d11-13 S14 L15 a16-16 P17-19 p20-25",
+  "k338": "p1-4 S5-8 V9-11 O12-13 a14-16 j17 p18-26 S27 V28-31 a32-34",
+  "k339": "S1-2 L3 P4-6 d7-26",
+  "k340": "S1-3 d4-7 V8 O9-13 j14-14 S15-19 d20-25 V26 i27-28 A29-34",
+  "k341": "S1-3 V4 O5-27",
+  "k342": "S1-4 V5-7 b8-35",
+  "k343": "u1-11 S12 V13-14 O15-34",
+  "k344": "S1-6 V7-9 p10-18 S19 a20-20 V21 i22-25 O26-27",
+  "k345": "S1-6 d7-9 V10-11 O12-16 a17-23",
+  "k346": "S1-7 V8 a9-9 A10-16 i17-31",
+  "k347": "S1-4 L5 a6-6 P7-8 a9-9 P10-11 a12-12 P13-16 j17-18 P19-20",
+  "k348": "S1 r2-10 V11-14 a15-16 O17-19 j20-20 S21 r22-32 V33-36 O37-39",
+  "k349": "S1-2 d3-18 V19-21 H22-23 d24-44",
+  "k350": "E1 L2 P3-4 R5-13 k14-18 S19 a20-20 V21 O22-28 a29-32",
+  "k351": "E1 L2 a3-4 P5 R6-12 k13-28",
+  "k352": "S1-4 V5 O6 C7-10 d11-12 j13 V14 O15-25",
+  "k353": "S1-5 V6-7 O8-10 S11 V12 O13-26",
+  "k354": "S1-6 L7-10 P11-13 j14-14 L15 a16-16 P17-19 p20-23",
+  "k355": "g1-6 S7-13 V14-16 a17-25 V26 O27-32",
+  "k356": "c1-13 S14 a15-15 V16 O17-18 j19-19 V20-21 O22-23",
+  "k357": "S1-5 i6-8 L9 a10-10 P11-12 c13-21 L22 E23 P24 R25-33",
+  "k358": "i1-12 S13-17 L18 P19 g20-27",
+  "k359": "k1-8 S9-11 V12-13 Z14-15 u16-27 V28 S29-30",
+  "k360": "S1 L2 a3-3 P4-10 c11-25",
+  "k361": "S1-3 V4 O5-12 j13-13 O14-27",
+  "k362": "S1-5 d6-8 V9-11 a12-12 A13-20 j21-21 A22-26 d27-38",
+  "k363": "E1 L2 P3-4 R5-11 j12-12 S13 V14-15 H16-20 r21-24",
+  "k365": "S1 V2-3 a4-31",
+  "k366": "S1-7 L8 a9-9 P10-11 b12-16 S17-20 V21-22 A23-25 m26-44",
+  "k367": "x1-1 V2 S3-4 a5-32 S33 V34-35 p36-43",
+  "k368": "t1-4 S5-6 V7 O8-9 O10-28",
+  "k369": "a1 S2 r3-7 a8 V9 O10 c11-13 j14 S15-16 r17-18 L19 P20-25",
+  "k370": "S1-2 L3 P4-9 c10-18 S19 V20-21 a22-24",
+  "k371": "S1-2 V3-6 O7-10 a11-16 S17-23 L24 P25-30",
+  "k372": "x1-1 V2-3 S4-5 d6-31",
+  "k373": "S1 L2 P3-9 j10-29",
+  "k374": "S1-5 L6 P7-8 p9-17 S18-19 V20 t21-29",
+  "k375": "p1-3 S4-5 L6 P7-11 b12-18 S19-22 L23 P24-28 b29-35",
+  "k376": "g1-15 S16 V17 O18-31",
+  "k377": "S1-16 V17 O18 C19-35",
+  "k378": "S1 a2-2 L3 P4-15 t16-25"
+};
+  const lessonPattern={"ls01":"who","ls02":"which","ls03":"that","ls04":"who","ls05":"SVC","ls06":"although","ls07":"unless","ls08":"once","ls09":"even if","ls10":"while","ls11":"but","ls12":"PASS","ls13":"SVOC","ls14":"but","ls15":"whether","ls16":"who","ls17":"SVO","ls18":"PASS","ls19":"PASS","ls20":"PASS","ls21":"that","ls22":"SVC","ls23":"SVO","ls24":"but","ls25":"that","ls26":"SVC","ls27":"not until","ls28":"when","ls29":"but","ls30":"PASS","ls31":"but","ls32":"SVC","ls33":"SVC","ls34":"SVC","ls35":"there","ls36":"SVC","ls37":"while","ls38":"SVO","ls39":"when","ls40":"whether","k201":"when","k202":"although","k203":"but","k204":"SVO","k205":"there","k206":"because","k207":"SVC","k208":"because","k209":"SVC","k210":"there","k211":"SVC","k212":"PASS","k213":"even though","k214":"in spite of","k215":"who","k216":"but","k217":"PASS","k218":"SVO","k219":"despite","k220":"but","k221":"as long as","k222":"because","k223":"but","k224":"because of","k225":"seemed friendly","k226":"when","k227":"SV","k228":"because","k229":"because","k230":"although","k231":"although","k232":"although","k233":"whether","k234":"if","k235":"SVC","k236":"while","k237":"although","k238":"although","k239":"SVO","k240":"SVC","k241":"SV","k242":"because","k243":"SVC","k244":"even though","k245":"PASS","k246":"although","k247":"because","k248":"although","k249":"because","k250":"even though","k251":"if","k252":"as long as","k253":"but","k254":"SVO","k255":"SV","k256":"SVC","k257":"but","k258":"SVO","k259":"if","k260":"if","k261":"SVC","k262":"SVO","k263":"if","k264":"because","k265":"although","k266":"if","k267":"in spite of","k268":"SVO","k269":"although","k270":"once","k271":"because","k272":"but","k273":"SVO","k274":"when","k275":"SVO","k276":"SVO","k277":"SVC","k278":"although","k279":"because","k280":"although","k281":"SVC","k282":"who","k283":"SVO","k284":"SVC","k285":"because of","k286":"there","k287":"SVC","k288":"who","k289":"SVC","k290":"SVC","k291":"when","k292":"because of","k293":"even though","k294":"SVO","k295":"although","k296":"SVO","k297":"there","k298":"that","k299":"who","k300":"which","k301":"when","k302":"SVO","k303":"SVO","k304":"SVO","k305":"when","k306":"PASS","k307":"SVC","k308":"because of","k309":"whether","k310":"who","k311":"who","k312":"SVO","k313":"who","k314":"SVO","k315":"SVO","k316":"that","k317":"while","k318":"SVC","k319":"because of","k320":"SVOC","k321":"SVO","k322":"because","k323":"SVO","k324":"although","k325":"who","k326":"who","k327":"SVO","k328":"SVC","k329":"SVO","k330":"that","k331":"SVOC","k332":"because","k333":"SVO","k334":"there","k335":"there","k336":"SVC","k337":"SVC","k338":"but","k339":"SVC","k340":"SVO","k341":"while","k342":"PASS","k343":"SVO","k344":"but","k345":"when","k346":"that","k347":"SVC","k348":"while","k349":"PASS","k350":"if","k351":"if","k352":"that","k353":"SVO","k354":"SVC","k355":"although","k356":"because","k357":"SVC","k358":"although","k359":"if","k360":"SVC","k361":"that","k362":"if","k363":"SVC","k365":"because","k366":"that","k367":"there","k368":"SVO","k369":"who","k370":"SVC","k371":"SVC","k372":"but","k373":"but","k374":"SVC","k375":"but","k376":"although","k377":"that","k378":"when"};
+  const practice={
+ "despite": [
+  "Despite + 名词, S + V + C.",
+  [
+   [
+    "despite the complexity of …",
+    "尽管……很复杂"
+   ],
+   [
+    "the complexity of a procedure",
+    "流程的复杂性"
+   ],
+   [
+    "the underlying principle",
+    "基本原理"
+   ],
+   [
+    "quite elementary",
+    "相当简单"
+   ]
+  ],
+  [
+   "Despite the difficulties, she remains optimistic.",
+   "尽管有困难，她仍然很乐观。"
+  ],
+  [
+   "Despite the noise, the baby was calm.",
+   "尽管周围很吵，宝宝依然很平静。"
+  ],
+  [
+   "Despite the heavy rain, the journey was enjoyable.",
+   "尽管下着大雨，旅途仍然很愉快。"
+  ]
+ ],
+ "seemed friendly": [
+  "S + seemed + 形容词, but in fact …",
+  [
+   [
+    "mutual trust",
+    "相互信任"
+   ],
+   [
+    "seem friendly",
+    "看起来很友好"
+   ],
+   [
+    "in fact",
+    "实际上"
+   ],
+   [
+    "mask one's feelings",
+    "掩饰自己的感情"
+   ]
+  ],
+  [
+   "The job seemed easy, but in fact it was hard.",
+   "这份工作看起来容易，实际上却很难。"
+  ],
+  [
+   "He seemed happy, but in fact he was sad.",
+   "他看起来很开心，实际上却很伤心。"
+  ],
+  [
+   "Her smile seemed natural, but in fact it masked her fear.",
+   "她的笑容看似自然，实际上却掩饰了她的恐惧。"
+  ]
+ ],
+ "not until": [
+  "Not until … did + S + 动词原形",
+  [
+   [
+    "not until then",
+    "直到那时才"
+   ],
+   [
+    "learn the truth",
+    "得知真相"
+   ],
+   [
+    "publish the results",
+    "公布结果"
+   ]
+  ],
+  [
+   "Not until noon did he wake up.",
+   "直到中午他才醒来。"
+  ],
+  [
+   "Not until Monday did I get the letter.",
+   "直到星期一我才收到信。"
+  ],
+  [
+   "Not until dark did she come home.",
+   "直到天黑她才回家。"
+  ]
+ ],
+ "in spite of": [
+  "In spite of + 名词, 主句",
+  [
+   [
+    "in spite of the rain",
+    "尽管下雨"
+   ],
+   [
+    "in spite of the cost",
+    "尽管费用高"
+   ],
+   [
+    "in spite of the delay",
+    "尽管有延误"
+   ]
+  ],
+  [
+   "In spite of the rain, we went out.",
+   "尽管下雨，我们还是出门了。"
+  ],
+  [
+   "In spite of the cold, he went swimming.",
+   "尽管天气冷，他还是去游泳了。"
+  ],
+  [
+   "In spite of the noise, I slept well.",
+   "尽管很吵，我还是睡得很好。"
+  ]
+ ],
+ "even if": [
+  "Even if + 从句, 主句",
+  [
+   [
+    "even if it rains",
+    "即使下雨"
+   ],
+   [
+    "even if I fail",
+    "即使我失败"
+   ],
+   [
+    "even if you disagree",
+    "即使你不同意"
+   ]
+  ],
+  [
+   "Even if it rains, I will go.",
+   "即使下雨我也去。"
+  ],
+  [
+   "Even if I fail, I will try again.",
+   "即使失败，我也会再试一次。"
+  ],
+  [
+   "Even if you are busy, please call me.",
+   "即使很忙，也请给我打电话。"
+  ]
+ ],
+ "even though": [
+  "Even though + 从句, 主句",
+  [
+   [
+    "even though it’s late",
+    "虽然很晚了"
+   ],
+   [
+    "even though I know",
+    "即使我知道"
+   ],
+   [
+    "even though she tried",
+    "尽管她努力了"
+   ]
+  ],
+  [
+   "Even though it was cold, we went out.",
+   "虽然天冷，我们还是出去了。"
+  ],
+  [
+   "Even though I was tired, I kept working.",
+   "虽然很累，我还是继续工作了。"
+  ],
+  [
+   "Even though he is young, he cooks well.",
+   "虽然他年纪小，菜却做得很好。"
+  ]
+ ],
+ "although": [
+  "Although + 从句, 主句",
+  [
+   [
+    "although it seems …",
+    "虽然看起来……"
+   ],
+   [
+    "although I agree",
+    "虽然我同意"
+   ],
+   [
+    "although it takes time",
+    "虽然很费时间"
+   ]
+  ],
+  [
+   "Although it was late, we stayed.",
+   "虽然很晚了，我们还是留下了。"
+  ],
+  [
+   "Although it was raining, she went out.",
+   "尽管下着雨，她还是出门了。"
+  ],
+  [
+   "Although the bag is small, it is heavy.",
+   "虽然包很小，但它很重。"
+  ]
+ ],
+ "unless": [
+  "Unless + 从句, 主句",
+  [
+   [
+    "unless necessary",
+    "除非必要"
+   ],
+   [
+    "unless you agree",
+    "除非你同意"
+   ],
+   [
+    "unless it rains",
+    "除非下雨"
+   ]
+  ],
+  [
+   "Unless you hurry, you will be late.",
+   "除非你抓紧时间，否则会迟到。"
+  ],
+  [
+   "Unless it rains, we will go out.",
+   "除非下雨，否则我们会出门。"
+  ],
+  [
+   "Unless you ask, you will never know.",
+   "你不问就永远不会知道。"
+  ]
+ ],
+ "once": [
+  "Once + 从句, 主句",
+  [
+   [
+    "once you start",
+    "一旦开始"
+   ],
+   [
+    "once a week",
+    "每周一次"
+   ],
+   [
+    "once again",
+    "再一次"
+   ]
+  ],
+  [
+   "Once you start, it gets easier.",
+   "一旦开始，就会容易些。"
+  ],
+  [
+   "Once he arrives, we can eat.",
+   "他一到，我们就能吃饭。"
+  ],
+  [
+   "Once you learn it, you will remember it.",
+   "一旦学会，你就会记住它。"
+  ]
+ ],
+ "because of": [
+  "Because of + 名词, 主句",
+  [
+   [
+    "because of the weather",
+    "由于天气"
+   ],
+   [
+    "because of illness",
+    "因病"
+   ],
+   [
+    "because of the noise",
+    "因为噪音"
+   ]
+  ],
+  [
+   "Because of the rain, we stayed home.",
+   "因为下雨，我们待在家里。"
+  ],
+  [
+   "Because of the snow, the school closed.",
+   "由于下雪，学校停课了。"
+  ],
+  [
+   "Because of the traffic, we were late.",
+   "因为堵车，我们迟到了。"
+  ]
+ ],
+ "because": [
+  "主句 + because + 原因",
+  [
+   [
+    "because I need …",
+    "因为我需要……"
+   ],
+   [
+    "because of the rain",
+    "因为下雨"
+   ],
+   [
+    "just because",
+    "仅仅因为"
+   ]
+  ],
+  [
+   "I ran because I was late.",
+   "因为迟到了，我跑了起来。"
+  ],
+  [
+   "She stayed home because she was ill.",
+   "她因为生病待在家里。"
+  ],
+  [
+   "I smiled because I saw you.",
+   "我笑了，因为我看见了你。"
+  ]
+ ],
+ "as long as": [
+  "As long as + 从句, 主句",
+  [
+   [
+    "as long as possible",
+    "尽量久"
+   ],
+   [
+    "as long as you want",
+    "只要你愿意"
+   ],
+   [
+    "as long as we can",
+    "只要我们能"
+   ]
+  ],
+  [
+   "As long as you try, you can learn.",
+   "只要你肯尝试，就能学会。"
+  ],
+  [
+   "As long as you are happy, I am happy.",
+   "只要你开心，我就开心。"
+  ],
+  [
+   "As long as it is safe, we can go.",
+   "只要安全，我们就能去。"
+  ]
+ ],
+ "if": [
+  "If + 条件, 主句",
+  [
+   [
+    "if possible",
+    "如果可能"
+   ],
+   [
+    "if necessary",
+    "如有必要"
+   ],
+   [
+    "if you like",
+    "如果你愿意"
+   ]
+  ],
+  [
+   "If it rains, we will stay home.",
+   "如果下雨，我们就待在家。"
+  ],
+  [
+   "If you are tired, take a break.",
+   "如果累了，就休息一下。"
+  ],
+  [
+   "If you have time, call me.",
+   "如果有时间，请给我打电话。"
+  ]
+ ],
+ "when": [
+  "When + 从句, 主句",
+  [
+   [
+    "when needed",
+    "需要时"
+   ],
+   [
+    "when I was young",
+    "我小时候"
+   ],
+   [
+    "when you arrive",
+    "你到达时"
+   ]
+  ],
+  [
+   "When I am tired, I rest.",
+   "我累了就休息。"
+  ],
+  [
+   "When I got home, it was dark.",
+   "我到家时天已经黑了。"
+  ],
+  [
+   "When she saw me, she smiled.",
+   "她看到我时笑了。"
+  ]
+ ],
+ "while": [
+  "While + 从句, 主句",
+  [
+   [
+    "while others …",
+    "而其他人……"
+   ],
+   [
+    "while some …",
+    "虽然有些人……"
+   ],
+   [
+    "while waiting",
+    "等待时"
+   ]
+  ],
+  [
+   "While I like tea, he likes coffee.",
+   "我喜欢茶，他却喜欢咖啡。"
+  ],
+  [
+   "While some people walk, others run.",
+   "有些人走路，另一些人跑步。"
+  ],
+  [
+   "While I like winter, my sister likes summer.",
+   "我喜欢冬天，而妹妹喜欢夏天。"
+  ]
+ ],
+ "who": [
+  "名词 + who + 谓语 …",
+  [
+   [
+    "people who …",
+    "……的人"
+   ],
+   [
+    "a friend who …",
+    "一位……的朋友"
+   ],
+   [
+    "students who …",
+    "……的学生"
+   ]
+  ],
+  [
+   "People who read learn new words.",
+   "读书的人能学到新词。"
+  ],
+  [
+   "I like people who smile.",
+   "我喜欢爱笑的人。"
+  ],
+  [
+   "The girl who called you is my sister.",
+   "给你打电话的女孩是我妹妹。"
+  ]
+ ],
+ "which": [
+  "名词, which + 谓语 …",
+  [
+   [
+    "which means …",
+    "这意味着……"
+   ],
+   [
+    "which is why …",
+    "这就是为什么……"
+   ],
+   [
+    "which helps …",
+    "这有助于……"
+   ]
+  ],
+  [
+   "He missed the bus, which made him late.",
+   "他错过了公交车，因此迟到了。"
+  ],
+  [
+   "She won, which surprised me.",
+   "她赢了，这让我很惊讶。"
+  ],
+  [
+   "It rained, which cooled the air.",
+   "下雨了，空气也凉快了。"
+  ]
+ ],
+ "but": [
+  "主句 + but + 主句",
+  [
+   [
+    "but in fact",
+    "但实际上"
+   ],
+   [
+    "but still",
+    "但仍然"
+   ],
+   [
+    "but then",
+    "但接着"
+   ]
+  ],
+  [
+   "It was cold, but we went out.",
+   "天气冷，但我们出门了。"
+  ],
+  [
+   "I was tired, but I kept reading.",
+   "我很累，但我继续读书。"
+  ],
+  [
+   "The room is small, but it is bright.",
+   "房间虽小，却很明亮。"
+  ]
+ ],
+ "there": [
+  "There + be + 名词",
+  [
+   [
+    "there is a chance",
+    "有可能"
+   ],
+   [
+    "there are many ways",
+    "有很多方法"
+   ],
+   [
+    "there will be",
+    "将会有"
+   ]
+  ],
+  [
+   "There is a cat outside.",
+   "外面有只猫。"
+  ],
+  [
+   "There are two books on the desk.",
+   "桌上有两本书。"
+  ],
+  [
+   "There is a park near my home.",
+   "我家附近有个公园。"
+  ]
+ ],
+ "whether": [
+  "V + whether + 从句",
+  [
+   [
+    "ask whether",
+    "询问是否"
+   ],
+   [
+    "know whether",
+    "知道是否"
+   ],
+   [
+    "whether or not",
+    "是否"
+   ]
+  ],
+  [
+   "I wonder whether he is home.",
+   "我想知道他是否在家。"
+  ],
+  [
+   "I don't know whether she will come.",
+   "我不知道她是否会来。"
+  ],
+  [
+   "She asked whether I was hungry.",
+   "她问我饿不饿。"
+  ]
+ ],
+ "that": [
+  "S + V + that + 从句",
+  [
+   [
+    "think that …",
+    "认为……"
+   ],
+   [
+    "believe that …",
+    "相信……"
+   ],
+   [
+    "show that …",
+    "表明……"
+   ]
+  ],
+  [
+   "I believe that we can win.",
+   "我相信我们能赢。"
+  ],
+  [
+   "I think that he is right.",
+   "我认为他是对的。"
+  ],
+  [
+   "She knows that I like tea.",
+   "她知道我喜欢茶。"
+  ]
+ ],
+ "SVC": [
+  "S + 系动词 + 表语",
+  [
+   [
+    "look happy",
+    "看起来开心"
+   ],
+   [
+    "feel tired",
+    "感觉累"
+   ],
+   [
+    "stay calm",
+    "保持冷静"
+   ]
+  ],
+  [
+   "The soup is hot.",
+   "汤很热。"
+  ],
+  [
+   "The room is quiet.",
+   "房间很安静。"
+  ],
+  [
+   "The sky looks beautiful.",
+   "天空看起来很美。"
+  ]
+ ],
+ "PASS": [
+  "S + be + 过去分词",
+  [
+   [
+    "be built",
+    "被建造"
+   ],
+   [
+    "be invited",
+    "被邀请"
+   ],
+   [
+    "be used",
+    "被使用"
+   ]
+  ],
+  [
+   "The door was closed by Tom.",
+   "门是汤姆关的。"
+  ],
+  [
+   "The cake was made by my sister.",
+   "蛋糕是我妹妹做的。"
+  ],
+  [
+   "The room was cleaned yesterday.",
+   "房间昨天打扫过了。"
+  ]
+ ],
+ "SVOC": [
+  "S + V + O + 宾补",
+  [
+   [
+    "make me happy",
+    "让我开心"
+   ],
+   [
+    "keep it clean",
+    "保持干净"
+   ],
+   [
+    "find it useful",
+    "觉得它有用"
+   ]
+  ],
+  [
+   "The news made me happy.",
+   "这个消息让我开心。"
+  ],
+  [
+   "Please keep the room clean.",
+   "请保持房间干净。"
+  ],
+  [
+   "We found the book useful.",
+   "我们觉得这本书有用。"
+  ]
+ ],
+ "SV": [
+  "S + V + 状语",
+  [
+   [
+    "sleep well",
+    "睡得好"
+   ],
+   [
+    "work hard",
+    "努力工作"
+   ],
+   [
+    "run fast",
+    "跑得快"
+   ]
+  ],
+  [
+   "The baby sleeps well.",
+   "宝宝睡得很好。"
+  ],
+  [
+   "He runs fast.",
+   "他跑得快。"
+  ],
+  [
+   "The birds sing every morning.",
+   "鸟儿每天早晨唱歌。"
+  ]
+ ],
+ "SVO": [
+  "S + V + O",
+  [
+   [
+    "read a book",
+    "读书"
+   ],
+   [
+    "solve a problem",
+    "解决问题"
+   ],
+   [
+    "make a plan",
+    "制定计划"
+   ]
+  ],
+  [
+   "I like music.",
+   "我喜欢音乐。"
+  ],
+  [
+   "She loves cats.",
+   "她喜欢猫。"
+  ],
+  [
+   "He reads a book every day.",
+   "他每天读一本书。"
+  ]
+ ]
+};
   const clauseStarts = {ls03:[12], ls10:[7], ls22:[9], ls32:[8], ls35:[8,19], k207:[15], k209:[10], k210:[16], k211:[12], k212:[12], k213:[15], k215:[8,20], k217:[23], k218:[8], k220:[17], k223:[14], k224:[12], k225:[6], k226:[5], k234:[11], k235:[13], k236:[20], k239:[23], k243:[22], k251:[22], k253:[4,17], k254:[12], k256:[8,22], k257:[15], k260:[17], k262:[16], k269:[20], k295:[17], k301:[21], k308:[19], k320:[13], k327:[12], k328:[15], k331:[23], k336:[18], k337:[14], k338:[17], k340:[14], k344:[19], k348:[20], k350:[14], k353:[11], k357:[13], k359:[21], k363:[12], k366:[17], k367:[32], k369:[14], k370:[10], k371:[16], k374:[18], k375:[16]};
   const roleNames = {
     S:['S','主语'], V:['V','谓语'], O:['O','宾语'], L:['V','系动词'],
     P:['C','表语'], C:['C','宾补'], H:['C','主补'], A:['PP','介词短语'], Z:['A','状语'],
     D:['V','助动词'], E:['S','形式主语'], R:['S','真正主语'],
-    B:['O','形式宾语'], T:['O','真正宾语']
+    B:['O','形式宾语'], T:['O','真正宾语'],"r":["Attr","定语从句"],"d":["Attr","后置定语"],"a":["A","状语"],"j":["Link","连接语"],"i":["Ins","补充说明"],"g":["A","让步状语"],"t":["A","时间状语"],"k":["A","条件状语"],"c":["A","原因状语"],"u":["A","目的状语"],"b":["A","比较状语"],"p":["A","范围状语"],"m":["Attr","同位语从句"],"e":["Link","强调结构"],"x":["Link","引导词"],"y":["A","结果状语"]
   };
   function roleRanges(id) {
     return sentenceParts[id].split(' ').map(chunk=>{
@@ -12575,7 +13386,7 @@ SOFTWARE.
           // Keep the label under its phrase, allowing long clauses to wrap.
           labelEnd=i+1;
           while(labelEnd<end && tokens[labelEnd].pos+tokens[labelEnd].raw.length-pos<=25) labelEnd++;
-          const width=(name.length+1.5);
+          const width=name.length+letter.length*.72+1;
           html+=`<span class="svoSpan" role="group" aria-label="${label}" data-svo="${letter}"><span class="svoAnchor" data-label="${label}" style="--label-width:max(${width*12}px,${width*.49}em)">`;
         } else html += '<span class="readCue'+(cue?' altCue':'')+'">';
       }
@@ -13231,18 +14042,18 @@ SOFTWARE.
       const it = current, i = queue.indexOf(it), tokens = lsTokens(it.en);
       const ranges = showParts ? roleRanges(it.id) : [1,3].map(k=>phraseRanges(tokens,quickRead[it.id][k])[0]);
       const last = i === queue.length-1;
-      const next = phase===0 && opens < 3 ? ['看第一处','看第二处','查看译文'][opens] : phase<5 ? (phase===4?'回译自测':steps[phase+1]) :
+      const next = phase===0 && opens < 3 ? ['看第一处','看第二处','查看译文'][opens] : phase<3 ? steps[phase+1] :
         reviewing ? '评价记忆' : presenting ? (last ? '结束讲解' : '讲下一句') : lsMap[it.id] ? (last ? '结束复习' : '复习下一句') :
           (daily&&last?'完成精读':last ? '完成学习' : '学完，下一句');
       $('#project').innerHTML = boardIcon + (presenting ? '退出投屏' : '投屏讲解');
       board.classList.add('quickBoard');
-      board.classList.toggle('testing',phase===5);
+      board.classList.toggle('testing',phase===3);
       board.innerHTML = `<div class="boardTop">
           <strong title="原句库编号">编号 ${number(it)}</strong>
           ${badge(it)}
           ${presenting || reviewing ? '' : star(it)}
           <button type="button" class="sjBtn" id="svoToggle" aria-controls="sentenceText" aria-pressed="${showParts}">
-            <b lang="en">SVO</b>${showParts?'隐藏主干':'显示主干'}
+            ${showParts?'隐藏成分':'显示成分'}
           </button>
           <button id="inkToggle" class="sjBtn" aria-pressed="false" aria-controls="inkTools">${penIcon}<span>板书模式</span></button>
           <div class="pager"><button class="sjBtn" data-move="-1" aria-label="上一句" ${i===0?'disabled':''}>${prevIcon}</button>
@@ -13250,7 +14061,7 @@ SOFTWARE.
           <button class="sjBtn" data-move="1" aria-label="下一句" ${last?'disabled':''}>${nextIcon}</button></div>
         </div>
         ${guide()}${phase?'':quickQuestion(it)}
-        ${phase===5?'':sentenceTools()}
+        ${phase===3?'':sentenceTools()}
         <div id="inkTools" hidden></div>
         <div id="inkZone">
         <div id="sentenceText" class="sourceLine ${showParts?'hasSvo':''} ${tokens.length>48?'dense':''}" lang="en">${lsWordHTML(it.en,ranges,showParts ? clauseStarts[it.id] : undefined)}</div>
@@ -13262,7 +14073,7 @@ SOFTWARE.
           ${phase || opens ? '<button class="sjBtn" id="prevStep">上一步</button>' : ''}
           <button class="sjBtn primary" id="nextStep">${next}${nextIcon}</button>
         </div><details class="lineWords"><summary>全句词义<span>按原句顺序 · 点词查看详情</span></summary><div></div></details>${reviewing ? gradeBar(it) : presenting ? '' : `<div class="boardFoot">${daily?'':overview(it)}${mark(it)}</div>`}`;
-      if(phase!==5) ink.attach(it.id);
+      if(phase!==3) ink.attach(it.id);
       const sheet = $('.lineWords',board);
       sheet.ontoggle=()=>{
         const list=$('div',sheet);
@@ -13278,69 +14089,36 @@ SOFTWARE.
       };
     }
     let phase=0;
-    const steps=['读句翻译','拆分结构','核心词汇','积累搭配','仿写句子','回译自测'];
+    const steps=['读句翻译','句子成分','常用搭配','双向翻译'];
     const lessonDrafts=new Map();
-    const sampleWords=[
-      ['mutual','ˈmjuːtʃuəl','adj. 相互的，共同的'],['tease','tiːz','v. 取笑，打趣'],['teasing','ˈtiːzɪŋ','n. 打趣，戏弄'],['seem','siːm','v. 似乎，看起来'],['friendly','ˈfrendli','adj. 友好的'],['mask','mɑːsk','v. 掩盖，掩饰'],['long-standing','ˌlɒŋ ˈstændɪŋ','adj. 由来已久的'],['hostility','hɒˈstɪləti','n. 敌意，敌对态度']
-    ];
-    const samplePairs=[['mutual respect','相互尊重'],['mutual trust','相互信任'],['mutual understanding','相互理解'],['seem + adj.','看起来……'],['in fact','实际上'],["mask one's feelings",'掩饰自己的感情'],['a long-standing problem','长期存在的问题'],['a long-standing friendship','多年的友谊'],['a long-standing hostility','由来已久的敌意']];
-    const examples=[['He seems happy, but in fact he is lonely.','他看起来很开心，但实际上他很孤独。'],['The question seemed simple, but in fact it was difficult.','这个问题看似简单，但实际上很难。'],['Her smile seemed natural, but in fact it masked her anxiety.','她的微笑看似自然，但实际上却掩饰了她的焦虑。']];
-    const drills=[['They respect each other.','他们相互尊重。'],['She seems happy, but in fact she is tired.','她看起来很开心，但实际上她很累。'],['He smiled to mask his sadness.','他用微笑掩饰自己的悲伤。'],['This is a long-standing problem.','这是一个长期存在的问题。']];
     function guide(){
-      return `<nav class="readPath" aria-label="十五分钟精读">${steps.slice(0,5).map((s,j)=>`<button data-phase="${j}" ${phase===j||j===4&&phase===5?'aria-current="step"':''}><i>${j+1}</i>${s}</button>`).join('')}</nav>`;
+      return `<nav class="readPath" aria-label="精读步骤">${steps.map((s,j)=>`<button data-phase="${j}" ${phase===j?'aria-current="step"':''}><i>${j+1}</i>${s}</button>`).join('')}</nav>`;
     }
     function deepLesson(it,tokens){
       if(!phase)return quickBody(it,opens);
-      const sample=it.id==='k225', q=quickRead[it.id];
-      const heading=(title,body)=>`<section class="deep"><h3>${title}<small>${[2,3,3,2,3,2][phase]} 分钟</small></h3>${body}</section>`;
-      const pairs=(list)=>`<div class="pairGrid">${list.map(([en,cn])=>`<div><strong lang="en">${esc(en)}</strong><span>${esc(cn)}</span></div>`).join('')}</div>`;
+      const head=(title,body)=>`<section class="deep"><h3>${title}</h3>${body}</section>`;
       const fold=(title,body)=>`<details><summary>${esc(title)}</summary>${body}</details>`;
-      const field=(key,tip)=>`<textarea data-write="${key}" rows="2" lang="en" aria-label="${esc(tip)}" placeholder="${esc(tip)}">${esc(lessonDrafts.get(it.id+':'+key)||'')}</textarea>`;
       if(phase===1){
-        if(sample)return heading('两个主干 · but 连接两个意思相反的分句',`<div class="twoCores">
-          <div><b>① 主系表 · S + V + C</b><strong>Teasing seemed friendly.</strong>打趣看起来很友好。${fold('逐词看成分',pairs([['Their','定语 · 他们的'],['mutual','定语 · 相互的'],['teasing','主语中心词 · 打趣（名词）'],['seemed','系动词 · 看起来'],['friendly','表语 · 友好的']]))}</div>
-          <div><b>② 主谓宾 · S + V + O</b><strong>It masked hostility.</strong>它掩盖了敌意。${fold('逐词看成分',pairs([['but','连词 · 但是'],['in fact','状语 · 实际上'],['it','主语 · 这种打趣'],['masked','谓语 · 掩盖了'],['a','冠词 · 一种'],['long-standing','定语 · 长期存在的'],['hostility','宾语中心词 · 敌意']]))}</div></div>
-          ${fold('it 指什么？','<p>it → Their mutual teasing，指两人互相打趣这件事。</p>')}
-          ${fold('friendly 为什么不是副词？','<p>这里的 friendly 虽然以 -ly 结尾，却是形容词。它接在系动词 seemed 后面，说明打趣给人的感觉。</p>')}`);
-        return heading('先读主干，再看每一部分',`<div class="model">${lsWordHTML(it.trunk)}</div>${pairs(it.cuts)}${fold('考研阅读提示',it.tips.map(t=>'<p>'+esc(t)+'</p>').join(''))}`);
+        const branches=it.id==='k219'?[
+          ['Despite the apparently bewildering complexity of this procedure','让步状语','Despite 是介词，后面接名词短语。','apparently → bewildering，看起来令人困惑。','bewildering → complexity，说明复杂到什么程度。','of this procedure → complexity，说明什么的复杂性。'],
+          ['the underlying principle is quite elementary','主句','underlying → principle，说明是背后的原理。','is 连接主语和表语。','quite → elementary，说明程度。']
+        ]:it.id==='k225'?[
+          ['Their mutual teasing seemed friendly','主系表','Their 和 mutual → teasing，说明谁在互相打趣。','friendly 是形容词，说明这种打趣给人的感觉。'],
+          ['but in fact it masked a long-standing hostility','主谓宾','but 表转折，in fact 修饰后面的判断。','it → Their mutual teasing。','long-standing → hostility，说明敌意存在了很久。']
+        ]:it.cuts.map(([text,role])=>{const [name,...rest]=role.split(/[，（]/);return [text,name,rest.join('，').replace(/）$/,'')]});
+        return head('看每一部分在说明什么',`<div class="branches">${branches.map(([text,name,...notes])=>`<article><b>${esc(name)}</b><strong lang="en">${lsWordHTML(text)}</strong>${notes.filter(Boolean).map(n=>`<p>${esc(n)}</p>`).join('')}</article>`).join('')}</div>`+fold('再看考点',it.tips.map(t=>'<p>'+esc(t)+'</p>').join('')));
       }
-      const keys=[...new Set(tokens.map(t=>t.key).filter(k=>/[a-z]/.test(k)&&!GLOSS_SKIP.has(k)))];
-      const terms=keys.map(k=>[k,lookup(k,it)]);
+      const [formula,pairs,model,zh,en]=practice[lessonPattern[it.id]];
       if(phase===2){
-        const words=sample?sampleWords.map(([w,,t])=>[w,lookup(w,it).p,t]):terms.map(([k,d])=>[k,d.p||d.pu||'',d.t.split('\n')[0].split('；').slice(0,2).join('；')]);
-        return heading('读一读，点单词查发音和释义',`<div class="wordDeck">${words.map(([w,p,t])=>`<button data-lw="${esc(w)}"><strong>${esc(w)}</strong> <small>${p?'/'+esc(p)+'/':''}</small><span>${esc(t)}</span></button>`).join('')}</div>`+
-        (sample?fold('熟词生义 · mask 是面具，还是掩盖？',pairs([['She wore a mask.','名词 · 她戴着口罩。'],['She smiled to mask her sadness.','动词 · 她用微笑来掩饰自己的悲伤。']]))+fold('词族 · 把相关的词一起记',pairs([['hostility (n.) → hostile (adj.)','敌意 → 敌对的'],['friend / friendship (n.) → friendly (adj.)','朋友 / 友谊 → 友好的'],['mutual (adj.) → mutually (adv.)','相互的 → 相互地'],['mask (n. / v.) → masked (adj.)','面具 / 遮掩 → 戴面具的']])):lsWordsChips(it.words)));
+        return head('常用搭配',`<div class="phraseList">${pairs.map(([x,y])=>`<div><strong lang="en">${esc(x)}</strong><span>${esc(y)}</span></div>`).join('')}</div>
+        <div class="frameModel"><b>套用句型</b> <strong>${esc(formula)}</strong><p lang="en">${esc(model[0])}</p>${esc(model[1])}</div>`);
       }
-      if(phase===3){
-        const extra=new Map();
-        for(const [k,d] of terms){
-          const cols=window.COL?.[k]||window.COL?.[d.base]||d.col||[];
-          for(const row of cols.slice(0,2))if(Array.isArray(row)&&typeof row[1]==='string')extra.set(row[0],row[1]);
-        }
-        return heading('选两个搭配，换个场景说一说',pairs(sample?samplePairs:[[q[1],q[2]],[q[3],q[4]],...[...extra].slice(0,6)]));
-      }
-      if(phase===4){
-        const patterns=[
-          [/\balthough\b/i,'Although …, …','Although it was raining, we kept walking.','虽然下着雨，我们还是继续走。'],
-          [/\bbut\b/i,'… , but …','The task looked easy, but it took hours.','任务看起来简单，却花了好几个小时。'],
-          [/\bbecause\b/i,'… because …','I left early because I felt ill.','我因为不舒服提前离开了。'],
-          [/\bif\b/i,'If …, …','If you need help, call me.','如果需要帮助，就给我打电话。'],
-          [/\bwho\b/i,'… who …','People who read often learn new words.','经常阅读的人会学到新词。'],
-          [/\bthat\b/i,'… that …','I believe that practice helps.','我相信练习有帮助。']
-        ];
-        const pat=patterns.find(r=>r[0].test(it.en)&& (r[1]!=='… that …'||/\b(argue|believe|shows|found|knew|assumed|insists|suggests|knows|think|warns|argues|requires|demanded)\s+that\b/i.test(it.en)));
-        return heading('换个主语，自己写两句',`<div class="model">${sample?'S + seem(s) / seemed + adj., but in fact + S + V + …':esc(pat?pat[1]:it.trunk)}<span>${sample?'看似……，但实际上……':'第一句模仿原句，第二句试着用上前面学的搭配。'}</span></div>
-        ${fold('看参考例句',pairs(sample?examples:pat?[pat.slice(2)]:[[it.en,it.cn]]))}
-        ${field('one','① 换一个人或事物') }${field('two','② 用上一个新搭配')}
-        <small>下一步会遮住原句。切换步骤时保留草稿，刷新后清空。</small>`);
-      }
-      const blanks=sample?[1,6,9,12]:[...new Set([1,3].map(k=>phraseRanges(tokens,q[k])[0][0]).concat(tokens.map((t,i)=>keys.includes(t.key)?i:-1).filter(i=>i>=0)).slice(0,4))].sort((a,b)=>a-b);
-      let n=-1;
-      const gap=it.en.replace(/[A-Za-z0-9]+(?:[’'-][A-Za-z0-9]+)*/g,w=>blanks.includes(++n)?'______':w);
-      return heading('回译自测 · 先写再对照',`<div class="model">${esc(it.cn)}</div>${field('back','不看原句，试着用英文写出来')}
-      ${fold('对照原句',pairs([[it.en,it.cn]]))}
-      ${fold('填词练习',`<p lang="en">${esc(gap)}</p>${field('gap','按顺序写出缺少的词')}${fold('核对答案',esc(blanks.map(i=>tokens[i].raw).join(' · ')))}`)}
-      ${fold('短句回译', (sample?drills:[[q[1],q[2]],[q[3],q[4]]]).map(([en,cn],j)=>fold(cn,field('drill'+j,'试着用英文表达')+fold('参考表达',esc(en)))).join(''))}`);
+      return head('用同一个句型，试译两句',`<div class="frameModel">${esc(formula)}</div><div class="branches drills">${[zh,en].map((row,j)=>{
+        const k=j?'toCN':'toEN';
+        return `<article><b>${j?'② 英译中':'① 中译英'}</b><strong lang="${j?'en':'zh'}">${esc(row[1-j])}</strong>
+          <textarea rows="2" lang="${j?'zh':'en'}" aria-label="${j?'英译中':'中译英'}" data-write="${k}" placeholder="${j?'写出中文译文':'写出英文译文'}">${esc(lessonDrafts.get(it.id+':'+k)||'')}</textarea>
+          <details><summary><span>查看参考答案</span><span>收起答案</span></summary><strong lang="${j?'zh':'en'}">${esc(row[j])}</strong></details></article>`
+      }).join('')}</div>`);
     }
     function goPhase(n){
       phase=n;
@@ -13388,7 +14166,7 @@ SOFTWARE.
     }
     function advance(dir) {
       const i = queue.indexOf(current);
-      if ((dir<0 && phase>0)||(dir>0 && phase<5 && (phase>0||opens===3))) return goPhase(phase+dir);
+      if ((dir<0 && phase>0)||(dir>0 && phase<3 && (phase>0||opens===3))) return goPhase(phase+dir);
       if (!phase && (dir < 0 || opens < 3)) {
         opens = Math.max(0,opens+dir);
         draw();
@@ -13464,7 +14242,7 @@ SOFTWARE.
     lsKeysOff = e => {
       if (!current || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.repeat ||
         /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable ||
-        (phase===5 && e.target.closest('details')) || $('.cueDialog[open],.pop,.syncmask,.agsheet.on,.side.open,.acctmenu.on')) return;
+        (phase===3 && e.target.closest('details')) || $('.cueDialog[open],.pop,.syncmask,.agsheet.on,.side.open,.acctmenu.on')) return;
       if (e.key === 'Escape') {
         if ($('#inkToggle[aria-pressed="true"]')) { $('#inkToggle').click(); return; }
         if (reviewing) return showHub();
